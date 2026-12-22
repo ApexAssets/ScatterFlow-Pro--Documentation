@@ -8,17 +8,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=bb84e0d8">
+<link rel="stylesheet" href="style.css?v=84fafc08">
 </head>
 <body>
 <!-- sf:layout -->
 <header class="topbar">
   <button class="menu-btn" type="button" aria-label="Show the page list"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brand" href="index.html"><img src="images/logo.png" alt="ScatterFlow"><span>Documentation</span></a>
+  <a class="brand" href="docs.html"><img src="images/logo.png" alt="ScatterFlow"><span>Documentation</span></a>
+  <a class="site-back" href="index.html">ScatterFlow home</a>
   <button class="search-open" type="button" aria-label="Search the documentation"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search documentation...</span><kbd>Ctrl K</kbd></button>
 </header>
 <nav class="sidebar" aria-label="Documentation pages">
-  <a class="side-home" href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+  <a class="side-home" href="docs.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Docs home</span></a>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Getting Started</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
     <a href="getting-started.html">Installation and preferences</a>
@@ -44,11 +45,21 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>Environment Tools</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="weather.html">Weather and Atmosphere</a>
+    <a href="wind.html">Wind</a>
+    <a href="seasons.html">Seasons</a>
+    <a href="sky.html">Sky</a>
+    <a href="water.html">Water</a>
     <a href="ivy.html">Ivy</a>
+    <a href="weather.html">Weather and Atmosphere</a>
     <a href="river.html">River</a>
     <a href="decals.html">Decals</a>
     <a href="physics.html">Physics</a>
+  </details>
+  <details class="side-group">
+    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 6 10h3l-4 6h5v6h4v-6h5l-4-6h3z"/></svg><span>Partner Biomes</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <a href="partner-botaniq.html">botaniq</a>
+    <a href="partner-dynamic-pine.html">Dynamic Pine Biomes</a>
+    <a href="partner-gscatter.html">GScatter environments</a>
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13.5" r="1"/></svg><span>Sync</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
@@ -81,7 +92,7 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">ScatterFlow documentation</a> / Scatter</div>
+    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Scatter</div>
     <h1>Dynamics</h1>
     <p>Animate layers with wind, transition effects, and object interaction</p>
   </div>
@@ -104,7 +115,8 @@
 <section id="wind">
   <div class="wrap">
     <h2>Wind</h2>
-    <p class="lead">Makes a layer's instances sway. Wind is off on new layers.</p>
+    <p class="lead">Makes a layer's instances sway, in the viewport and EEVEE. Wind is off on new layers.</p>
+    <div class="note"><strong>For plants that bend and flutter, use the <a href="wind.html">Wind tab</a>.</strong> It moves trunks, branches and leaves separately and also works in Cycles, but needs the ScatterFlow build of Blender. Give a layer one kind of wind, not both.</div>
 
     <article class="card" id="wind-type">
       <div class="clip"><video src="videos/wind-type.mp4" poster="videos/wind-type.jpg" muted loop playsinline preload="none"></video></div>
@@ -113,7 +125,6 @@
         <ul class="facts"><li><b>Default</b> No Wind</li></ul>
         <p><code>Wind-Performance</code> is the fastest. It tilts and rocks each instance as a whole.</p>
         <p><code>Wind-Semi-Realistic</code> adds waves of wind moving across the layer. It balances detail and speed.</p>
-        <p><code>Wind-Realistic</code> bends plants along their height and adds fine flutter. It gives the most detailed motion but is the slowest, so save it for layers seen up close.</p>
         <div class="note"><strong>Adjust Strength to the scale of your assets.</strong>
         Wind moves instances by a set distance in the scene, so a value that suits a large tree can bend small plants too far. Lower Strength if plants bend too much or lie flat.</div>
       </div>
@@ -130,17 +141,6 @@
       </div>
     </article>
 
-    <article class="card" id="wind-realistic-extras">
-      <div class="clip"><video src="videos/wind-realistic.mp4" poster="videos/wind-realistic.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Wind-Realistic extras</h3>
-        <ul class="facts"><li><b>Bending</b> 1</li><li><b>Minor Wind</b> on, 1</li></ul>
-        <p><code>Bending</code> sets how much a plant curves along its height instead of tilting stiffly.</p>
-        <p>The <code>Enable Minor Wind</code> checkbox adds finer motion on top of the main sway. <code>Minor Wind Strength</code> sets how strong it is.</p>
-        <p>In the <code>Advanced</code> panel, <code>Height Falloff</code> and <code>Width Falloff</code> control the effect from base to tip and from centre to edge. A <code>Vertex Group</code> can limit the effect to part of the mesh.</p>
-      </div>
-    </article>
-
     <article class="card" id="presets">
       <div class="clip"><video src="videos/wind-presets.mp4" poster="videos/wind-presets.jpg" muted loop playsinline preload="none"></video></div>
       <div>
@@ -149,18 +149,6 @@
         <p>Pick a preset from the <code>Preset</code> list and click the <code>Apply Preset</code> button to set Strength, Speed, and Scale for the current Wind Type. Use it as a starting point, then fine-tune it for your assets.</p>
         <p>Gentle Breeze is a light sway, Windy is stronger, steady movement, and Storm gives heavy leaning and gusts.</p>
         <p>Presets differ between Wind Types, so apply the preset again after changing the type.</p>
-      </div>
-    </article>
-
-    <article class="card" id="wind-bake-before-and-after">
-      <div class="clip"><video src="videos/wind-bake.mp4" poster="videos/wind-bake.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Wind Bake: before and after</h3>
-        <p>Wind is calculated on every frame, which can slow playback on dense layers. The <code>Bake Wind</code> button stores the animation, so Blender only has to play it back.</p>
-        <p>In one test with thousands of trees, playback went from about 3 to 30 frames per second after baking. Your results depend on the scene.</p>
-        <p>Click the <code>Animation</code> button to bake the whole frame range, or <code>Still</code> for the current frame only. The bin icon deletes the bake.</p>
-        <div class="note"><strong>Save first and bake after final adjustments.</strong>
-        The bake is saved next to your .blend file. If you change the wind settings, density, or frame range, delete the bake and bake again.</div>
       </div>
     </article>
   </div>
@@ -204,12 +192,12 @@
     <h2>Collision</h2>
     <p class="lead">Flattens instances near an object, such as grass under a ball, foot, or wheel.</p>
 
-    <article class="card" id="collision-object-and-distance">
+    <article class="card" id="collision-objects-and-distance">
       <div class="clip"><video src="videos/collision.mp4" poster="videos/collision.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Collision Object and Distance</h3>
+        <h3>Collision Objects and Distance</h3>
         <ul class="facts"><li><b>Default</b> off</li><li><b>Min</b> 0</li><li><b>Max</b> 0.2</li></ul>
-        <p>Turn on <code>Collision</code> and pick an object in the <code>Collision Object</code> field. Instances near it bend down, then spring back when it moves away.</p>
+        <p>Turn on <code>Collision</code> and pick a collection in the <code>Collision Objects</code> field. Instances near any object in it bend down, then spring back when it moves away.</p>
         <p><code>Max</code> sets how far the effect reaches from the object. The default only reaches the area right around it, so raise it to flatten a wider area.</p>
         <p><code>Min</code> is the distance within which instances are completely flat. Between Min and Max, they are partly flattened.</p>
       </div>
@@ -225,7 +213,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2, using the assets bundled with the add-on.</div>
+  <div class="wrap">Updated for ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>

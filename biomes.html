@@ -8,17 +8,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=bb84e0d8">
+<link rel="stylesheet" href="style.css?v=84fafc08">
 </head>
 <body>
 <!-- sf:layout -->
 <header class="topbar">
   <button class="menu-btn" type="button" aria-label="Show the page list"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brand" href="index.html"><img src="images/logo.png" alt="ScatterFlow"><span>Documentation</span></a>
+  <a class="brand" href="docs.html"><img src="images/logo.png" alt="ScatterFlow"><span>Documentation</span></a>
+  <a class="site-back" href="index.html">ScatterFlow home</a>
   <button class="search-open" type="button" aria-label="Search the documentation"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search documentation...</span><kbd>Ctrl K</kbd></button>
 </header>
 <nav class="sidebar" aria-label="Documentation pages">
-  <a class="side-home" href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+  <a class="side-home" href="docs.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Docs home</span></a>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Getting Started</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
     <a href="getting-started.html">Installation and preferences</a>
@@ -44,11 +45,21 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>Environment Tools</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="weather.html">Weather and Atmosphere</a>
+    <a href="wind.html">Wind</a>
+    <a href="seasons.html">Seasons</a>
+    <a href="sky.html">Sky</a>
+    <a href="water.html">Water</a>
     <a href="ivy.html">Ivy</a>
+    <a href="weather.html">Weather and Atmosphere</a>
     <a href="river.html">River</a>
     <a href="decals.html">Decals</a>
     <a href="physics.html">Physics</a>
+  </details>
+  <details class="side-group">
+    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 6 10h3l-4 6h5v6h4v-6h5l-4-6h3z"/></svg><span>Partner Biomes</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <a href="partner-botaniq.html">botaniq</a>
+    <a href="partner-dynamic-pine.html">Dynamic Pine Biomes</a>
+    <a href="partner-gscatter.html">GScatter environments</a>
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13.5" r="1"/></svg><span>Sync</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
@@ -81,7 +92,7 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">ScatterFlow documentation</a> / Scatter</div>
+    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Scatter</div>
     <h1>Biomes</h1>
     <p>Populate a surface with a ready-made set of editable scatter layers</p>
   </div>
@@ -95,7 +106,6 @@
     <a href="#import">Importing</a>
     <a href="#large">Large biomes</a>
     <a href="#own">Your own biomes</a>
-    <a href="#gscatter">GScatter environments</a>
   </div>
 </nav>
 
@@ -117,6 +127,7 @@
         <p>In ScatterFlow's preferences, choose a folder in the <code>Biomes</code> section, then click the <code>Install biome packs</code> button and choose the pack. For the full setup, see <a href="getting-started.html#biomes">Install the biomes</a>.</p>
         <p>Once installed, the biomes are listed in the <a href="#browser">Biome Browser</a>, sorted into categories.</p>
         <p>To update a pack, delete its folder first, then install the new version.</p>
+        <p>Biome packs made for partners' asset packs install the same way. Each partner has its own page under Partner Biomes: <a href="partner-botaniq.html">botaniq</a>, <a href="partner-dynamic-pine.html">Dynamic Pine Biomes</a>, and <a href="partner-gscatter.html">GScatter environments</a>.</p>
       </div>
     </article>
 
@@ -137,7 +148,7 @@
       <div class="clip win"><video src="videos/biome-browser.mp4" poster="videos/biome-browser.jpg" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Opening the browser</h3>
-        <p>Choose an emitter, click the <code>Open Biome Browser</code> button, then click the editor you want to replace with the browser. The editor under your cursor is highlighted in blue. Press <code>Esc</code> or right-click to cancel.</p>
+        <p>Choose an emitter, click the <code>Biome Browser</code> button under it, then click the editor you want to replace with the browser. The editor under your cursor is highlighted in blue. Press <code>Esc</code> or right-click to cancel.</p>
         <p>A tall area next to the viewport works best, so you can see the browser and the ScatterFlow controls side by side.</p>
         <p>The <code>Size</code> slider changes how large the previews are.</p>
       </div>
@@ -180,6 +191,17 @@
         <h3>A whole biome</h3>
         <p>Click a biome's name to add all of its layers to your emitter. They are grouped under the biome's name, so you can hide, duplicate, or adjust the whole biome at once, or change single layers. See <a href="layers.html#group-scattering">Group Scattering</a>.</p>
         <p>Importing the same biome again reuses the plants already in your file.</p>
+        <p>Helper objects that some assets carry for animation, such as wind controls, are kept out of the scatter automatically, so they never show up as empty spots.</p>
+      </div>
+    </article>
+
+    <article class="card" id="surface-material">
+      <div class="clip win"><video src="videos/biome-surface-material.mp4" poster="videos/biome-surface-material.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Surface material</h3>
+        <p>Some biomes also bring a material for the ground, such as soil, leaves, or snow. It is put on your surface when you import the biome, so the ground matches the plants.</p>
+        <p>If your surface already has a material, ScatterFlow asks first. Click the <code>Import Biome</code> button to use the biome's material, or turn off the <code>Apply surface material</code> checkbox to keep yours.</p>
+        <p>The material is loaded from your asset libraries, like the biome's models.</p>
       </div>
     </article>
 
@@ -221,8 +243,9 @@
       <div class="clip win"><video src="videos/biome-export.mp4" poster="videos/biome-export.jpg" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Export Biome</h3>
-        <p>Choose <code>Export Biome</code> from the arrow menu below the System List. It saves every layer on the emitter, with its settings and groups, as a .flow file.</p>
+        <p>Choose <code>Export Biome</code> from the down-arrow menu beside the layer list. It saves every layer on the emitter, with its settings and groups, as a .flow file.</p>
         <p>In the export window, the <code>Name</code> and <code>Category</code> fields set how the biome is listed in the Biome Browser. The <code>Partner</code> field can be left empty. <code>Preview Image</code> is an optional picture for the thumbnail.</p>
+        <p>The surface's material is saved with the biome when it comes from one of your asset libraries, so importing the biome puts it back on the ground.</p>
         <p>Save the file inside your biome folder so the Biome Browser can find it, then refresh the browser.</p>
         <div class="note"><strong>Use assets from your asset libraries.</strong>
         A biome file does not contain models; it points to them in your asset libraries. If a layer uses an object from somewhere else, the export stops and lists those objects. Replace them with library assets, or add them to a library, then export again.</div>
@@ -231,63 +254,6 @@
   </div>
 </section>
 
-<section id="gscatter">
-  <div class="wrap">
-    <h2>GScatter environments</h2>
-    <p class="lead">ScatterFlow can import GScatter environments (.gscatter files) as biomes, without the GScatter add-on. They become ordinary ScatterFlow layers that you can edit like any other.</p>
-
-    <article class="card text" id="where-to-get-gscatter-environments">
-      <div>
-        <h3>Where to get GScatter environments</h3>
-        <p>GScatter environments are available from the GScatter store at <a href="https://store.gscatter.com">store.gscatter.com</a>. Keep your downloads so you can reinstall them later.</p>
-        <p>Check each environment's licence before using it commercially.</p>
-        <div class="note"><strong>Use environments, not single plants.</strong>
-        A .gscatter file with only a plant has no layers to import as a biome.</div>
-      </div>
-    </article>
-
-    <article class="card" id="installing-a-gscatter-file">
-      <div class="clip win"><video src="videos/gscatter-install.mp4" poster="videos/gscatter-install.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Installing a .gscatter file</h3>
-        <p>Install .gscatter files the same way as biome packs, with the <code>Install biome packs</code> button. A biome folder needs to be set first; see <a href="getting-started.html#biomes">Install the biomes</a>.</p>
-        <p>Large files can take a moment to install. You can keep working in Blender in the meantime, and <code>Esc</code> cancels.</p>
-      </div>
-    </article>
-
-    <article class="card" id="importing-a-gscatter-environment">
-      <div class="clip win"><video src="videos/gscatter-import.mp4" poster="videos/gscatter-import.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Importing a GScatter environment</h3>
-        <p>Installed environments are listed under <code>GScatter</code> in the Biome Browser's categories. Import them like any other biome: click the name for the whole environment, or add single layers from its <code>Individual Layers</code> list.</p>
-        <p>Each GScatter scatter system becomes one ScatterFlow layer. Large environments get the same prompt as <a href="#large">other large biomes</a>.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="what-carries-over-from-gscatter">
-      <div>
-        <h3>What carries over, and what is approximated</h3>
-        <p>ScatterFlow converts GScatter's effects to the closest ScatterFlow settings, so the result looks like the original but may not match it exactly.</p>
-        <p><b>Carried over:</b> plants, density, seed, scale, rotation, and surface alignment.</p>
-        <p><b>Approximated:</b> noise masks, since several GScatter masks become one.</p>
-        <p><b>Not imported:</b> the GScatter terrain generator, and effects that ScatterFlow has no equivalent for.</p>
-        <p>After importing, the layers no longer need GScatter.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="gscatter-troubleshooting">
-      <div>
-        <h3>When something goes wrong</h3>
-        <p><b>Install biome packs is greyed out.</b> Set a biome folder first.</p>
-        <p><b>The file will not install.</b> The download is probably damaged or incomplete. Download it again.</p>
-        <p><b>The environment is not in the Biome Browser.</b> Refresh the browser and check the GScatter category. Make sure the file is an environment, not a single plant.</p>
-        <p><b>Some layers are missing after importing.</b> Their plants were not found. Install the file again. If the environment uses another GScatter product, install that one too.</p>
-        <p><b>Nothing happens when importing.</b> Choose an emitter at the top of the ScatterFlow panel first.</p>
-        <p><b>The scene is slow.</b> GScatter environments can be dense. Try a smaller emitter, accept adaptive safety, or lower the density of the heaviest layers. See <a href="optimization.html">Optimization</a>.</p>
-      </div>
-    </article>
-  </div>
-</section>
 <footer>
   <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2, using the ScatterFlow content pack.</div>
 </footer>

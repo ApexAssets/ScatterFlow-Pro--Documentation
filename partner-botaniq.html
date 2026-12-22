@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botaniq | ScatterFlow documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="style.css?v=84fafc08">
+</head>
+<body>
+<!-- sf:layout -->
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Show the page list"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="docs.html"><img src="images/logo.png" alt="ScatterFlow"><span>Documentation</span></a>
+  <a class="site-back" href="index.html">ScatterFlow home</a>
+  <button class="search-open" type="button" aria-label="Search the documentation"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search documentation...</span><kbd>Ctrl K</kbd></button>
+</header>
+<nav class="sidebar" aria-label="Documentation pages">
+  <a class="side-home" href="docs.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Docs home</span></a>
+  <details class="side-group">
+    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Getting Started</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <a href="getting-started.html">Installation and preferences</a>
+    <a href="content-pack.html">Content pack and the Asset Browser</a>
+    <a href="megascans.html">Megascans installer</a>
+    <a href="license.html">License</a>
+  </details>
+  <details class="side-group">
+    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="scatter-setup.html">Surface, Instances and Scattering</a>
+    <a href="manual.html">Manual Mode</a>
+    <a href="scale-rotation.html">Scale and Rotation</a>
+    <a href="culling-proximity.html">Culling and Proximity</a>
+    <a href="ecosystem.html">Ecosystem</a>
+    <a href="abiotic.html">Abiotic masks</a>
+    <a href="texture-masks.html">Texture Masks</a>
+    <a href="dynamics.html">Dynamics</a>
+    <a href="materials.html">Materials</a>
+    <a href="biomes.html">Biomes</a>
+    <a href="optimization.html">Optimization</a>
+    <a href="quick-tools.html">Quick Tools</a>
+  </details>
+  <details class="side-group">
+    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>Environment Tools</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <a href="wind.html">Wind</a>
+    <a href="seasons.html">Seasons</a>
+    <a href="sky.html">Sky</a>
+    <a href="water.html">Water</a>
+    <a href="ivy.html">Ivy</a>
+    <a href="weather.html">Weather and Atmosphere</a>
+    <a href="river.html">River</a>
+    <a href="decals.html">Decals</a>
+    <a href="physics.html">Physics</a>
+  </details>
+  <details class="side-group" open>
+    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 6 10h3l-4 6h5v6h4v-6h5l-4-6h3z"/></svg><span>Partner Biomes</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <a href="partner-botaniq.html" class="active" aria-current="page">botaniq</a>
+    <a href="partner-dynamic-pine.html">Dynamic Pine Biomes</a>
+    <a href="partner-gscatter.html">GScatter environments</a>
+  </details>
+  <details class="side-group">
+    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13.5" r="1"/></svg><span>Sync</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <a href="export.html">Export</a>
+  </details>
+  <details class="side-group">
+    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 7.5v6a3 3 0 0 0 6 0v-6"/></svg><span>Unreal Engine</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <a href="unreal.html">Setup and Sync</a>
+    <a href="unreal-scatter.html">Scatter Layers</a>
+    <a href="unreal-wind.html">Wind</a>
+    <a href="unreal-play.html">Play</a>
+    <a href="unreal-sky.html">Sky</a>
+    <a href="unreal-weather.html">Weather</a>
+    <a href="unreal-water.html">Water</a>
+    <a href="unreal-ivy.html">Ivy</a>
+  </details>
+  <details class="side-group">
+    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="5"/><circle cx="9" cy="11.5" r="1.6"/><circle cx="15" cy="11.5" r="1.6"/><path d="M9 16h6"/></svg><span>Godot</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <a href="godot.html">Setup and Sync</a>
+    <a href="godot-scatter.html">Scatter Layers</a>
+    <a href="godot-wind.html">Wind</a>
+    <a href="godot-play.html">Play</a>
+    <a href="godot-sky.html">Sky</a>
+    <a href="godot-weather.html">Weather</a>
+    <a href="godot-water.html">Water</a>
+    <a href="godot-ivy.html">Ivy</a>
+  </details>
+</nav>
+<!-- /sf:layout -->
+<main class="content" id="content"><!-- sf:main -->
+<header class="top">
+  <div class="wrap">
+    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Partner Biomes</div>
+    <h1>botaniq</h1>
+    <p>Biomes for the botaniq plant and tree library, full and lite</p>
+  </div>
+</header>
+
+<nav class="jump">
+  <div class="wrap">
+    <a href="#install">Installing</a>
+    <a href="#find">Finding the biomes</a>
+    <a href="#biomes">The biomes</a>
+  </div>
+</nav>
+
+<section id="intro">
+  <div class="wrap">
+    <p class="lead">The botaniq biome packs add ready-made biomes built from botaniq's plants and trees: 66 for botaniq full and 65 for botaniq lite, from meadows and flowers to forests, dry land, and winter. Every biome also brings a matching ground material. The biomes use botaniq's models, so you need botaniq too.</p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Installing</h2>
+
+    <article class="card" id="install-botaniq">
+      <div class="clip win"><video src="videos/botaniq-install.mp4" poster="videos/botaniq-install.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Install the asset pack and the biomes</h3>
+        <p>You need botaniq's asset pack (a .paq file, such as <code>botaniq_full-7.3.0.paq</code>) and the biome pack that matches it: <code>botaniq_full-7.3.flow</code> for botaniq full, or <code>botaniq_lite-7.3.flow</code> for botaniq lite. Install the asset pack first.</p>
+        <p>In ScatterFlow's preferences, click the <code>Add asset library</code> button and pick an empty folder for botaniq. Choose that library in the <code>Install into</code> menu, then click the <code>Install asset libraries</code> button and choose the .paq file.</p>
+        <p>Then click the <code>Install biome packs</code> button and choose the biome pack. When the icon next to the biome folder shows a checkmark, the biomes can find their models.</p>
+        <div class="note"><strong>Already have botaniq?</strong>
+        If botaniq is already installed on your computer, click the <code>Add asset library</code> button and pick the folder that holds <code>botaniq_full</code> or <code>botaniq_lite</code> instead of installing it again. With botaniq full installed, the lite biomes work too.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="find">
+  <div class="wrap">
+    <h2>Finding the biomes</h2>
+
+    <article class="card" id="find-botaniq">
+      <div class="clip win"><video src="videos/botaniq-import.mp4" poster="videos/botaniq-import.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>In the Biome Browser</h3>
+        <p>In the Biome Browser, the biomes are listed under <code>botaniq</code> (or <code>botaniq lite</code>) in the categories. Click the arrow next to it to see its groups, such as Flowers, Meadows, and Winter.</p>
+        <p>Import them like any other biome. Each one puts its ground material on your surface; if your surface already has a material, ScatterFlow asks first. See <a href="biomes.html#surface-material">Surface material</a>.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="biomes">
+  <div class="wrap">
+    <h2>The biomes</h2>
+    <p class="lead">Every biome in botaniq full. botaniq lite has the same biomes, apart from one Aquatic biome.</p>
+    <h3 class="gallery-head">Aquatic</h3>
+    <div class="biome-grid">
+      <figure><img src="images/partners/botaniq/aqua-biome-01.jpg" alt="Aqua Biome 01" loading="lazy"><figcaption>Aqua Biome 01</figcaption></figure>
+      <figure><img src="images/partners/botaniq/aqua-biome-02.jpg" alt="Aqua Biome 02" loading="lazy"><figcaption>Aqua Biome 02</figcaption></figure>
+      <figure><img src="images/partners/botaniq/aqua-biome-03.jpg" alt="Aqua Biome 03" loading="lazy"><figcaption>Aqua Biome 03</figcaption></figure>
+    </div>
+    <h3 class="gallery-head">Autumn</h3>
+    <div class="biome-grid">
+      <figure><img src="images/partners/botaniq/autumn-biome-01.jpg" alt="Autumn Biome 01" loading="lazy"><figcaption>Autumn Biome 01</figcaption></figure>
+      <figure><img src="images/partners/botaniq/autumn-biome-02.jpg" alt="Autumn Biome 02" loading="lazy"><figcaption>Autumn Biome 02</figcaption></figure>
+      <figure><img src="images/partners/botaniq/autumn-biome-03.jpg" alt="Autumn Biome 03" loading="lazy"><figcaption>Autumn Biome 03</figcaption></figure>
+      <figure><img src="images/partners/botaniq/autumn-biome-04.jpg" alt="Autumn Biome 04" loading="lazy"><figcaption>Autumn Biome 04</figcaption></figure>
+      <figure><img src="images/partners/botaniq/autumn-biome-05.jpg" alt="Autumn Biome 05" loading="lazy"><figcaption>Autumn Biome 05</figcaption></figure>
+    </div>
+    <h3 class="gallery-head">Coniferous</h3>
+    <div class="biome-grid">
+      <figure><img src="images/partners/botaniq/coniferous-biome-01.jpg" alt="Coniferous Biome 01" loading="lazy"><figcaption>Coniferous Biome 01</figcaption></figure>
+      <figure><img src="images/partners/botaniq/coniferous-biome-02.jpg" alt="Coniferous Biome 02" loading="lazy"><figcaption>Coniferous Biome 02</figcaption></figure>
+      <figure><img src="images/partners/botaniq/coniferous-biome-03.jpg" alt="Coniferous Biome 03" loading="lazy"><figcaption>Coniferous Biome 03</figcaption></figure>
+      <figure><img src="images/partners/botaniq/coniferous-biome-04.jpg" alt="Coniferous Biome 04" loading="lazy"><figcaption>Coniferous Biome 04</figcaption></figure>
+      <figure><img src="images/partners/botaniq/coniferous-biome-05.jpg" alt="Coniferous Biome 05" loading="lazy"><figcaption>Coniferous Biome 05</figcaption></figure>
+      <figure><img src="images/partners/botaniq/coniferous-biome-06.jpg" alt="Coniferous Biome 06" loading="lazy"><figcaption>Coniferous Biome 06</figcaption></figure>
+      <figure><img src="images/partners/botaniq/coniferous-biome-07.jpg" alt="Coniferous Biome 07" loading="lazy"><figcaption>Coniferous Biome 07</figcaption></figure>
+      <figure><img src="images/partners/botaniq/coniferous-biome-08.jpg" alt="Coniferous Biome 08" loading="lazy"><figcaption>Coniferous Biome 08</figcaption></figure>
+      <figure><img src="images/partners/botaniq/coniferous-biome-09.jpg" alt="Coniferous Biome 09" loading="lazy"><figcaption>Coniferous Biome 09</figcaption></figure>
+    </div>
+    <h3 class="gallery-head">Deciduous</h3>
+    <div class="biome-grid">
+      <figure><img src="images/partners/botaniq/deciduous-biome-01.jpg" alt="Deciduous Biome 01" loading="lazy"><figcaption>Deciduous Biome 01</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-02.jpg" alt="Deciduous Biome 02" loading="lazy"><figcaption>Deciduous Biome 02</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-03.jpg" alt="Deciduous Biome 03" loading="lazy"><figcaption>Deciduous Biome 03</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-04.jpg" alt="Deciduous Biome 04" loading="lazy"><figcaption>Deciduous Biome 04</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-05.jpg" alt="Deciduous Biome 05" loading="lazy"><figcaption>Deciduous Biome 05</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-06.jpg" alt="Deciduous Biome 06" loading="lazy"><figcaption>Deciduous Biome 06</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-07.jpg" alt="Deciduous Biome 07" loading="lazy"><figcaption>Deciduous Biome 07</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-08.jpg" alt="Deciduous Biome 08" loading="lazy"><figcaption>Deciduous Biome 08</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-09.jpg" alt="Deciduous Biome 09" loading="lazy"><figcaption>Deciduous Biome 09</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-10.jpg" alt="Deciduous Biome 10" loading="lazy"><figcaption>Deciduous Biome 10</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-11.jpg" alt="Deciduous Biome 11" loading="lazy"><figcaption>Deciduous Biome 11</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-12.jpg" alt="Deciduous Biome 12" loading="lazy"><figcaption>Deciduous Biome 12</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-13.jpg" alt="Deciduous Biome 13" loading="lazy"><figcaption>Deciduous Biome 13</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-14.jpg" alt="Deciduous Biome 14" loading="lazy"><figcaption>Deciduous Biome 14</figcaption></figure>
+      <figure><img src="images/partners/botaniq/deciduous-biome-15.jpg" alt="Deciduous Biome 15" loading="lazy"><figcaption>Deciduous Biome 15</figcaption></figure>
+    </div>
+    <h3 class="gallery-head">Dry</h3>
+    <div class="biome-grid">
+      <figure><img src="images/partners/botaniq/dry-biome-01.jpg" alt="Dry Biome 01" loading="lazy"><figcaption>Dry Biome 01</figcaption></figure>
+      <figure><img src="images/partners/botaniq/dry-biome-02.jpg" alt="Dry Biome 02" loading="lazy"><figcaption>Dry Biome 02</figcaption></figure>
+      <figure><img src="images/partners/botaniq/dry-biome-03.jpg" alt="Dry Biome 03" loading="lazy"><figcaption>Dry Biome 03</figcaption></figure>
+      <figure><img src="images/partners/botaniq/dry-biome-04.jpg" alt="Dry Biome 04" loading="lazy"><figcaption>Dry Biome 04</figcaption></figure>
+      <figure><img src="images/partners/botaniq/dry-biome-05.jpg" alt="Dry Biome 05" loading="lazy"><figcaption>Dry Biome 05</figcaption></figure>
+      <figure><img src="images/partners/botaniq/dry-biome-06.jpg" alt="Dry Biome 06" loading="lazy"><figcaption>Dry Biome 06</figcaption></figure>
+      <figure><img src="images/partners/botaniq/dry-biome-07.jpg" alt="Dry Biome 07" loading="lazy"><figcaption>Dry Biome 07</figcaption></figure>
+    </div>
+    <h3 class="gallery-head">Flowers</h3>
+    <div class="biome-grid">
+      <figure><img src="images/partners/botaniq/flowers-biome-01.jpg" alt="Flowers Biome 01" loading="lazy"><figcaption>Flowers Biome 01</figcaption></figure>
+      <figure><img src="images/partners/botaniq/flowers-biome-02.jpg" alt="Flowers Biome 02" loading="lazy"><figcaption>Flowers Biome 02</figcaption></figure>
+      <figure><img src="images/partners/botaniq/flowers-biome-03.jpg" alt="Flowers Biome 03" loading="lazy"><figcaption>Flowers Biome 03</figcaption></figure>
+      <figure><img src="images/partners/botaniq/flowers-biome-04.jpg" alt="Flowers Biome 04" loading="lazy"><figcaption>Flowers Biome 04</figcaption></figure>
+      <figure><img src="images/partners/botaniq/flowers-biome-05.jpg" alt="Flowers Biome 05" loading="lazy"><figcaption>Flowers Biome 05</figcaption></figure>
+      <figure><img src="images/partners/botaniq/flowers-biome-06.jpg" alt="Flowers Biome 06" loading="lazy"><figcaption>Flowers Biome 06</figcaption></figure>
+      <figure><img src="images/partners/botaniq/flowers-biome-07.jpg" alt="Flowers Biome 07" loading="lazy"><figcaption>Flowers Biome 07</figcaption></figure>
+      <figure><img src="images/partners/botaniq/flowers-biome-08.jpg" alt="Flowers Biome 08" loading="lazy"><figcaption>Flowers Biome 08</figcaption></figure>
+      <figure><img src="images/partners/botaniq/flowers-biome-09.jpg" alt="Flowers Biome 09" loading="lazy"><figcaption>Flowers Biome 09</figcaption></figure>
+    </div>
+    <h3 class="gallery-head">Meadows</h3>
+    <div class="biome-grid">
+      <figure><img src="images/partners/botaniq/grass-biome-01.jpg" alt="Grass Biome 01" loading="lazy"><figcaption>Grass Biome 01</figcaption></figure>
+      <figure><img src="images/partners/botaniq/grass-biome-02.jpg" alt="Grass Biome 02" loading="lazy"><figcaption>Grass Biome 02</figcaption></figure>
+      <figure><img src="images/partners/botaniq/grass-biome-03.jpg" alt="Grass Biome 03" loading="lazy"><figcaption>Grass Biome 03</figcaption></figure>
+      <figure><img src="images/partners/botaniq/grass-biome-04.jpg" alt="Grass Biome 04" loading="lazy"><figcaption>Grass Biome 04</figcaption></figure>
+    </div>
+    <h3 class="gallery-head">Tropical</h3>
+    <div class="biome-grid">
+      <figure><img src="images/partners/botaniq/tropical-biome-01.jpg" alt="Tropical Biome 01" loading="lazy"><figcaption>Tropical Biome 01</figcaption></figure>
+      <figure><img src="images/partners/botaniq/tropical-biome-02.jpg" alt="Tropical Biome 02" loading="lazy"><figcaption>Tropical Biome 02</figcaption></figure>
+      <figure><img src="images/partners/botaniq/tropical-biome-03.jpg" alt="Tropical Biome 03" loading="lazy"><figcaption>Tropical Biome 03</figcaption></figure>
+      <figure><img src="images/partners/botaniq/tropical-biome-04.jpg" alt="Tropical Biome 04" loading="lazy"><figcaption>Tropical Biome 04</figcaption></figure>
+      <figure><img src="images/partners/botaniq/tropical-biome-05.jpg" alt="Tropical Biome 05" loading="lazy"><figcaption>Tropical Biome 05</figcaption></figure>
+      <figure><img src="images/partners/botaniq/tropical-biome-06.jpg" alt="Tropical Biome 06" loading="lazy"><figcaption>Tropical Biome 06</figcaption></figure>
+      <figure><img src="images/partners/botaniq/tropical-biome-07.jpg" alt="Tropical Biome 07" loading="lazy"><figcaption>Tropical Biome 07</figcaption></figure>
+      <figure><img src="images/partners/botaniq/tropical-biome-08.jpg" alt="Tropical Biome 08" loading="lazy"><figcaption>Tropical Biome 08</figcaption></figure>
+      <figure><img src="images/partners/botaniq/tropical-biome-09.jpg" alt="Tropical Biome 09" loading="lazy"><figcaption>Tropical Biome 09</figcaption></figure>
+    </div>
+    <h3 class="gallery-head">Winter</h3>
+    <div class="biome-grid">
+      <figure><img src="images/partners/botaniq/winter-biome-01.jpg" alt="Winter Biome 01" loading="lazy"><figcaption>Winter Biome 01</figcaption></figure>
+      <figure><img src="images/partners/botaniq/winter-biome-02.jpg" alt="Winter Biome 02" loading="lazy"><figcaption>Winter Biome 02</figcaption></figure>
+      <figure><img src="images/partners/botaniq/winter-biome-03.jpg" alt="Winter Biome 03" loading="lazy"><figcaption>Winter Biome 03</figcaption></figure>
+      <figure><img src="images/partners/botaniq/winter-biome-04.jpg" alt="Winter Biome 04" loading="lazy"><figcaption>Winter Biome 04</figcaption></figure>
+      <figure><img src="images/partners/botaniq/winter-biome-05.jpg" alt="Winter Biome 05" loading="lazy"><figcaption>Winter Biome 05</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2.</div>
+</footer>
+
+<!-- /sf:main --></main>
+
+<script src="app.js?v=6f286b24"></script>
+<script type="module" src="search.js?v=86d615e8"></script>
+</body>
+</html>

@@ -8,17 +8,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=bb84e0d8">
+<link rel="stylesheet" href="style.css?v=84fafc08">
 </head>
 <body>
 <!-- sf:layout -->
 <header class="topbar">
   <button class="menu-btn" type="button" aria-label="Show the page list"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brand" href="index.html"><img src="images/logo.png" alt="ScatterFlow"><span>Documentation</span></a>
+  <a class="brand" href="docs.html"><img src="images/logo.png" alt="ScatterFlow"><span>Documentation</span></a>
+  <a class="site-back" href="index.html">ScatterFlow home</a>
   <button class="search-open" type="button" aria-label="Search the documentation"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search documentation...</span><kbd>Ctrl K</kbd></button>
 </header>
 <nav class="sidebar" aria-label="Documentation pages">
-  <a class="side-home" href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+  <a class="side-home" href="docs.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Docs home</span></a>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Getting Started</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
     <a href="getting-started.html">Installation and preferences</a>
@@ -44,11 +45,21 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>Environment Tools</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="weather.html">Weather and Atmosphere</a>
+    <a href="wind.html">Wind</a>
+    <a href="seasons.html">Seasons</a>
+    <a href="sky.html">Sky</a>
+    <a href="water.html">Water</a>
     <a href="ivy.html">Ivy</a>
+    <a href="weather.html">Weather and Atmosphere</a>
     <a href="river.html">River</a>
     <a href="decals.html">Decals</a>
     <a href="physics.html">Physics</a>
+  </details>
+  <details class="side-group">
+    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 6 10h3l-4 6h5v6h4v-6h5l-4-6h3z"/></svg><span>Partner Biomes</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <a href="partner-botaniq.html">botaniq</a>
+    <a href="partner-dynamic-pine.html">Dynamic Pine Biomes</a>
+    <a href="partner-gscatter.html">GScatter environments</a>
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13.5" r="1"/></svg><span>Sync</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
@@ -81,16 +92,14 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">ScatterFlow documentation</a> / Scatter</div>
+    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Scatter</div>
     <h1>Materials</h1>
-    <p>Adjust seasons, snow, dryness, and lawn stripes from the ScatterFlow panel</p>
+    <p>Adjust dryness, lawn stripes and the look of a layer's plants</p>
   </div>
 </header>
 
 <nav class="jump">
   <div class="wrap">
-    <a href="#seasons">Seasons</a>
-    <a href="#snow">Snow</a>
     <a href="#dryness">Dryness Control</a>
     <a href="#stripes">Lawn Stripes</a>
     <a href="#list">Material List</a>
@@ -101,49 +110,7 @@
   <div class="wrap">
     <p class="lead">The Materials section, at the bottom of the Scatter tab, adjusts the materials on the layer selected in the System List.</p>
     <p class="lead">Plants from the ScatterFlow content pack are set up for these controls. For your own assets, what you can change depends on their materials.</p>
-  </div>
-</section>
-
-<section id="seasons">
-  <div class="wrap">
-    <h2>Seasons</h2>
-
-    <article class="card" id="season-stage">
-      <div class="clip"><video src="videos/materials-seasons.mp4" poster="videos/materials-seasons.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Season Stage</h3>
-        <p>Moves the planting through Spring, Summer, Autumn, and Winter. The header shows the current season and how far through it you are.</p>
-        <p><code>Season Amount</code> sets how strong the seasonal colour change is. At 0, plants keep their original colours.</p>
-      </div>
-    </article>
-
-    <article class="card" id="season-settings">
-      <div class="clip"><video src="videos/materials-season-settings.mp4" poster="videos/materials-season-settings.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Season Settings</h3>
-        <ul class="facts"><li><b>Seasons Blend</b> 0.5</li><li><b>Color Variation Blend</b> 5</li><li><b>Color Variation Seed</b> 0</li></ul>
-        <p>These settings stop every plant from changing colour at the same time.</p>
-        <p><code>Seasons Blend</code> sets how much the plants differ in seasonal progress. Lower values give a more even change. Higher values let some plants run ahead of others.</p>
-        <p><code>Color Variation Blend</code> sets the size of the areas that change together, and <code>Color Variation Seed</code> rearranges them.</p>
-        <p><code>Leaf Randomness</code> adds variation between individual leaves. The <code>Season Colors</code> colour ramp sets the colours for each season.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="snow">
-  <div class="wrap">
-    <h2>Snow</h2>
-
-    <article class="card" id="leaf-snow-amount">
-      <div class="clip"><video src="videos/materials-snow.mp4" poster="videos/materials-snow.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Leaf Snow Amount</h3>
-        <ul class="facts"><li><b>Default</b> 0</li></ul>
-        <p>Sets how much snow covers the leaves, from none at 0 to fully white at 1. Around 0.3 gives a light dusting.</p>
-        <p>It is in the Seasons panel, below Season Colors. Content pack trees also have <code>Trunk Snow Amount</code> for snow on the bark.</p>
-      </div>
-    </article>
+    <div class="note"><strong>Looking for Seasons and Snow?</strong> They moved to the <a href="seasons.html">Seasons tab</a>, where they work for the whole scene.</div>
   </div>
 </section>
 
@@ -173,7 +140,7 @@
       <div>
         <h3>Mowing stripes</h3>
         <ul class="facts"><li><b>Stripe Scale</b> 0.23</li><li><b>Angle</b> 0&deg;</li><li><b>Distortion</b> 0</li></ul>
-        <p>Adds light and dark bands, like a freshly mown lawn. It is on by default in lawn biomes. <code>Stripes ON/OFF</code> turns it on or off, and <code>Stripe Brightness</code> sets the contrast.</p>
+        <p>Adds light and dark bands, like a freshly mown lawn. It only shows for lawn grass and is on by default in lawn biomes. <code>Stripes ON/OFF</code> turns it on or off, and <code>Stripe Brightness</code> sets the contrast.</p>
         <p><code>Stripe Scale</code> sets the width of the bands. <code>Angle</code> rotates them, and <code>Position Offset</code> slides them sideways.</p>
         <p><code>Distortion</code> makes the edges less regular, for stripes that should not look perfectly straight.</p>
         <p><code>Stripe Spread Min</code> and <code>Max</code> set how sharp the edge between light and dark bands is.</p>
@@ -197,7 +164,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2, using the ScatterFlow content pack.</div>
+  <div class="wrap">Updated for ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>

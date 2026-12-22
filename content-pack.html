@@ -8,17 +8,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=bb84e0d8">
+<link rel="stylesheet" href="style.css?v=84fafc08">
 </head>
 <body>
 <!-- sf:layout -->
 <header class="topbar">
   <button class="menu-btn" type="button" aria-label="Show the page list"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brand" href="index.html"><img src="images/logo.png" alt="ScatterFlow"><span>Documentation</span></a>
+  <a class="brand" href="docs.html"><img src="images/logo.png" alt="ScatterFlow"><span>Documentation</span></a>
+  <a class="site-back" href="index.html">ScatterFlow home</a>
   <button class="search-open" type="button" aria-label="Search the documentation"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search documentation...</span><kbd>Ctrl K</kbd></button>
 </header>
 <nav class="sidebar" aria-label="Documentation pages">
-  <a class="side-home" href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+  <a class="side-home" href="docs.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Docs home</span></a>
   <details class="side-group" open>
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Getting Started</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
     <a href="getting-started.html">Installation and preferences</a>
@@ -44,11 +45,21 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>Environment Tools</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="weather.html">Weather and Atmosphere</a>
+    <a href="wind.html">Wind</a>
+    <a href="seasons.html">Seasons</a>
+    <a href="sky.html">Sky</a>
+    <a href="water.html">Water</a>
     <a href="ivy.html">Ivy</a>
+    <a href="weather.html">Weather and Atmosphere</a>
     <a href="river.html">River</a>
     <a href="decals.html">Decals</a>
     <a href="physics.html">Physics</a>
+  </details>
+  <details class="side-group">
+    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 6 10h3l-4 6h5v6h4v-6h5l-4-6h3z"/></svg><span>Partner Biomes</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <a href="partner-botaniq.html">botaniq</a>
+    <a href="partner-dynamic-pine.html">Dynamic Pine Biomes</a>
+    <a href="partner-gscatter.html">GScatter environments</a>
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13.5" r="1"/></svg><span>Sync</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
@@ -81,7 +92,7 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">ScatterFlow documentation</a> / Getting started</div>
+    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Getting started</div>
     <h1>Content pack and the Asset Browser</h1>
     <p>Browse ScatterFlow plants, rocks, and props, then place them directly or use them in scatter layers</p>
   </div>
@@ -89,7 +100,7 @@
 
 <nav class="jump">
   <div class="wrap">
-    <a href="#library">Adding the library</a>
+    <a href="#library">The Asset Browser</a>
     <a href="#browse">Browsing the pack</a>
     <a href="#drop">Dropping assets in</a>
     <a href="#scatter">Scattering an asset</a>
@@ -104,18 +115,15 @@
 
 <section id="library">
   <div class="wrap">
-    <h2>Adding the library</h2>
-    <p class="lead">To see the content pack in the Asset Browser, add its folder to Blender's own asset libraries once. This is separate from ScatterFlow's <a href="getting-started.html#content">Asset Libraries</a>, which tell biomes where to find their models.</p>
+    <h2>The library in the Asset Browser</h2>
+    <p class="lead">Every asset library you add in ScatterFlow's preferences also shows up in Blender's Asset Browser, so the content pack is ready to browse once it is installed.</p>
 
-    <article class="card" id="set-the-asset-library-path">
-      <div class="clip win"><video src="videos/content-library-path.mp4" poster="videos/content-library-path.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card text" id="set-the-asset-library-path">
       <div>
-        <h3>Set the asset library path</h3>
-        <p>In <code>Edit &gt; Preferences</code>, open <code>Asset Libraries</code>, click the <code>+</code> button, and choose the <code>ScatterFlow_Pro_ContentPack</code> folder. Pick the folder itself, not a file inside it.</p>
-        <p>Set the <code>Import Method</code> menu to <code>Append</code>, so assets you add become editable copies in your file.</p>
-        <p>The library then appears in the library menu of every Asset Browser.</p>
-        <div class="note"><strong>Update the path after moving the library.</strong>
-        If the assets disappear after you move the folder, set the <code>Path</code> field here to its new location.</div>
+        <h3>Asset Browser libraries</h3>
+        <p>ScatterFlow adds each of its asset libraries to Blender's own list of asset libraries, under the same name. Pick it from the library menu at the top of any Asset Browser.</p>
+        <p>Removing a library in ScatterFlow's preferences also removes it from the Asset Browser. A folder you added to Blender yourself is left as it is.</p>
+        <p>To change how assets are added to your file, open <code>Edit &gt; Preferences</code>, go to <code>Asset Libraries</code>, and set the library's <code>Import Method</code> menu. <code>Append</code> makes editable copies.</p>
       </div>
     </article>
   </div>
@@ -148,7 +156,7 @@
       <div>
         <h3>Drag and drop</h3>
         <p>Drag an asset into the 3D viewport. It lands on the surface under your cursor.</p>
-        <p>Most assets hold several variations, which arrive in a row inside a collection named after the asset. Move them around or delete the ones you do not need.</p>
+        <p>Each asset is a single model. Its preview shows it beside a person for scale, with its size.</p>
         <p>Materials are included. Use Material Preview or Rendered shading to see the textures.</p>
         <p>For props you place by hand, <a href="quick-tools.html">Randomize Transform</a> adds variety and <a href="quick-tools.html">Snap to Ground</a> places them on the terrain.</p>
       </div>
@@ -163,18 +171,19 @@
     <article class="card" id="from-an-asset-to-a-scatter-layer">
       <div class="clip win"><video src="videos/content-scatter.mp4" poster="videos/content-scatter.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>From an asset to a scatter layer</h3>
-        <p>An asset's collection of variations can be scattered directly.</p>
-        <p>Drag the asset into the scene, choose an <code>Emitter</code> in the ScatterFlow panel, and click the <code>+</code> button to add a layer. In the <code>Instances</code> section, set the <code>Type</code> menu to <code>Multiple Instances</code> and pick the asset's collection. Then raise <code>Density / m²</code> to fill the surface with its variations.</p>
-        <p>From there, adjust the layer like any other, with <a href="scale-rotation.html">Scale, Rotation</a>, <a href="abiotic.html">masks</a>, and <a href="dynamics.html">Wind</a>. Supported content pack <a href="materials.html">materials</a> also respond to the season, snow, and dryness settings.</p>
-        <p>You can hide the original objects or move them out of view, but keep them in the file. The layer uses them as its source.</p>
+        <h3>From assets to a scatter layer</h3>
+        <p>Select the assets you want in the Asset Browser and drag them onto the <code>Instances</code> field of a layer. They go into a new collection named after the layer, and the layer scatters them all.</p>
+        <p>Hold <code>Ctrl</code> while you drop to add them to the collection the layer already uses.</p>
+        <p>From there, adjust the layer like any other, with <a href="scale-rotation.html">Scale, Rotation</a>, <a href="abiotic.html">masks</a>, and <a href="wind.html">wind</a>. Supported content pack <a href="materials.html">materials</a> also respond to the <a href="seasons.html">seasons</a>, snow, and dryness settings.</p>
+        <p>The dropped models are hidden in the scene. Keep them in the file: the layer uses them as its source.</p>
+        <div class="note"><strong>Dropping on the Instances field needs the ScatterFlow build of Blender.</strong> In another Blender, drag the assets into the scene, put them in a collection and pick it in the Instances field.</div>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2, using the ScatterFlow content pack.</div>
+  <div class="wrap">Updated for ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>

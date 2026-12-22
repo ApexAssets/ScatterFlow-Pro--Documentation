@@ -3,495 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ScatterFlow documentation</title>
+<title>ScatterFlow Pro | One add-on. Endless environments.</title>
+<meta name="description" content="Scatter, paint and shape whole environments in Blender with ready-made biomes, ivy and weather, and a viewport that stays fast with ScatterFlow Nano.">
+<meta property="og:title" content="ScatterFlow Pro | One add-on. Endless environments.">
+<meta property="og:description" content="Scatter, paint and shape whole environments in Blender with ready-made biomes, ivy and weather, and a viewport that stays fast with ScatterFlow Nano.">
+<meta property="og:image" content="media/home/hero.jpg">
 <link rel="icon" href="images/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=bb84e0d8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;650&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<!-- sf:layout -->
-<header class="topbar">
-  <button class="menu-btn" type="button" aria-label="Show the page list"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brand" href="index.html"><img src="images/logo.png" alt="ScatterFlow"><span>Documentation</span></a>
-  <button class="search-open" type="button" aria-label="Search the documentation"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search documentation...</span><kbd>Ctrl K</kbd></button>
-</header>
-<nav class="sidebar" aria-label="Documentation pages">
-  <a class="side-home active" href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
-  <details class="side-group">
-    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Getting Started</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="getting-started.html">Installation and preferences</a>
-    <a href="content-pack.html">Content pack and the Asset Browser</a>
-    <a href="megascans.html">Megascans installer</a>
-    <a href="license.html">License</a>
-  </details>
-  <details class="side-group">
-    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
-    <a href="scatter-setup.html">Surface, Instances and Scattering</a>
-    <a href="manual.html">Manual Mode</a>
-    <a href="scale-rotation.html">Scale and Rotation</a>
-    <a href="culling-proximity.html">Culling and Proximity</a>
-    <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
-    <a href="texture-masks.html">Texture Masks</a>
-    <a href="dynamics.html">Dynamics</a>
-    <a href="materials.html">Materials</a>
-    <a href="biomes.html">Biomes</a>
-    <a href="optimization.html">Optimization</a>
-    <a href="quick-tools.html">Quick Tools</a>
-  </details>
-  <details class="side-group">
-    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>Environment Tools</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="weather.html">Weather and Atmosphere</a>
-    <a href="ivy.html">Ivy</a>
-    <a href="river.html">River</a>
-    <a href="decals.html">Decals</a>
-    <a href="physics.html">Physics</a>
-  </details>
-  <details class="side-group">
-    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13.5" r="1"/></svg><span>Sync</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="export.html">Export</a>
-  </details>
-  <details class="side-group">
-    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 7.5v6a3 3 0 0 0 6 0v-6"/></svg><span>Unreal Engine</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="unreal.html">Setup and Sync</a>
-    <a href="unreal-scatter.html">Scatter Layers</a>
-    <a href="unreal-wind.html">Wind</a>
-    <a href="unreal-play.html">Play</a>
-    <a href="unreal-sky.html">Sky</a>
-    <a href="unreal-weather.html">Weather</a>
-    <a href="unreal-water.html">Water</a>
-    <a href="unreal-ivy.html">Ivy</a>
-  </details>
-  <details class="side-group">
-    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="5"/><circle cx="9" cy="11.5" r="1.6"/><circle cx="15" cy="11.5" r="1.6"/><path d="M9 16h6"/></svg><span>Godot</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="godot.html">Setup and Sync</a>
-    <a href="godot-scatter.html">Scatter Layers</a>
-    <a href="godot-wind.html">Wind</a>
-    <a href="godot-play.html">Play</a>
-    <a href="godot-sky.html">Sky</a>
-    <a href="godot-weather.html">Weather</a>
-    <a href="godot-water.html">Water</a>
-    <a href="godot-ivy.html">Ivy</a>
-  </details>
-</nav>
-<!-- /sf:layout -->
-<main class="content" id="content"><!-- sf:main -->
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><img src="images/logo.png" alt="ScatterFlow"></a>
+  <nav><a href="features.html">Features</a><a href="index.html#biomes">Biomes</a><a href="partners.html">Partners</a><a href="docs.html">Docs</a></nav>
+  <a class="btn primary small" href="#buy">Get ScatterFlow</a>
+  <button class="menu" type="button" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
 <section class="hero">
-  <div class="hero-text">
-    <p class="kicker">Natural environments for Blender</p>
-    <h1><b>ScatterFlow</b> Documentation</h1>
-    <p>New to ScatterFlow? Start here, or explore the guides whenever you need a hand.</p>
-    <button class="search-open big" type="button"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Ask or search, e.g. "trees on steep slopes"</span><kbd>Ctrl K</kbd></button>
-    <div class="hero-links">
-      <a class="btn primary" href="getting-started.html">Get Started <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn" href="export.html">Export to Unreal and Godot</a>
+  <video class="bgv" src="media/home/hero.mp4" poster="media/home/hero.jpg" autoplay muted loop playsinline></video><div class="grain"></div>
+  <div class="wrap">
+    <a class="news up" href="#wind"><b>New</b>Wind, Sky, Water, Seasons and a new Ivy</a>
+    <p class="kicker up">Scattering and environments for Blender</p>
+    <h1 class="up u1">One add&#8209;on. <em class="s">Endless</em> environments.</h1>
+    <p class="lede up u2">Paint, scatter and shape entire worlds in Blender, from a single lawn to a whole valley.</p>
+    <div class="ctas up u3"><a class="btn primary" href="#buy">Get ScatterFlow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn play-trailer" type="button"><span class="tri"></span>Watch the trailer</button></div>
+  </div>
+  <div class="caption"><span>Rendered with</span><b>ScatterFlow Pro</b></div>
+  <a class="scroll-cue" href="#stats" aria-label="Scroll"></a>
+</section>
+<section class="stats" id="stats"><div class="wrap">
+  <div class="stat rv"><b>31</b><span>ready-made ScatterFlow biomes, one click each</span></div>
+  <div class="stat rv d1"><b>149</b><span>partner biomes for botaniq and Dynamic Pine</span></div>
+  <div class="stat rv d2"><b>35&times;</b><span>faster viewport on dense scenes with ScatterFlow Nano</span></div>
+  <div class="stat rv d3"><b>Live</b><span>sync to Unreal Engine and Godot</span></div>
+</div></section>
+<section class="cine" id="engine"><video class="bgv" data-src="media/home/scatter.mp4" poster="media/home/scatter.jpg" muted loop playsinline preload="none"></video>
+  <div class="wrap"><div class="cine-copy">
+    <p class="eyebrow rv">The scatter engine</p>
+    <h2 class="big rv d1">Every plant <em class="s">exactly</em> where it belongs.</h2>
+    <p class="rv d2">ScatterFlow places plants by the rules of real terrain: slope, height, texture, paths, and the plants around them. Change a setting and the whole scene follows, live.</p>
+  </div></div>
+</section>
+<section class="band tight"><div class="wrap">
+  <div class="intro"><div><h2 class="big rv" style="font-size:clamp(32px,4vw,56px)">From a single mushroom <em class="s">to a whole valley.</em></h2></div>
+  <p class="rv d1">The same engine scatters a close-up forest floor and a landscape that runs to the horizon, with full detail where the camera looks.</p></div>
+  <div class="details">
+    <figure class="rv"><img src="media/home/detail-mushrooms.jpg" alt="Mushrooms on a forest floor" loading="lazy"><figcaption>Forest floor, up close</figcaption></figure>
+    <figure class="rv d1"><img src="media/home/detail-clover.jpg" alt="Clover and wildflowers" loading="lazy"><figcaption>Clover and wildflowers</figcaption></figure>
+    <figure class="rv d2"><img src="media/home/detail-desert.jpg" alt="A desert with cacti" loading="lazy"><figcaption>Desert</figcaption></figure>
+    <figure class="rv d3"><img src="media/home/detail-forest.jpg" alt="Woodland ground cover" loading="lazy"><figcaption>Woodland</figcaption></figure>
+  </div>
+  <a class="textlink rv" href="features.html#control">Explore the scatter tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></section>
+<section class="band"><div class="glow-bg"></div><div class="wrap">
+  <div class="split flip">
+    <div class="copy rv"><p class="eyebrow">ScatterFlow Nano</p><h2 class="big">Heavy scenes. <em class="s">Light</em> viewport.</h2>
+      <p>Nano draws dense scatters as lightweight stand-ins while you work, so a scene of almost a million instances stays smooth to navigate. Final renders always use the full detail.</p>
+      <div class="numbers"><div><b>35<small>&times;</small></b><span>faster redraws in Solid view</span></div>
+      <div><b>178<small>ms</small></b><span>Material Preview, down from 6.3 s</span></div>
+      <div><b>144<small>ms</small></b><span>EEVEE Rendered, down from 6.3 s</span></div></div>
+      <a class="textlink" href="optimization.html#nano">About Nano <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="rv d1"><div class="window"><div class="bar"><i></i><i></i><i></i><span>Viewport · Nano off and on</span></div>
+      <video data-src="media/home/nano.mp4" poster="media/home/nano.jpg" muted loop playsinline preload="none"></video></div></div>
+  </div>
+</div></section>
+<section class="band" id="biomes"><div class="wrap">
+  <div class="intro"><div><p class="eyebrow rv">Biomes</p><h2 class="big rv d1">A whole world in <em class="s">one click.</em></h2></div>
+  <p class="rv d2">Pick a biome and a complete planting grows onto your terrain: grasses, flowers, shrubs, rocks and debris, already layered and balanced. Every layer stays editable.</p></div>
+  <div class="trio"><figure class="frame rv"><video data-src="media/home/biome-jungle.mp4" poster="media/home/biome-jungle.jpg" muted loop playsinline preload="none"></video><figcaption>Tropical</figcaption></figure><figure class="frame rv"><video data-src="media/home/biome-wetland.mp4" poster="media/home/biome-wetland.jpg" muted loop playsinline preload="none"></video><figcaption>Wetland</figcaption></figure><figure class="frame rv"><video data-src="media/home/biome-dewberry.mp4" poster="media/home/biome-dewberry.jpg" muted loop playsinline preload="none"></video><figcaption>Dewberry Patch</figcaption></figure></div>
+</div>
+<div class="marquee rv" style="margin-top:70px"><div class="track"><a class="tile" href="biomes.html"><img src="images/site/biomes/bentgrass-lawn.jpg" alt="BentGrass Lawn" loading="lazy"><span>BentGrass Lawn</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/bermuda-lawn.jpg" alt="Bermuda Lawn" loading="lazy"><span>Bermuda Lawn</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/construction-debris-v1.jpg" alt="Construction Debris_V1" loading="lazy"><span>Construction Debris_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/dandelion-meadow.jpg" alt="Dandelion Meadow" loading="lazy"><span>Dandelion Meadow</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/desert-v1.jpg" alt="Desert_V1" loading="lazy"><span>Desert_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/desert-v2.jpg" alt="Desert_V2" loading="lazy"><span>Desert_V2</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/dewberry-patch.jpg" alt="Dewberry Patch" loading="lazy"><span>Dewberry Patch</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/dry-wild-meadow.jpg" alt="Dry Wild Meadow" loading="lazy"><span>Dry Wild Meadow</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/fern-forest.jpg" alt="Fern Forest" loading="lazy"><span>Fern Forest</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/forest-floor-v1.jpg" alt="Forest Floor_V1" loading="lazy"><span>Forest Floor_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/forest-floor-v2.jpg" alt="Forest Floor_V2" loading="lazy"><span>Forest Floor_V2</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/forestfloor-v3.jpg" alt="ForestFloor_V3" loading="lazy"><span>ForestFloor_V3</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/garbage-pile-v1.jpg" alt="GarbagePile_V1" loading="lazy"><span>GarbagePile_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/garbage-pile-v2.jpg" alt="Garbage Pile_V2" loading="lazy"><span>Garbage Pile_V2</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/garbage-pile-v3.jpg" alt="Garbage Pile_V3" loading="lazy"><span>Garbage Pile_V3</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/bentgrass-lawn.jpg" alt="BentGrass Lawn" loading="lazy"><span>BentGrass Lawn</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/bermuda-lawn.jpg" alt="Bermuda Lawn" loading="lazy"><span>Bermuda Lawn</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/construction-debris-v1.jpg" alt="Construction Debris_V1" loading="lazy"><span>Construction Debris_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/dandelion-meadow.jpg" alt="Dandelion Meadow" loading="lazy"><span>Dandelion Meadow</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/desert-v1.jpg" alt="Desert_V1" loading="lazy"><span>Desert_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/desert-v2.jpg" alt="Desert_V2" loading="lazy"><span>Desert_V2</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/dewberry-patch.jpg" alt="Dewberry Patch" loading="lazy"><span>Dewberry Patch</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/dry-wild-meadow.jpg" alt="Dry Wild Meadow" loading="lazy"><span>Dry Wild Meadow</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/fern-forest.jpg" alt="Fern Forest" loading="lazy"><span>Fern Forest</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/forest-floor-v1.jpg" alt="Forest Floor_V1" loading="lazy"><span>Forest Floor_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/forest-floor-v2.jpg" alt="Forest Floor_V2" loading="lazy"><span>Forest Floor_V2</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/forestfloor-v3.jpg" alt="ForestFloor_V3" loading="lazy"><span>ForestFloor_V3</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/garbage-pile-v1.jpg" alt="GarbagePile_V1" loading="lazy"><span>GarbagePile_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/garbage-pile-v2.jpg" alt="Garbage Pile_V2" loading="lazy"><span>Garbage Pile_V2</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/garbage-pile-v3.jpg" alt="Garbage Pile_V3" loading="lazy"><span>Garbage Pile_V3</span></a></div><div class="track rev"><a class="tile" href="biomes.html"><img src="images/site/biomes/overgrown-lawn.jpg" alt="Overgrown Lawn" loading="lazy"><span>Overgrown Lawn</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/overgrown-wild-meadow.jpg" alt="Overgrown Wild Meadow" loading="lazy"><span>Overgrown Wild Meadow</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/ryegrass-lawn.jpg" alt="RyeGrass Lawn" loading="lazy"><span>RyeGrass Lawn</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/sparse-wild-meadow.jpg" alt="Sparse Wild Meadow" loading="lazy"><span>Sparse Wild Meadow</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/tropical-v1.jpg" alt="Tropical_V1" loading="lazy"><span>Tropical_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/tropical-v2.jpg" alt="Tropical_V2" loading="lazy"><span>Tropical_V2</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/tundra.jpg" alt="Tundra" loading="lazy"><span>Tundra</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wasteland-v1.jpg" alt="Wasteland_V1" loading="lazy"><span>Wasteland_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wetland-v1.jpg" alt="Wetland_V1" loading="lazy"><span>Wetland_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wetland-v2.jpg" alt="Wetland_V2" loading="lazy"><span>Wetland_V2</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wetland-v3.jpg" alt="Wetland_V3" loading="lazy"><span>Wetland_V3</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wild-meadow.jpg" alt="Wild Meadow" loading="lazy"><span>Wild Meadow</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wild-meadow-v2.jpg" alt="Wild Meadow_V2" loading="lazy"><span>Wild Meadow_V2</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wild-meadow-v3.jpg" alt="Wild Meadow_V3" loading="lazy"><span>Wild Meadow_V3</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wild-meadow-v4.jpg" alt="Wild Meadow_V4" loading="lazy"><span>Wild Meadow_V4</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wildclover-field.jpg" alt="WildClover Field" loading="lazy"><span>WildClover Field</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/overgrown-lawn.jpg" alt="Overgrown Lawn" loading="lazy"><span>Overgrown Lawn</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/overgrown-wild-meadow.jpg" alt="Overgrown Wild Meadow" loading="lazy"><span>Overgrown Wild Meadow</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/ryegrass-lawn.jpg" alt="RyeGrass Lawn" loading="lazy"><span>RyeGrass Lawn</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/sparse-wild-meadow.jpg" alt="Sparse Wild Meadow" loading="lazy"><span>Sparse Wild Meadow</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/tropical-v1.jpg" alt="Tropical_V1" loading="lazy"><span>Tropical_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/tropical-v2.jpg" alt="Tropical_V2" loading="lazy"><span>Tropical_V2</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/tundra.jpg" alt="Tundra" loading="lazy"><span>Tundra</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wasteland-v1.jpg" alt="Wasteland_V1" loading="lazy"><span>Wasteland_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wetland-v1.jpg" alt="Wetland_V1" loading="lazy"><span>Wetland_V1</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wetland-v2.jpg" alt="Wetland_V2" loading="lazy"><span>Wetland_V2</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wetland-v3.jpg" alt="Wetland_V3" loading="lazy"><span>Wetland_V3</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wild-meadow.jpg" alt="Wild Meadow" loading="lazy"><span>Wild Meadow</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wild-meadow-v2.jpg" alt="Wild Meadow_V2" loading="lazy"><span>Wild Meadow_V2</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wild-meadow-v3.jpg" alt="Wild Meadow_V3" loading="lazy"><span>Wild Meadow_V3</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wild-meadow-v4.jpg" alt="Wild Meadow_V4" loading="lazy"><span>Wild Meadow_V4</span></a><a class="tile" href="biomes.html"><img src="images/site/biomes/wildclover-field.jpg" alt="WildClover Field" loading="lazy"><span>WildClover Field</span></a></div></div>
+<div class="wrap"><a class="textlink rv" href="biomes.html">How biomes work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</section>
+<section class="cine" id="wind"><video class="bgv" data-src="media/home/wind.mp4" poster="media/home/wind.jpg" muted loop playsinline preload="none"></video>
+  <div class="wrap"><div class="cine-copy">
+    <p class="eyebrow rv">Wind <span class="new-tag">New</span></p>
+    <h2 class="big rv d1">Plants that move like <em class="s">the real thing.</em></h2>
+    <p class="rv d2">Grass sways, branches bend and leaves flutter, in the viewport, in EEVEE and in Cycles. Every plant is recognised by its shape, so grass, shrubs and trees each move in their own way.</p>
+    <a class="textlink rv d3" href="wind.html">About Wind <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></div>
+</section>
+<section class="band tight"><div class="wrap"><div class="trio"><figure class="frame rv"><video data-src="media/home/wind-reeds.mp4" poster="media/home/wind-reeds.jpg" muted loop playsinline preload="none"></video><figcaption>Reeds</figcaption></figure><figure class="frame rv"><video data-src="media/home/wind-hills.mp4" poster="media/home/wind-hills.jpg" muted loop playsinline preload="none"></video><figcaption>Grass hills</figcaption></figure><figure class="frame rv"><video data-src="media/home/wind-birch-up.mp4" poster="media/home/wind-birch-up.jpg" muted loop playsinline preload="none"></video><figcaption>Birches in a breeze</figcaption></figure></div></div></section>
+<section class="cine right" id="ivy"><video class="bgv" data-src="media/home/ivy.mp4" poster="media/home/ivy.jpg" muted loop playsinline preload="none"></video>
+  <div class="wrap"><div class="cine-copy">
+    <p class="eyebrow rv">Ivy <span class="new-tag">New</span></p>
+    <h2 class="big rv d1">Grow ivy over <em class="s">anything.</em></h2>
+    <p class="rv d2">Plant it with a click and it climbs walls, pillars and ruins, hangs from edges and keeps clear of windows. Leaves, flowers and presets come ready-made, and it moves in the wind.</p>
+    <a class="textlink rv d3" href="ivy.html">About Ivy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></div>
+</section>
+<section class="band tight"><div class="wrap"><div class="trio"><figure class="frame rv"><video data-src="media/home/ivy-clematis.mp4" poster="media/home/ivy-clematis.jpg" muted loop playsinline preload="none"></video><figcaption>Clematis</figcaption></figure><figure class="frame rv"><video data-src="media/home/ivy-petrea.mp4" poster="media/home/ivy-petrea.jpg" muted loop playsinline preload="none"></video><figcaption>Petrea</figcaption></figure><figure class="frame rv"><video data-src="media/home/ivy-hanging.mp4" poster="media/home/ivy-hanging.jpg" muted loop playsinline preload="none"></video><figcaption>Hanging vines</figcaption></figure></div></div></section>
+<section class="cine" id="water"><video class="bgv" data-src="media/home/water.mp4" poster="media/home/water.jpg" muted loop playsinline preload="none"></video>
+  <div class="wrap"><div class="cine-copy">
+    <p class="eyebrow rv">Water <span class="new-tag">New</span></p>
+    <h2 class="big rv d1">Lakes and seas that <em class="s">look real.</em></h2>
+    <p class="rv d2">Waves that the wind drives onto the shore, foam where they break, caustics and light under the surface. Objects float and leave a wake, and the ground near the water turns wet.</p>
+    <a class="textlink rv d3" href="water.html">About Water <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></div>
+</section>
+<section class="band tight"><div class="wrap"><div class="trio"><figure class="frame rv"><video data-src="media/home/water-jetty.mp4" poster="media/home/water-jetty.jpg" muted loop playsinline preload="none"></video><figcaption>A wake behind a float</figcaption></figure><figure class="frame rv"><video data-src="media/home/water-waterline.mp4" poster="media/home/water-waterline.jpg" muted loop playsinline preload="none"></video><figcaption>At the waterline</figcaption></figure><figure class="frame rv"><video data-src="media/home/water-under.mp4" poster="media/home/water-under.jpg" muted loop playsinline preload="none"></video><figcaption>Under water</figcaption></figure></div></div></section>
+<section class="cine right" id="sky"><video class="bgv" data-src="media/home/sky.mp4" poster="media/home/sky.jpg" muted loop playsinline preload="none"></video>
+  <div class="wrap"><div class="cine-copy">
+    <p class="eyebrow rv">Sky <span class="new-tag">New</span></p>
+    <h2 class="big rv d1">From midday <em class="s">to the stars.</em></h2>
+    <p class="rv d2">Set the time of day and the light follows: an atmosphere, volumetric clouds that cast shadows, a real sun and moon, stars, the Milky Way and aurora. In EEVEE and Cycles.</p>
+    <a class="textlink rv d3" href="sky.html">About Sky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div></div>
+</section>
+<section class="band tight"><div class="wrap">
+  <div class="split">
+    <div class="copy rv"><p class="eyebrow">A day in seconds</p><h2 class="big" style="font-size:clamp(30px,3.6vw,50px)">One slider, <em class="s">every hour.</em></h2>
+      <p>Drag the time of day, or start from a preset such as Golden Hour, Foggy Morning or Milky Way. The sky lights your scene with its own sun and moon.</p></div>
+    <div class="rv d1"><div class="window"><div class="bar"><i></i><i></i><i></i><span>ScatterFlow Sky · time-lapse</span></div>
+      <video data-src="media/home/sky-timelapse.mp4" poster="media/home/sky-timelapse.jpg" muted loop playsinline preload="none"></video></div></div>
+  </div>
+</div></section>
+<section class="band" id="weather"><div class="wrap">
+  <div class="intro"><div><p class="eyebrow rv">Weather</p><h2 class="big rv d1">Change the weather, <em class="s">not the scene.</em></h2></div>
+  <p class="rv d2">Rain, snow and snow cover drop straight in from the Asset Browser. Turn a clear afternoon into a storm in seconds.</p></div>
+  <div class="switcher rv">
+    <div class="screens">
+      <video class="on" data-w="clear" data-src="media/home/weather-clear.mp4" poster="media/home/weather-clear.jpg" muted loop playsinline preload="none"></video>
+      <video data-w="rain" data-src="media/home/weather-rain.mp4" poster="media/home/weather-rain.jpg" muted loop playsinline preload="none"></video>
+      <video data-w="snow" data-src="media/home/weather-snow.mp4" poster="media/home/weather-snow.jpg" muted loop playsinline preload="none"></video>
     </div>
+    <div class="switch" role="tablist"><button class="on" data-w="clear" role="tab">Clear</button><button data-w="rain" role="tab">Rain</button><button data-w="snow" role="tab">Snow</button></div>
   </div>
+  <a class="textlink rv" href="weather.html">About weather <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></section>
+<section class="band tight"><div class="wrap"><div class="more">
+  <a class="more-card rv" href="features.html"><span class="eyebrow">Features</span><h3>Seasons, rivers, physics, decals, Unreal and Godot sync, and more.</h3><span class="go">See every feature <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a class="more-card rv d1" href="partners.html"><span class="eyebrow">Partners</span><h3>Ready-made biomes for botaniq and Dynamic Pine Biomes.</h3><span class="go">Explore partner biomes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</div></div></section>
+<section class="finale" id="buy"><img class="bg" src="media/home/weather-clear.jpg" alt="" loading="lazy">
+  <div class="wrap"><p class="eyebrow rv">ScatterFlow Pro</p><h2 class="big rv d1">Build your next world <em class="s">today.</em></h2>
+  <p class="rv d2">Everything on this page comes in one add-on for Blender. Wind, Sky, Water and Ivy run on the ScatterFlow build of Blender, which comes with it.</p>
+  <div class="ctas rv d3"><a class="btn primary" href="#buy">Get ScatterFlow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="getting-started.html">Read the getting started guide</a></div></div>
 </section>
-<section class="topics">
-  <h2>Browse by Topic</h2>
-  <p class="sub">Choose a topic to explore.</p>
-  <div class="topic-grid">
-    <a class="topic" href="#start">
-      <img src="videos/content-browse.jpg" alt="">
-      <div>
-        <h3><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Getting Started<svg class="icon go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
-        <p>Everything you need to get up and running with ScatterFlow.</p>
-        <span class="count">4 pages &middot; 11 videos</span>
-      </div>
-    </a>
-    <a class="topic" href="#scatter">
-      <img src="videos/group-create.jpg" alt="">
-      <div>
-        <h3><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg>Scattering<svg class="icon go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
-        <p>Explore ScatterFlow’s scattering tools, from setting up your first scatter layer to refining how it looks in your scene.</p>
-        <span class="count">13 pages &middot; 119 videos</span>
-      </div>
-    </a>
-    <a class="topic" href="#environment">
-      <img src="videos/atmos-leaves.jpg" alt="">
-      <div>
-        <h3><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>Environment Tools<svg class="icon go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
-        <p>Explore tools for building environments in Blender. Learn how to create rivers, grow ivy, and add weather effects like rain and snow.</p>
-        <span class="count">5 pages &middot; 61 videos</span>
-      </div>
-    </a>
-    <a class="topic" href="#engines">
-      <img src="videos/export-run.jpg" alt="">
-      <div>
-        <h3><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>Sync<svg class="icon go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
-        <p>Learn how to connect Blender to Unreal Engine or Godot and export objects and scatter layers to your project.</p>
-        <span class="count">1 pages &middot; 6 videos</span>
-      </div>
-    </a>
-    <a class="topic" href="#unreal">
-      <img src="videos/ue-water-presets.jpg" alt="">
-      <div>
-        <h3><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 7.5v6a3 3 0 0 0 6 0v-6"/></svg>Unreal Engine<svg class="icon go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
-        <p>Get started with the ScatterFlow plugin for Unreal Engine, from importing your Blender scene to refining it in Unreal.</p>
-        <span class="count">8 pages &middot; 86 videos</span>
-      </div>
-    </a>
-    <a class="topic" href="#godot">
-      <img src="videos/gd-water-presets.jpg" alt="">
-      <div>
-        <h3><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="5"/><circle cx="9" cy="11.5" r="1.6"/><circle cx="15" cy="11.5" r="1.6"/><path d="M9 16h6"/></svg>Godot<svg class="icon go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3>
-        <p>Get started with Godot, from importing your Blender scene to refining it in your project.</p>
-        <span class="count">8 pages &middot; 68 videos</span>
-      </div>
-    </a>
+<div class="tv" role="dialog" aria-label="ScatterFlow Pro trailer"><button class="x" type="button" aria-label="Close">&times;</button>
+  <video data-src="media/home/trailer.mp4" poster="media/home/trailer.jpg" controls playsinline preload="none"></video></div>
+<footer class="foot"><div class="wrap">
+  <div><img src="images/logo.png" alt="ScatterFlow"><p style="max-width:300px;margin:14px 0 0">One add-on. Endless environments.</p></div>
+  <div class="cols">
+    <div><h4>Product</h4><a href="features.html">Features</a><a href="index.html#biomes">Biomes</a><a href="features.html#engines">Unreal and Godot</a><a href="partners.html">Partner biomes</a></div>
+    <div><h4>Learn</h4><a href="docs.html">Documentation</a><a href="getting-started.html">Getting started</a><a href="biomes.html">Biome Browser</a><a href="export.html">Export</a></div>
+    <div><h4>About</h4><a href="partners.html#become">Become a partner</a><a href="license.html">License</a></div>
   </div>
-</section>
-<section class="topic-pages" id="start">
-  <h2><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Getting Started</h2>
-  <div class="tiles">
-    <a class="tile" href="getting-started.html">
-      <img src="videos/install-addon.jpg" alt="Blender&#x27;s Preferences showing ScatterFlow installed">
-      <div>
-        <h3>Installation and preferences</h3>
-        <p>Install the add-on and its content, and set the defaults for new layers.</p>
-        <span class="count">4 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="content-pack.html">
-      <img src="videos/content-browse.jpg" alt="The ScatterFlow content pack in Blender&#x27;s Asset Browser">
-      <div>
-        <h3>Content pack and the Asset Browser</h3>
-        <p>Browse the ScatterFlow assets, drop them into a scene and scatter them.</p>
-        <span class="count">4 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="megascans.html">
-      <img src="videos/megascans-use.jpg" alt="A scanned Roman column in the viewport with its material nodes below">
-      <div>
-        <h3>Megascans installer</h3>
-        <p>Install a Megascans download as a ready-to-use asset with its material set up.</p>
-        <span class="count">3 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="license.html">
-      <img src="images/cover.jpg" alt="ScatterFlow Pro">
-      <div>
-        <h3>License</h3>
-        <p>The ScatterFlow Pro License Agreement: biomes, ScatterFlow Nano, and general terms.</p>
-        <span class="count">0 videos</span>
-      </div>
-    </a>
-  </div>
-</section>
-<section class="topic-pages" id="scatter">
-  <h2><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg>Scattering</h2>
-  <div class="tiles">
-    <a class="tile" href="layers.html">
-      <img src="videos/group-create.jpg" alt="A meadow of trees, bushes and rocks beside the System List">
-      <div>
-        <h3>Emitter, layers and groups</h3>
-        <p>Choose an emitter, then add, duplicate, hide and group scatter layers.</p>
-        <span class="count">11 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="scatter-setup.html">
-      <img src="videos/surface-type.jpg" alt="Ground cover scattered across a meadow around large boulders">
-      <div>
-        <h3>Surface, Instances and Scattering</h3>
-        <p>Where a layer scatters, what it scatters and how much.</p>
-        <span class="count">8 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="manual.html">
-      <img src="videos/manual-area.jpg" alt="Trees painted in bands across a meadow with the brush dials on the left">
-      <div>
-        <h3>Manual Mode</h3>
-        <p>Paint instances by hand with nine brushes: place, move, scale, thin and comb.</p>
-        <span class="count">12 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="scale-rotation.html">
-      <img src="videos/scale-random.jpg" alt="A wood with trees of many different sizes">
-      <div>
-        <h3>Scale and Rotation</h3>
-        <p>Size, stretch and random variation; turning, snapping and aligning to the ground.</p>
-        <span class="count">7 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="culling-proximity.html">
-      <img src="videos/proximity-curve-distance.jpg" alt="A path cleared through a wood along a curve">
-      <div>
-        <h3>Culling and Proximity</h3>
-        <p>Painted vertex-group masks, and clearing or gathering around objects and curves.</p>
-        <span class="count">13 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="ecosystem.html">
-      <img src="videos/ecosystem-ring.jpg" alt="Bushes growing in bands around boulders">
-      <div>
-        <h3>Ecosystem</h3>
-        <p>Make one layer grow near another, or keep away from it.</p>
-        <span class="count">5 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="abiotic.html">
-      <img src="videos/elevation-height.jpg" alt="A forest stopping at the tree line of a mountain">
-      <div>
-        <h3>Abiotic masks</h3>
-        <p>Slope, Elevation and Angle: place a layer by the shape of the ground.</p>
-        <span class="count">10 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="texture-masks.html">
-      <img src="videos/image-falloff.jpg" alt="The ScatterFlow logo spelled out in plants on a field">
-      <div>
-        <h3>Texture Masks</h3>
-        <p>Noise, Lines, Tiles and Image: break a layer into patches, rows, a grid or any shape.</p>
-        <span class="count">14 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="dynamics.html">
-      <img src="videos/collision.jpg" alt="A ball pressing a hollow into a field of grass">
-      <div>
-        <h3>Dynamics</h3>
-        <p>Wind, animated transition effects and collision with moving objects.</p>
-        <span class="count">8 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="materials.html">
-      <img src="videos/materials-seasons.jpg" alt="A meadow in autumn colours">
-      <div>
-        <h3>Materials</h3>
-        <p>Seasons, snow, dry patches and lawn stripes for ScatterFlow plants.</p>
-        <span class="count">5 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="biomes.html">
-      <img src="videos/biome-find.jpg" alt="The Biome Browser showing preview pictures of biomes">
-      <div>
-        <h3>Biomes</h3>
-        <p>The Biome Browser: find a ready-made planting, import it whole or layer by layer, and export your own.</p>
-        <span class="count">10 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="optimization.html">
-      <img src="videos/nano-performance.jpg" alt="A desert of Joshua trees drawn with ScatterFlow Nano">
-      <div>
-        <h3>Optimization</h3>
-        <p>Viewport density, stand-in meshes, culling, the Decimator and ScatterFlow Nano.</p>
-        <span class="count">12 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="quick-tools.html">
-      <img src="videos/randomize-options.jpg" alt="Trees and rocks at random sizes and angles on a hillside">
-      <div>
-        <h3>Quick Tools</h3>
-        <p>Randomize Transform and Snap to Ground, for objects you place by hand.</p>
-        <span class="count">4 videos</span>
-      </div>
-    </a>
-  </div>
-</section>
-<section class="topic-pages" id="environment">
-  <h2><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>Environment Tools</h2>
-  <div class="tiles">
-    <a class="tile" href="weather.html">
-      <img src="videos/atmos-leaves.jpg" alt="Autumn leaves falling across a meadow">
-      <div>
-        <h3>Weather and Atmosphere</h3>
-        <p>Rain, snow, wind, falling leaves, embers and dust from the content pack.</p>
-        <span class="count">9 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="ivy.html">
-      <img src="videos/ivy-visibility.jpg" alt="A flowering climber growing up a wall">
-      <div>
-        <h3>Ivy</h3>
-        <p>Draw climbing plants onto walls and shape their vines, leaves and flowers.</p>
-        <span class="count">15 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="river.html">
-      <img src="videos/river-material.jpg" alt="A river winding through a green valley">
-      <div>
-        <h3>River</h3>
-        <p>Draw a river on a terrain, shape its water and scatter rocks along its banks.</p>
-        <span class="count">11 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="decals.html">
-      <img src="videos/decal-list.jpg" alt="A logo, a stain and hazard stripes placed on a wall and floor">
-      <div>
-        <h3>Decals</h3>
-        <p>Place logos, stains and markings on any surface and adjust their look.</p>
-        <span class="count">6 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="physics.html">
-      <img src="videos/physics-push.jpg" alt="Barrels and tyres piled against a wall">
-      <div>
-        <h3>Physics</h3>
-        <p>Drop, pile and push objects with real collisions, then convert them to a scatter.</p>
-        <span class="count">20 videos</span>
-      </div>
-    </a>
-  </div>
-</section>
-<section class="topic-pages" id="engines">
-  <h2><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>Sync</h2>
-  <div class="tiles">
-    <a class="tile" href="export.html">
-      <img src="videos/export-run.jpg" alt="The Game Engine Bridge panel connected to Unreal">
-      <div>
-        <h3>Export</h3>
-        <p>Send objects and scatter layers to Unreal Engine or Godot.</p>
-        <span class="count">6 videos</span>
-      </div>
-    </a>
-  </div>
-</section>
-<section class="topic-pages" id="unreal">
-  <h2><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 7.5v6a3 3 0 0 0 6 0v-6"/></svg>Unreal Engine</h2>
-  <div class="tiles">
-    <a class="tile" href="unreal.html">
-      <img src="videos/ue-water-presets.jpg" alt="Setup and Sync">
-      <div>
-        <h3>Setup and Sync</h3>
-        <p>Install the plugin, link Unreal to Blender, receive scenes and send edits back.</p>
-        <span class="count">8 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="unreal-scatter.html">
-      <img src="videos/ue-mode.jpg" alt="Scatter Layers">
-      <div>
-        <h3>Scatter Layers</h3>
-        <p>Edit layers in Unreal: exact or procedural placement, scale, rotation and masks.</p>
-        <span class="count">23 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="unreal-wind.html">
-      <img src="videos/ue-wind.jpg" alt="Wind">
-      <div>
-        <h3>Wind</h3>
-        <p>Global wind and per-layer wind for ScatterFlow plants.</p>
-        <span class="count">2 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="unreal-play.html">
-      <img src="videos/ue-play.jpg" alt="Play">
-      <div>
-        <h3>Play</h3>
-        <p>Walk or fly through your level with a ready-made character.</p>
-        <span class="count">3 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="unreal-sky.html">
-      <img src="videos/ue-sky-presets.jpg" alt="Sky">
-      <div>
-        <h3>Sky</h3>
-        <p>Time of day, sun path, clouds, fog and night sky.</p>
-        <span class="count">15 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="unreal-weather.html">
-      <img src="videos/ue-weather-rain.jpg" alt="Weather">
-      <div>
-        <h3>Weather</h3>
-        <p>Rain and snow presets, wet surfaces, puddles and snow cover.</p>
-        <span class="count">17 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="unreal-water.html">
-      <img src="videos/ue-water-presets.jpg" alt="Water">
-      <div>
-        <h3>Water</h3>
-        <p>Add a body of water and set its waves, colour and foam.</p>
-        <span class="count">8 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="unreal-ivy.html">
-      <img src="videos/ue-ivy-growth.jpg" alt="Ivy">
-      <div>
-        <h3>Ivy</h3>
-        <p>Grow procedural ivy and set its vines, leaves and flowers.</p>
-        <span class="count">10 videos</span>
-      </div>
-    </a>
-  </div>
-</section>
-<section class="topic-pages" id="godot">
-  <h2><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="5"/><circle cx="9" cy="11.5" r="1.6"/><circle cx="15" cy="11.5" r="1.6"/><path d="M9 16h6"/></svg>Godot</h2>
-  <div class="tiles">
-    <a class="tile" href="godot.html">
-      <img src="videos/gd-water-presets.jpg" alt="Setup and Sync">
-      <div>
-        <h3>Setup and Sync</h3>
-        <p>Install the plugin, link Godot to Blender, receive scenes and send edits back.</p>
-        <span class="count">6 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="godot-scatter.html">
-      <img src="videos/gd-mode.jpg" alt="Scatter Layers">
-      <div>
-        <h3>Scatter Layers</h3>
-        <p>Edit layers in Godot: exact or procedural placement, masks and meshes.</p>
-        <span class="count">22 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="godot-wind.html">
-      <img src="videos/gd-global-wind.jpg" alt="Wind">
-      <div>
-        <h3>Wind</h3>
-        <p>Global wind and per-layer wind for ScatterFlow plants.</p>
-        <span class="count">2 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="godot-play.html">
-      <img src="videos/gd-play.jpg" alt="Play">
-      <div>
-        <h3>Play</h3>
-        <p>Walk or fly through your scene with a ready-made character.</p>
-        <span class="count">3 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="godot-sky.html">
-      <img src="videos/gd-sky-presets.jpg" alt="Sky">
-      <div>
-        <h3>Sky</h3>
-        <p>Time of day, sun path, moon, clouds, fog and the weather link.</p>
-        <span class="count">11 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="godot-weather.html">
-      <img src="videos/gd-weather-presets.jpg" alt="Weather">
-      <div>
-        <h3>Weather</h3>
-        <p>Rain and snow presets, wet surfaces, puddles, and snow cover.</p>
-        <span class="count">10 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="godot-water.html">
-      <img src="videos/gd-water-presets.jpg" alt="Water">
-      <div>
-        <h3>Water</h3>
-        <p>Add a body of water and set its waves, colour and foam.</p>
-        <span class="count">4 videos</span>
-      </div>
-    </a>
-    <a class="tile" href="godot-ivy.html">
-      <img src="videos/gd-ivy-growth.jpg" alt="Ivy">
-      <div>
-        <h3>Ivy</h3>
-        <p>Grow procedural ivy and set its vines, leaves and flowers.</p>
-        <span class="count">10 videos</span>
-      </div>
-    </a>
-  </div>
-</section>
-<footer><div class="wrap">Recorded with ScatterFlow 1.0.9 in Blender 5.2, the ScatterFlow plugin for Unreal Engine 5.8 and ScatterFlow Link for Godot 4.7.</div></footer>
-
-<!-- /sf:main --></main>
-
-<script src="app.js?v=6f286b24"></script>
-<script type="module" src="search.js?v=86d615e8"></script>
+  <p class="note">ScatterFlow Pro, by ApexAssets. Blender is a trademark of the Blender Foundation. Unreal Engine is a trademark of Epic Games. Partner names belong to their owners.</p>
+</div></footer>
+<script src="site.js"></script>
 </body>
 </html>

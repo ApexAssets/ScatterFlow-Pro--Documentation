@@ -8,17 +8,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=bb84e0d8">
+<link rel="stylesheet" href="style.css?v=84fafc08">
 </head>
 <body>
 <!-- sf:layout -->
 <header class="topbar">
   <button class="menu-btn" type="button" aria-label="Show the page list"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brand" href="index.html"><img src="images/logo.png" alt="ScatterFlow"><span>Documentation</span></a>
+  <a class="brand" href="docs.html"><img src="images/logo.png" alt="ScatterFlow"><span>Documentation</span></a>
+  <a class="site-back" href="index.html">ScatterFlow home</a>
   <button class="search-open" type="button" aria-label="Search the documentation"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search documentation...</span><kbd>Ctrl K</kbd></button>
 </header>
 <nav class="sidebar" aria-label="Documentation pages">
-  <a class="side-home" href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+  <a class="side-home" href="docs.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Docs home</span></a>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Getting Started</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
     <a href="getting-started.html">Installation and preferences</a>
@@ -44,11 +45,21 @@
   </details>
   <details class="side-group" open>
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>Environment Tools</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="weather.html">Weather and Atmosphere</a>
+    <a href="wind.html">Wind</a>
+    <a href="seasons.html">Seasons</a>
+    <a href="sky.html">Sky</a>
+    <a href="water.html">Water</a>
     <a href="ivy.html" class="active" aria-current="page">Ivy</a>
+    <a href="weather.html">Weather and Atmosphere</a>
     <a href="river.html">River</a>
     <a href="decals.html">Decals</a>
     <a href="physics.html">Physics</a>
+  </details>
+  <details class="side-group">
+    <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 6 10h3l-4 6h5v6h4v-6h5l-4-6h3z"/></svg><span>Partner Biomes</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
+    <a href="partner-botaniq.html">botaniq</a>
+    <a href="partner-dynamic-pine.html">Dynamic Pine Biomes</a>
+    <a href="partner-gscatter.html">GScatter environments</a>
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="18" cy="13.5" r="1"/></svg><span>Sync</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
@@ -81,271 +92,34 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">ScatterFlow documentation</a> / Ivy tab</div>
+    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Ivy layers</div>
     <h1>Ivy</h1>
-    <p>Draw climbing plants on surfaces and control their stems, leaves, flowers, and growth</p>
+    <p>Ivy that climbs walls, pillars and ruins</p>
   </div>
 </header>
 
-<nav class="jump">
-  <div class="wrap">
-    <a href="#add">Adding ivy</a>
-    <a href="#mode">Ivy Mode</a>
-    <a href="#visibility">Visibility and the Ivy List</a>
-    <a href="#sources">Changing leaves and flowers</a>
-    <a href="#growth">Growth</a>
-    <a href="#leaves">Leaves</a>
-    <a href="#flowers">Flowers</a>
-    <a href="#wind">Wind</a>
-    <a href="#optimization">Optimization</a>
-    <a href="#bake">Ivy Bake</a>
-  </div>
-</nav>
-
 <section id="intro">
   <div class="wrap">
-    <p class="lead">The <code>Ivy</code> tab grows climbing plants on objects such as walls, trunks, and rocks. You draw the main stems, ScatterFlow adds the vines, branches, leaves, and flowers, and you fine-tune the result in the <code>Ivy Properties</code> panel.</p>
+    <p class="lead">Ivy is a kind of layer: plant it with a click and it climbs the objects around it, hangs from edges and keeps clear of windows and doors. Presets, leaves and flowers come ready-made, and it moves in the wind.</p>
+    <div class="note"><strong>Needs the ScatterFlow build of Blender.</strong> It comes with ScatterFlow Pro: extract it anywhere and start blender.exe.</div>
   </div>
 </section>
 
-<section id="add">
+<section id="soon">
   <div class="wrap">
-    <h2>Adding ivy</h2>
-
-    <article class="card" id="choose-a-preset">
-      <div class="clip win"><video src="videos/ivy-preset.mp4" poster="videos/ivy-preset.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card soon" id="coming-soon">
+      <div class="clip still"><img src="media/home/ivy.jpg" alt="Ivy" loading="lazy"></div>
       <div>
-        <h3>Choose a preset</h3>
-        <p>A preset gives you a plant's leaves, flowers, and growth settings in one go. The content pack includes everything from green climbers to flowering clematis.</p>
-        <p>Select a preset in the Asset Browser, under <code>Ivy &gt; Presets</code> in the <code>ScatterFlow_Pro_ContentPack</code> library. Then select your target, click <code>Add Ivy</code>, and draw. The new ivy uses that preset.</p>
-        <div class="note"><strong>A preset is optional.</strong>
-        Without one, Add Ivy creates bare stems until you assign leaves. If presets are missing, see <a href="content-pack.html#library">Adding the library</a>.</div>
-      </div>
-    </article>
-
-    <article class="card" id="add-ivy-and-draw">
-      <div class="clip"><video src="videos/ivy-add.mp4" poster="videos/ivy-add.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Add Ivy and draw</h3>
-        <p>Select the object to grow on. You can select several for the ivy to grow across. Place the 3D Cursor where the plant should start with <code>Shift + Right Click</code>, then click <code>Add Ivy</code>.</p>
-        <p>Draw the main stems on the surface. Each stroke is one stem. Press <code>Tab</code> to finish and generate the ivy.</p>
-        <div class="note"><strong>Start with a few simple strokes.</strong>
-        Your strokes are the main stems, not every vine. Branches and vines spread from them on their own, so you rarely need to draw much.</div>
-      </div>
-    </article>
-
-    <article class="card" id="edit-ivy">
-      <div class="clip"><video src="videos/ivy-edit.mp4" poster="videos/ivy-edit.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Edit Ivy</h3>
-        <p>Select an ivy in the Ivy List and click <code>Edit Ivy</code> to change its strokes. Add stems to cover more, or delete the ones you don't want. Press <code>Tab</code> to regenerate the plant.</p>
-      </div>
-    </article>
-
-    <article class="card" id="swap-the-preset">
-      <div class="clip win"><video src="videos/ivy-swap.mp4" poster="videos/ivy-swap.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Swap the preset</h3>
-        <p>To change an ivy's preset, select a new one in the Asset Browser and click <code>Swap Preset</code>, the circular-arrow button between Leaf Visibility and Flower Visibility. Your stems stay; the leaves, flowers, and growth settings are replaced.</p>
-        <p>To replace only the leaves or flowers, use the controls described under <a href="#sources">Changing leaves and flowers</a>.</p>
+        <h3>Guide coming soon</h3>
+        <p>A full guide to Ivy, with a video for every setting, is on its way.</p>
+        <p>Until then, hover over any setting in Blender to see what it does.</p>
       </div>
     </article>
   </div>
 </section>
 
-<section id="mode">
-  <div class="wrap">
-    <h2>Ivy Mode</h2>
-
-    <article class="card" id="fast-mode-and-realistic-mode">
-      <div class="clip"><video src="videos/ivy-mode.mp4" poster="videos/ivy-mode.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Fast Mode and Realistic Mode</h3>
-        <ul class="facts">
-          <li><b>Type</b> Two buttons</li>
-          <li><b>Default</b> Realistic Mode</li>
-        </ul>
-        <p><code>Realistic Mode</code> grows stems along the surface from your strokes, with vines, branches, leaves, and flowers. Use it for plants seen up close.</p>
-        <p><code>Fast Mode</code> skips the stems and just covers the target with leaves and flowers. It is lighter, so it suits distant surfaces or large areas.</p>
-        <div class="note"><strong>The available settings depend on the mode.</strong>
-        Each mode has its own settings in Ivy Properties. Ivy Bake only works in Realistic Mode.</div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="visibility">
-  <div class="wrap">
-    <h2>Visibility and the Ivy List</h2>
-
-    <article class="card" id="leaf-visibility-flower-visibility-and-the-list">
-      <div class="clip"><video src="videos/ivy-visibility.mp4" poster="videos/ivy-visibility.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Leaf Visibility, Flower Visibility and the list</h3>
-        <p>The <code>Leaf Visibility</code> and <code>Flower Visibility</code> buttons show or hide those parts of the selected ivy. Hide flowers for a plant that doesn't flower, or hide both while you shape the stems.</p>
-        <p>The <code>Ivy List</code> has one entry for each ivy in the scene. Select one to edit it. In each row, the <code>Eye</code> icon toggles viewport visibility, the <code>Camera</code> icon toggles render visibility, and the <code>Bin</code> icon deletes the ivy along with its stems and collections.</p>
-        <p>Hover over the <code>i</code> icon above the list for a quick workflow reminder.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="sources">
-  <div class="wrap">
-    <h2>Changing leaves and flowers</h2>
-    <p class="lead">The two <code>+</code> buttons swap the leaf or flower meshes without changing your stems or growth settings. The left one, beside Leaf Visibility, changes the leaves; the right one, beside Flower Visibility, changes the flowers.</p>
-
-    <article class="card" id="leaves-and-flowers-from-the-content-pack">
-      <div class="clip win"><video src="videos/ivy-sources.mp4" poster="videos/ivy-sources.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Leaves and flowers from the content pack</h3>
-        <p>Select the ivy in the Ivy List. Then pick a leaf set from <code>Ivy &gt; Leafs</code> in the Asset Browser and click the left <code>+</code>, or a flower set from <code>Ivy &gt; Flowers</code> and click the right <code>+</code>.</p>
-        <p>You can mix leaves and flowers from different plants.</p>
-        <div class="note"><strong>Use the correct replacement button.</strong>
-        Either <code>+</code> accepts whatever asset is selected, so a leaf set can end up as flowers, or a flower set as leaves.</div>
-      </div>
-    </article>
-
-    <article class="card" id="your-own-leaves-and-flowers">
-      <div class="clip win"><video src="videos/ivy-custom-sources.mp4" poster="videos/ivy-custom-sources.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Your own leaves and flowers</h3>
-        <p>Put your leaf or flower objects in a collection. If it holds several objects, the ivy uses a mix of them.</p>
-        <p>Click an empty area of the Asset Browser to clear its selection. Then select your collection in the Outliner, or an object inside it, and click the left <code>+</code> for leaves or the right <code>+</code> for flowers. The ivy keeps its overall shape.</p>
-        <p>You can also set a collection directly in <code>Ivy Properties</code>, in the <code>Leaf Source</code> field of the <a href="#leaves">Leafs</a> panel or the <code>Flower Source</code> field of the <a href="#flowers">Flowers</a> panel.</p>
-        <div class="note"><strong>Asset Browser selection takes priority.</strong>
-        If an asset is still selected there, the <code>+</code> button uses it instead of your collection. Clear the Asset Browser selection first.</div>
-        <div class="note"><strong>Place origins at the attachment point.</strong>
-        Model each leaf or flower at the size you want, with its origin where it meets the stem. Fine-tune it with <code>Leaf Size</code>, <code>Flower Size</code>, and the rotation settings.</div>
-      </div>
-    </article>
-  </div>
-</section>
-<section id="growth">
-  <div class="wrap">
-    <h2>Growth</h2>
-    <p class="lead">Expand the <code>Ivy Properties</code> panel to edit the selected plant. The <code>ivy Growth</code> panel controls its stems and branches.</p>
-
-    <article class="card" id="vines-and-branches">
-      <div class="clip"><video src="videos/ivy-growth.mp4" poster="videos/ivy-growth.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Vines and branches</h3>
-        <p><code>Vines Spread</code> sets how far vines reach from your stems. Raise it to cover more surface without drawing more. <code>Branch Spread</code> sets how far the smaller branches reach from the vines.</p>
-        <p><code>Overall Vine Size</code> sets the stem thickness. <code>Vines Surface Offset</code> sets the gap between the stems and the surface.</p>
-        <p>Under <code>Vines</code>, <code>Vine Density</code> sets the number of vines, <code>Vine Size</code> their thickness, and <code>Vine Seed</code> their arrangement.</p>
-        <p><code>Branches</code> has the same controls for branches: <code>Branch Density</code>, <code>Branch Size</code>, and <code>Branch Seed</code>. Leaves and flowers grow on branches, so more branches make a fuller plant.</p>
-        <div class="note"><strong>Use seeds to try different growth patterns.</strong>
-        Changing a seed rearranges the growth but keeps your other settings. It helps when a vine grows somewhere you don't want.</div>
-      </div>
-    </article>
-
-    <article class="card" id="growth-in-fast-mode">
-      <div class="clip"><video src="videos/ivy-fast.mp4" poster="videos/ivy-fast.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Growth in Fast Mode</h3>
-        <p><a href="#mode">Fast Mode</a> has no stems to edit, so its <code>ivy Growth</code> panel is simpler.</p>
-        <p><code>Spread</code> sets how far the coverage reaches across the target, in metres. <code>Density</code> sets how much of the surface is covered. <code>Max Scale</code> and <code>Min Scale</code> set the size range of the pieces, and <code>Seed</code> gives a different arrangement.</p>
-        <p>The Leafs, Flowers, Wind, and Optimization panels work in both modes.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="leaves">
-  <div class="wrap">
-    <h2>Leaves</h2>
-
-    <article class="card" id="leafs">
-      <div class="clip"><video src="videos/ivy-leaves.mp4" poster="videos/ivy-leaves.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Leafs</h3>
-        <p>The <code>Leafs</code> checkbox turns leaves on or off, like Leaf Visibility. <code>Leaf Source</code> is the collection the leaves come from.</p>
-        <p><code>Leaf Density</code> sets how many leaves grow along the stems, and <code>Leaf Spacing</code> the minimum gap between them. <code>Leaf Seed</code> rearranges them.</p>
-        <p><code>Leaf Size Min</code> and <code>Leaf Size Max</code> set the size range. <code>Leaf Rotation</code> and <code>Leaf Rotation2</code> add random rotation, and <code>Leaf Downward Tilt Min</code> and <code>Max</code> set how far the leaves tilt down.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="flowers">
-  <div class="wrap">
-    <h2>Flowers</h2>
-
-    <article class="card" id="flowers-2">
-      <div class="clip"><video src="videos/ivy-flowers.mp4" poster="videos/ivy-flowers.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Flowers</h3>
-        <p>The <code>Flowers</code> panel works like Leafs. The <code>Flowers</code> checkbox turns them on, <code>Flower Source</code> sets their collection, and <code>Flower Density</code>, <code>Flower Spacing</code>, <code>Flower Seed</code>, <code>Flower Size Min</code>, and <code>Max</code> control how they are placed.</p>
-        <p>Under <code>Flower Rotation</code>, <code>Flowers Rotation</code> adds random rotation. <code>Flowers Min</code> and <code>Max Upward Tilt</code> set how far flowers turn up and away from the surface.</p>
-        <div class="note"><strong>Adjust Flower Density gradually.</strong>
-        Presets use around 0.01, and 0.05 can already be very dense.</div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="wind">
-  <div class="wrap">
-    <h2>Wind</h2>
-
-    <article class="card" id="wind-2">
-      <div class="clip"><video src="videos/ivy-wind.mp4" poster="videos/ivy-wind.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Wind</h3>
-        <p>Turn on <code>Wind</code> and play the timeline to see the leaves and flowers move.</p>
-        <p><code>Global/Wind Strength</code> sets how far they move, and <code>Global/Wind Speed</code> how fast.</p>
-        <p><code>Global/Wind Scale</code> sets the size of the gusts. Small values make neighbouring leaves move differently; large values move broad areas together.</p>
-        <div class="note"><strong>Keep ivy wind subtle.</strong>
-        Low strength moves the leaves without the whole plant seeming to sway away from the wall.</div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="optimization">
-  <div class="wrap">
-    <h2>Optimization</h2>
-
-    <article class="card" id="viewport-density-levels-and-advanced">
-      <div class="clip"><video src="videos/ivy-optimization.mp4" poster="videos/ivy-optimization.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Viewport Density, levels and Advanced</h3>
-        <p><code>Viewport Density</code> sets how many of the leaves and flowers show in the viewport, from 0 to 1. Lower it to keep a heavy scene responsive while you work.</p>
-        <p><code>Viewport Level</code> and <code>Render Level</code> set how many times the growth expands on itself. Each level adds a lot more coverage and takes more processing. Keeping them separate lets you work at level 1 and render a fuller plant.</p>
-        <p>Under <code>Advanced</code>, <code>Decimate Vines</code> and <code>Decimate Branches</code> simplify the stems, and <code>Vines Resolution</code> sets how round they are. More decimation is lighter but also changes the growth pattern, so set it before you fine-tune the plant.</p>
-        <div class="note"><strong>Increase levels one step at a time.</strong>
-        Level 3 can make a very dense plant on a large wall.</div>
-      </div>
-    </article>
-
-    <article class="card text" id="misc-and-sources">
-      <div>
-        <h3>Misc and Sources</h3>
-        <p><code>Misc</code> has finer controls for stem variation, such as <code>Noise Scale</code>, <code>Noise Strength</code>, and <code>Branch Offset</code>. <code>Sources</code> shows the drawn curve, the target objects, and the <code>Vines Material</code> used for the stems.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="bake">
-  <div class="wrap">
-    <h2>Ivy Bake</h2>
-
-    <article class="card" id="bake-ivy">
-      <div class="clip"><video src="videos/ivy-bake.mp4" poster="videos/ivy-bake.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Bake Ivy</h3>
-        <p>Ivy updates whenever something it depends on changes. Baking stores the finished plant so heavy scenes play back faster. The bake controls are at the bottom of Ivy Properties, in Realistic Mode.</p>
-        <p>Click the <code>Still</code> button to cache the current frame, for ivy that doesn't move, or the <code>Animation</code> button to cache the scene's whole frame range, including wind. Then click <code>Bake Ivy</code>.</p>
-        <p>The <code>Bin</code> button deletes the bake so the ivy responds to edits again.</p>
-        <div class="note"><strong>Save before baking, and bake after final edits.</strong>
-        A baked ivy ignores setting changes until you delete its bake.</div>
-      </div>
-    </article>
-  </div>
-</section>
 <footer>
-  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2, using the ScatterFlow content pack.</div>
+  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
