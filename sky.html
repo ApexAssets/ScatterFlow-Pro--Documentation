@@ -94,32 +94,181 @@
   <div class="wrap">
     <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Sky tab</div>
     <h1>Sky</h1>
-    <p>A living sky, from dawn to the stars</p>
+    <p>A sky, sun, clouds and stars that light your scene</p>
   </div>
 </header>
 
+<nav class="jump">
+  <div class="wrap">
+    <a href="#add">Adding the sky</a>
+    <a href="#sky">Sky & Time</a>
+    <a href="#hdri">HDRI</a>
+    <a href="#paint">Light Paint</a>
+  </div>
+</nav>
+
 <section id="intro">
   <div class="wrap">
-    <p class="lead">The Sky tab adds a sky that follows the time of day: an atmosphere, volumetric clouds, a real sun and moon, stars, the Milky Way and aurora. It also adds HDRIs from the Asset Browser and lets you paint light and shade onto your scene.</p>
-    <div class="note"><strong>Needs the ScatterFlow build of Blender.</strong> It comes with ScatterFlow Pro: extract it anywhere and start blender.exe.</div>
+    <p class="lead">The Sky tab gives your scene a realistic sky that lights it, at any time of day: clear mornings, golden sunsets, overcast days and starry nights.</p>
+    <div class="note"><strong>Needs the ScatterFlow build of Blender.</strong> The sky comes from ScatterFlow's own build of Blender 5.3. In another Blender the tab only says that the build is needed.</div>
   </div>
 </section>
 
-<section id="soon">
+<section id="add">
   <div class="wrap">
-    <article class="card soon" id="coming-soon">
-      <div class="clip still"><img src="media/home/sky.jpg" alt="Sky" loading="lazy"></div>
+    <h2>Adding the sky</h2>
+    <p class="lead">One button gives your scene a sky that lights it.</p>
+
+    <article class="card" id="add-sky">
+      <div class="clip v53"><video src="videos/sky-add.mp4" poster="videos/sky-add.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Guide coming soon</h3>
-        <p>A full guide to Sky, with a video for every setting, is on its way.</p>
-        <p>Until then, hover over any setting in Blender to see what it does.</p>
+        <h3>Add ScatterFlow Sky</h3>
+        <p>Click the <code>Add ScatterFlow Sky</code> button in the Sky tab. Your scene gets a sky with a sun, clouds and, at night, a moon and stars, and the sky lights the scene.</p>
+        <p>The <code>Remove ScatterFlow Sky</code> button at the bottom takes it out again and brings back your own world. Your sky settings are kept for the next time you add it.</p>
       </div>
     </article>
+
+    <article class="card text" id="modes">
+      <div>
+        <h3>Sky, HDRI and Light Paint</h3>
+        <p>The three buttons at the top switch what the tab shows: the <code>Sky</code> settings, an <code>HDRI</code> as the scene's light, or <code>Light Paint</code> for painting light and shade.</p>
+        <p>The Advanced switch at the top right of the ScatterFlow panel shows more settings in every section.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="sky">
+  <div class="wrap">
+    <h2>Sky & Time</h2>
+    <p class="lead">The time of day and the look of the sky.</p>
+
+    <article class="card" id="time">
+      <div class="clip v53"><video src="videos/sky-time.mp4" poster="videos/sky-time.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Time of Day</h3>
+        <p>The <code>Time of Day</code> slider moves the sun across the sky, from dawn to night. The <code>Sunrise</code>, <code>Noon</code>, <code>Sunset</code> and <code>Night</code> buttons under it jump straight there.</p>
+        <p>With <code>Drag in Viewport</code> on, you can also grab the sun or the moon in the viewport and move it. Turn on <code>Manual Mode</code> to place the sun yourself instead of by the time.</p>
+      </div>
+    </article>
+
+    <article class="card" id="presets">
+      <div class="clip v53"><video src="videos/sky-presets.mp4" poster="videos/sky-presets.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Presets</h3>
+        <p>The preset button in the header of <code>Sky &amp; Time</code> sets the whole sky in one go. There are day skies such as Golden Hour, Overcast and Foggy Morning, night skies such as Milky Way and Northern Lights, events such as a total solar eclipse, and skies of other worlds.</p>
+      </div>
+    </article>
+
+    <article class="card" id="clouds">
+      <div class="clip v53"><video src="videos/sky-clouds.mp4" poster="videos/sky-clouds.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Clouds</h3>
+        <p><code>Cloud Coverage</code> is how much of the sky is cloudy, from clear to overcast. <code>Thickness</code> and <code>Density</code> set how deep and solid the clouds are.</p>
+        <p>With <code>Cloud Shadows</code> on, the clouds cast shadows on your scene. High Clouds adds thin clouds far above.</p>
+      </div>
+    </article>
+
+    <article class="card" id="atmosphere">
+      <div class="clip v53"><video src="videos/sky-atmosphere.mp4" poster="videos/sky-atmosphere.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Atmosphere</h3>
+        <p><code>Haze</code> makes the air thicker, so the sky turns paler and distant hills fade. The <code>Planet</code> menu switches to the sky of Mars or the Moon.</p>
+        <p>Fog &amp; Dust, under it, fills the air with fog, and Ground Fog lays mist low over the land.</p>
+      </div>
+    </article>
+
+    <article class="card" id="night">
+      <div class="clip v53"><video src="videos/sky-night.mp4" poster="videos/sky-night.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Night Sky</h3>
+        <p>After sunset the stars come out, with the Milky Way, and the moon rises. The Night Sky section sets how bright they are, and can add constellations and northern lights.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="sun-moon">
+      <div>
+        <h3>Sun, Moon, Eclipse and Planets</h3>
+        <p>These sections set the size and brightness of the sun and moon, an eclipse, and planets in the sky. Most scenes can leave them as they are.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="flare">
+      <div>
+        <h3>Lens Flare</h3>
+        <p>Turn on the checkbox in the <code>Lens Flare</code> header to add the glow and streaks a camera shows when it looks toward the sun.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="exposure">
+      <div>
+        <h3>Light & Exposure</h3>
+        <p>With <code>Auto Exposure</code> on, the picture keeps a good brightness from noon to night, like a camera on auto. The <code>Exposure</code> slider makes the whole picture brighter or darker.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="sky-plane">
+      <div>
+        <h3>Sky Plane</h3>
+        <p>Puts a photo of a sky far behind your scene, in place of the sky, while the ScatterFlow sky still lights everything. Turn it on with the checkbox in its header, then click a button to add a sky from the Asset Browser or browse for a picture.</p>
+        <p>It follows the camera, so it never comes closer as the camera moves.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="hdri">
+  <div class="wrap">
+    <h2>HDRI</h2>
+    <p class="lead">Light the scene with an HDRI instead of the sky.</p>
+
+    <article class="card text" id="hdri-add">
+      <div>
+        <h3>Using an HDRI</h3>
+        <p>Select an HDRI (a World asset) in the Asset Browser, then click the <code>Add HDRI</code> button in the HDRI tab. Online HDRIs are downloaded first.</p>
+        <p><code>Rotation</code>, <code>Horizon</code> and <code>Strength</code> turn and brighten its light. The <code>Background</code> buttons choose what you see behind the scene: the HDRI itself, or the ScatterFlow sky with its own clouds and time of day. The HDRI lights the scene either way.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="paint">
+  <div class="wrap">
+    <h2>Light Paint</h2>
+    <p class="lead">Paint sunlight and shade straight onto your scene.</p>
+
+    <article class="card" id="painting">
+      <div class="clip v53"><video src="videos/sky-paint.mp4" poster="videos/sky-paint.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Painting light and shade</h3>
+        <p>Click the <code>Start Painting</code> button in the Light Paint tab, then pick a mode on the dials at the left of the viewport: <code>Light</code> paints sunbeams, <code>Shadow</code> paints shade, and <code>Pattern</code> stamps a pattern such as leaves or a window.</p>
+        <p>Drag over the ground to paint. The dials also set the brush's Radius, Strength and Softness. Hold Ctrl to erase. Press Esc or right-click to stop.</p>
+        <p>Painted shade keeps the soft light of the sky, so it looks like the shadow of something out of view. It shows in EEVEE and Cycles.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="light-shade">
+      <div>
+        <h3>Light & Shade</h3>
+        <p>The <code>Fill Shade</code>, <code>Fill Light</code> and <code>Clear</code> buttons fill or clear the whole painting. <code>Shadow Depth</code> and <code>Light Boost</code> set how dark the shade and how bright the light are, and can be changed after painting.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="pattern">
+      <div>
+        <h3>Pattern</h3>
+        <p>Choose the pattern the Pattern mode stamps, or click <code>Open Image</code> to use a picture of your own.</p>
+      </div>
+    </article>
+
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">Recorded in ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>

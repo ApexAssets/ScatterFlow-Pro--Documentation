@@ -98,28 +98,172 @@
   </div>
 </header>
 
+<nav class="jump">
+  <div class="wrap">
+    <a href="#give">Giving plants wind</a>
+    <a href="#wind">The wind</a>
+    <a href="#visualizer">Seeing the wind</a>
+    <a href="#dynamics">Wind in Dynamics</a>
+  </div>
+</nav>
+
 <section id="intro">
   <div class="wrap">
-    <p class="lead">The Wind tab moves your scattered plants in the wind: grass sways, branches bend and leaves flutter, in the viewport, in EEVEE and in Cycles.</p>
-    <div class="note"><strong>Needs the ScatterFlow build of Blender.</strong> It comes with ScatterFlow Pro: extract it anywhere and start blender.exe.</div>
+    <p class="lead">The Wind tab moves your scattered plants in the wind: grass sways, branches bend and leaves flutter, in the viewport, in EEVEE and in Cycles. Play the timeline to see it.</p>
+    <div class="note"><strong>Needs the ScatterFlow build of Blender.</strong> The wind comes from ScatterFlow's own build of Blender 5.3. In another Blender the tab only says that the build is needed.</div>
   </div>
 </section>
 
-<section id="soon">
+<section id="give">
   <div class="wrap">
-    <article class="card soon" id="coming-soon">
-      <div class="clip still"><img src="media/home/wind.jpg" alt="Wind" loading="lazy"></div>
+    <h2>Giving plants wind</h2>
+    <p class="lead">Choose which plants move. Plants without wind stay still.</p>
+
+    <article class="card" id="scatter-layers">
+      <div class="clip v53"><video src="videos/wt-layers.mp4" poster="videos/wt-layers.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Guide coming soon</h3>
-        <p>A full guide to Wind, with a video for every setting, is on its way.</p>
-        <p>Until then, hover over any setting in Blender to see what it does.</p>
+        <h3>Scatter Layers</h3>
+        <p>Every scatter layer has a row here. Click the <code>+</code> button on a row to give that layer wind. Leave rocks and debris without it.</p>
+        <p>ScatterFlow recognises each plant by its shape, such as grass, a shrub or a tree, so each kind moves in its own way.</p>
+        <p><a href="ivy.html">Ivy</a> has a row here too. Vines on a wall stay on it while their leaves flutter, and what hangs free sways.</p>
       </div>
     </article>
+
+    <article class="card" id="layer-wind">
+      <div class="clip v53"><video src="videos/wt-layer-amount.mp4" poster="videos/wt-layer-amount.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Wind and Stiffness of a layer</h3>
+        <p>Once a layer has wind, its row has a <code>Wind</code> slider for how much it moves and a <code>Stiffness</code> field for how much it resists. Set Wind to 0 to keep a layer still.</p>
+        <p>The gear button on the row opens the layer's own <code>Branch Sway</code>, <code>Leaf Flutter</code> and <code>Foliage Type</code>, for when the automatic choice of type is wrong.</p>
+      </div>
+    </article>
+
+    <article class="card" id="individual-foliage">
+      <div class="clip v53"><video src="videos/wt-plants.mp4" poster="videos/wt-plants.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Individual Foliage</h3>
+        <p>Lists the plants of the layer selected in Scatter Layers, each with its own <code>Wind</code> and <code>Stiffness</code>. Use it when one plant in a layer should move differently from the rest.</p>
+        <p>Its gear button sets the plant's <code>Foliage Type</code>: Soft Plant, Grass, Shrub, Small Tree or Tree. <code>Auto</code> keeps the type ScatterFlow found.</p>
+      </div>
+    </article>
+
+    <article class="card" id="extra-foliage">
+      <div class="clip v53"><video src="videos/wt-extra.mp4" poster="videos/wt-extra.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Extra Foliage</h3>
+        <p>For trees and plants you placed by hand instead of scattering them. Select them in the viewport and click the <code>+</code> button. Collection instances work too.</p>
+        <p>Each one gets its own <code>Wind</code> and <code>Stiffness</code>. The <code>-</code> button takes it out of the wind again.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="wind">
+  <div class="wrap">
+    <h2>The wind</h2>
+    <p class="lead">How the wind blows, for the whole scene.</p>
+
+    <article class="card" id="switch">
+      <div class="clip v53"><video src="videos/wt-switch.mp4" poster="videos/wt-switch.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Turning the wind on and off</h3>
+        <p>The checkbox in the header of the <code>Wind</code> section turns the wind on or off for the whole scene. Every plant keeps its settings, so turning it back on brings back the same wind.</p>
+      </div>
+    </article>
+
+    <article class="card" id="presets">
+      <div class="clip v53"><video src="videos/wt-presets.mp4" poster="videos/wt-presets.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Presets</h3>
+        <ul class="facts"><li><b>Presets</b> Calm Breeze, Windy Day, Storm, Rolling Waves</li></ul>
+        <p>The preset button in the header of the <code>Wind</code> section gives you a starting point. Pick one, then adjust the settings below it.</p>
+        <p>Calm Breeze is a light breeze: grass sways and leaves rustle. Windy Day bends the grass and tosses the branches. Storm lays the grass down and bends the trees. Rolling Waves sends long gusts across the fields.</p>
+        <p>A preset keeps the wind's direction.</p>
+      </div>
+    </article>
+
+    <article class="card" id="pattern">
+      <div class="clip v53"><video src="videos/wt-pattern.mp4" poster="videos/wt-pattern.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Pattern</h3>
+        <ul class="facts"><li><b>Default</b> Natural Gusts</li></ul>
+        <p>How the wind moves over the land. <code>Natural Gusts</code> come and go. <code>Rolling Waves</code> run across the field in long crests, like wind over a wheat field. <code>Steady</code> is an even push. <code>Turbulent</code> changes quickly, as in a storm.</p>
+      </div>
+    </article>
+
+    <article class="card" id="direction-strength">
+      <div class="clip v53"><video src="videos/wt-strength.mp4" poster="videos/wt-strength.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Direction and Strength</h3>
+        <p><code>Strength</code> is how hard the wind blows. <code>Direction</code> is the way it blows.</p>
+      </div>
+    </article>
+
+    <article class="card" id="gusts">
+      <div class="clip v53"><video src="videos/wt-gusts.mp4" poster="videos/wt-gusts.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Gusts</h3>
+        <p><code>Gusts</code> is how much of the wind comes in gusts: 0 is a steady wind, 1 is all gusts.</p>
+        <p><code>Size</code> is how large a gust is and <code>Speed</code> how fast gusts travel over the land. Small, fast gusts look restless. Large, slow ones roll over the field.</p>
+      </div>
+    </article>
+
+    <article class="card" id="sway-flutter">
+      <div class="clip v53"><video src="videos/wt-sway-flutter.mp4" poster="videos/wt-sway-flutter.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Branch Sway and Leaf Flutter</h3>
+        <p><code>Branch Sway</code> is how much trunks and branches bend. <code>Leaf Flutter</code> is how much leaves and grass blades move on their own.</p>
+        <p>Both also have a value per layer and per plant, under the gear buttons.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="more">
+      <div>
+        <h3>Time Offset, Far Plants and Cycles</h3>
+        <p><code>Time Offset</code> shows another moment of the same wind, without moving the timeline.</p>
+        <p><code>Far Plants</code> calms plants that are small in the picture: they sway as a whole instead of moving every leaf. Its <code>Size</code> sets how small a plant must look.</p>
+        <p><code>Cycles Detail</code> sets how closely plants follow the wind in Cycles renders. Lower it to save memory; 0 turns the wind off in Cycles. <code>Budget</code> limits how much Cycles may split the plants up in dense scenes.</p>
+        <div class="note"><strong>Rendering an animation in Cycles?</strong> Turn on <code>Persistent Data</code> under Render Properties &gt; Performance. The first frame takes longer to prepare the plants, the next ones only about a second.</div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="visualizer">
+  <div class="wrap">
+    <h2>Seeing the wind</h2>
+
+    <article class="card" id="wind-visualizer">
+      <div class="clip v53"><video src="videos/wt-visualizer.mp4" poster="videos/wt-visualizer.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Wind Visualizer</h3>
+        <p>Draws the wind over your scene in the viewport. Turn it on under <code>Wind Visualizer</code> in the viewport's Overlays menu.</p>
+        <p>The <code>Field</code> checkbox colours the ground by the wind's strength or direction. The <code>Arrows</code> checkbox shows which way it blows. <code>Opacity</code>, <code>Height</code> and <code>Spacing</code> set how it is drawn. It never shows in renders.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="dynamics">
+  <div class="wrap">
+    <h2>Wind in Dynamics</h2>
+
+    <article class="card text" id="layer-wind-dynamics">
+      <div>
+        <h3>The older layer wind</h3>
+        <p>Scatter layers also have a wind of their own, in the Scatter tab under <a href="dynamics.html#wind">Dynamics &gt; Wind</a>. It works in any Blender but only in the viewport and EEVEE.</p>
+        <p>Use one wind per layer. When a layer has both, the Wind tab warns you on its row.</p>
+      </div>
+    </article>
+
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">Recorded in ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>

@@ -98,27 +98,127 @@
   </div>
 </header>
 
+<nav class="jump">
+  <div class="wrap">
+    <a href="#give">Giving plants seasons</a>
+    <a href="#season">The season</a>
+  </div>
+</nav>
+
 <section id="intro">
   <div class="wrap">
-    <p class="lead">The Seasons tab changes the colour of your plants through the year: fresh green in spring, red and gold in autumn, and snow in winter.</p>
+    <p class="lead">The Seasons tab changes the colour of your plants through the year: fresh green in spring, red and gold in autumn, and snow in winter. It works in any Blender and in every render engine.</p>
+    <div class="note"><strong>Seasons replace the season settings in Materials.</strong> The Season and Snow settings that were in a layer's Materials section are now here, for the whole scene.</div>
   </div>
 </section>
 
-<section id="soon">
+<section id="give">
   <div class="wrap">
-    <article class="card soon" id="coming-soon">
-      <div class="clip still"><img src="media/features/seasons.jpg" alt="Seasons" loading="lazy"></div>
+    <h2>Giving plants seasons</h2>
+    <p class="lead">Choose which plants change with the seasons.</p>
+
+    <article class="card" id="scatter-layers">
+      <div class="clip v53"><video src="videos/ss-layers.mp4" poster="videos/ss-layers.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Guide coming soon</h3>
-        <p>A full guide to Seasons, with a video for every setting, is on its way.</p>
-        <p>Until then, hover over any setting in Blender to see what it does.</p>
+        <h3>Scatter Layers</h3>
+        <p>Every scatter layer has a row here. Click the <code>+</code> button on a row to give that layer the seasons. Rocks and debris are left out.</p>
       </div>
     </article>
+
+    <article class="card" id="layer-amount">
+      <div class="clip v53"><video src="videos/ss-layer-amount.mp4" poster="videos/ss-layer-amount.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Season and Snow of a layer</h3>
+        <p>Once a layer has seasons, its row has a <code>Season</code> slider for how far its plants follow the season and a <code>Snow</code> slider for how much snow settles on them.</p>
+        <p>Lower Season on evergreen plants, so they stay green through autumn.</p>
+      </div>
+    </article>
+
+    <article class="card" id="individual-foliage">
+      <div class="clip v53"><video src="videos/ss-plants.mp4" poster="videos/ss-plants.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Individual Foliage</h3>
+        <p>Lists the plants of the layer selected in Scatter Layers, each with its own <code>Season</code> amount. Use it when one plant should turn differently from the rest of its layer.</p>
+      </div>
+    </article>
+
+    <article class="card" id="extra-foliage">
+      <div class="clip v53"><video src="videos/ss-extra.mp4" poster="videos/ss-extra.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Extra Foliage</h3>
+        <p>For trees and plants you placed by hand. Select them in the viewport and click the <code>+</code> button. Each gets its own <code>Season</code>, <code>Snow</code> and <code>Timing</code>.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="season">
+  <div class="wrap">
+    <h2>The season</h2>
+    <p class="lead">The season of every plant with seasons in the scene.</p>
+
+    <article class="card" id="slider">
+      <div class="clip v53"><video src="videos/ss-slider.mp4" poster="videos/ss-slider.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Season</h3>
+        <ul class="facts"><li><b>Default</b> Summer</li></ul>
+        <p>The large slider at the top moves the whole scene through the year, from spring through summer and autumn to winter. Its name shows the season it is at.</p>
+        <p>The <code>Spring</code>, <code>Summer</code>, <code>Autumn</code> and <code>Winter</code> buttons under it jump straight to a season.</p>
+      </div>
+    </article>
+
+    <article class="card" id="switch-presets">
+      <div class="clip v53"><video src="videos/ss-presets.mp4" poster="videos/ss-presets.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Turning seasons on and off, and presets</h3>
+        <p>The checkbox in the header of the <code>Seasons</code> section turns the seasons on or off for the whole scene. Off, every plant shows its own colours.</p>
+        <p>The preset button in the header sets the season and its look in one go: Fresh Spring, Summer, Golden Autumn, Late Autumn, First Frost or Snowy Winter.</p>
+      </div>
+    </article>
+
+    <article class="card" id="color-change">
+      <div class="clip v53"><video src="videos/ss-color.mp4" poster="videos/ss-color.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Color Change</h3>
+        <ul class="facts"><li><b>Default</b> 1.00</li></ul>
+        <p>How strongly the plants change colour. Lower it for a gentler autumn.</p>
+      </div>
+    </article>
+
+    <article class="card" id="variation">
+      <div class="clip v53"><video src="videos/ss-variation.mp4" poster="videos/ss-variation.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Plant Variation and Leaf Variation</h3>
+        <ul class="facts"><li><b>Plant Variation</b> 0.50</li><li><b>Leaf Variation</b> 0.50</li></ul>
+        <p><code>Plant Variation</code> is how much plants differ in timing, so some turn early and some late.</p>
+        <p><code>Leaf Variation</code> makes the leaves of one plant turn unevenly, in patches.</p>
+      </div>
+    </article>
+
+    <article class="card" id="autumn-hue">
+      <div class="clip v53"><video src="videos/ss-hue.mp4" poster="videos/ss-hue.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Autumn Hue</h3>
+        <ul class="facts"><li><b>Default</b> 0.50</li></ul>
+        <p>The colour of autumn, from red at 0 to yellow at 1.</p>
+      </div>
+    </article>
+
+    <article class="card" id="snow">
+      <div class="clip v53"><video src="videos/ss-snow.mp4" poster="videos/ss-snow.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Snow</h3>
+        <ul class="facts"><li><b>Default</b> 0.00</li></ul>
+        <p>Snow on the parts of the plants that face up. Each layer's Snow slider scales it.</p>
+      </div>
+    </article>
+
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">Recorded in ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
