@@ -152,7 +152,7 @@
       <div>
         <h3>Tick what you want to export</h3>
         <p>The two checkboxes under <code>Export</code> choose what is sent. <code>Selected Objects</code> sends the objects selected in the viewport. Its count shows which are new and which were sent before and will be updated.</p>
-        <p><code>Scatter System</code> sends the layers ticked in the <code>Scatter Layers</code> list. The <code>All</code> and <code>None</code> buttons tick or untick every layer.</p>
+        <p><code>Scatter System</code> sends the layers ticked in the <code>Scatter Layers</code> list. Ivy layers and water bodies are listed there too. The <code>All</code> and <code>None</code> buttons tick or untick every row.</p>
         <div class="note"><strong>Excluding a layer does not delete it from the engine.</strong>
         It just skips that layer's update, so untick layers you have not changed to make the export quicker.</div>
       </div>
@@ -178,7 +178,7 @@
 <section id="settings">
   <div class="wrap">
     <h2>Export settings</h2>
-    <p class="lead">Click <code>Settings</code> beside the Export title for optional controls. The defaults suit most scenes.</p>
+    <p class="lead">Click the gear button beside the <code>Export</code> title for optional controls. The defaults suit most scenes.</p>
 
     <article class="card" id="what-is-sent-along">
       <div class="clip"><video src="videos/export-settings.mp4" poster="videos/export-settings.jpg" muted loop playsinline preload="none"></video></div>
@@ -208,7 +208,7 @@
         <p><b>Selected mesh objects</b>, with their materials and optional collision. Materials are baked when needed (see Texture Baking).</p>
         <p><b>Lights</b>, except sun lamps. <b>Collection instances</b> arrive with the collection's meshes.</p>
         <p><b>ScatterFlow scatter layers</b>, with their instances. Very large layers, over 1,000,000 instances or 500,000 for Godot, are streamed in around the camera.</p>
-        <p><b>Ivy</b> and <b>water bodies</b> made with ScatterFlow.</p>
+        <p><b>Ivy layers</b> and <b>water bodies</b> made with ScatterFlow.</p>
         <p>Objects set to show only in shadows (Camera off, Shadow on, under Object Properties &gt; Visibility) stay shadow-only in the engine. Objects turned off for rendering arrive hidden.</p>
       </div>
     </article>
@@ -216,8 +216,9 @@
     <article class="card text" id="not-sent-set-these-up-in-the-engine">
       <div>
         <h3>Not sent: set these up in the engine</h3>
-        <p><b>The World:</b> sky, HDRI, sky light, exposure, and view transform. Set these up in the engine, or use ScatterFlow Sky in Unreal.</p>
+        <p><b>The World:</b> sky, HDRI, sky light, exposure, and view transform, including a sky made in the <code>Sky</code> tab. Set these up in the engine, or use the engine's ScatterFlow sky (<a href="unreal-sky.html">Unreal</a>, <a href="godot-sky.html">Godot</a>).</p>
         <p><b>Sun lamps</b> and <b>fog boxes:</b> use the engine's own sun and fog.</p>
+        <p><b>Wind:</b> wind set up in the <code>Wind</code> tab stays in Blender. Use the engine's ScatterFlow wind (<a href="unreal-wind.html">Unreal</a>, <a href="godot-wind.html">Godot</a>).</p>
         <p><b>Weather:</b> turn on rain and snow with the engine's ScatterFlow controls.</p>
         <p><b>Rivers:</b> water bodies are sent, but river systems are not.</p>
       </div>
@@ -455,7 +456,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2.</div>
+  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>

@@ -166,6 +166,7 @@
         <ul class="facts"><li><b>Default</b> 5 m</li></ul>
         <p>Sets the highest point the layer reaches. Without Smooth Transition, instances above it are removed.</p>
         <p>Height is measured along the scene's Z axis, so check where your terrain sits, especially if it is far above or below zero.</p>
+        <p>Turn on the <code>Relative to Emitter</code> checkbox to set Height as a share of the emitter's own height instead: 0 is its lowest point and 1 its highest. Transition then works the same way. This keeps the mask in place when the terrain is moved up or down.</p>
         <div class="note"><strong>Layer disappears after enabling the mask?</strong>
         The default cutoff is 5 m. If your whole emitter is higher than that, raise Height until the layer shows.</div>
       </div>
@@ -245,7 +246,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2, using the assets bundled with the add-on.</div>
+  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>

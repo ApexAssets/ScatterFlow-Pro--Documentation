@@ -217,15 +217,17 @@
 <section id="image">
   <div class="wrap">
     <h2>Image</h2>
-    <p class="lead">Uses an image as the mask. White areas keep instances and black areas remove them. Paint your own mask in an image editor, or use a graphic such as a logo.</p>
+    <p class="lead">Uses an image as the mask. White areas keep instances and black areas remove them. Paint the mask straight onto the emitter, or use any image, such as a logo.</p>
 
     <article class="card" id="image-and-bounds">
       <div class="clip"><video src="videos/image-mask.mp4" poster="videos/image-mask.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Image and Bounds</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Bounds</b> Clip</li></ul>
-        <p>Turn on <code>Image</code> and choose an image file with the folder button. The layer stays empty until you pick an image.</p>
-        <p><code>Bounds</code> sets what happens outside the image. Set it to <code>Clip</code> to show the image once and leave the rest of the surface empty, or to <code>Repeat</code> to tile it across the surface.</p>
+        <h3>Image, Projection Type and Extension</h3>
+        <ul class="facts"><li><b>Default</b> off</li><li><b>Projection Type</b> UV Map</li><li><b>Extension</b> Extend</li></ul>
+        <p>Turn on the <code>Image</code> checkbox and pick an image in the field below it. The <code>+</code> button next to the field makes a new, empty image, and the folder button opens one from disk. Until the layer has an image, the mask has no effect.</p>
+        <p>Click the brush button at the end of the row to paint the mask on the emitter. Click it again when you are done.</p>
+        <p>The <code>Projection Type</code> menu sets how the image is laid onto the surface. <code>UV Map</code> follows the emitter's UV map, so the mask matches what you paint on it. <code>Emitter Bounds</code> projects the image from above, stretched over the whole emitter.</p>
+        <p>The <code>Extension</code> menu sets what happens past the edge of the image. <code>Extend</code> continues its edge pixels, <code>Clip</code> leaves the rest of the surface empty, <code>Repeat</code> tiles the image, and <code>Mirror</code> tiles it with every other copy flipped.</p>
         <div class="note"><strong>Use small instances and sufficient density for detailed shapes.</strong>
         If the outline looks rough, raise Density and lower Uniform Scale.</div>
       </div>
@@ -247,9 +249,9 @@
       <div>
         <h3>Location, Rotation and Scale</h3>
         <ul class="facts"><li><b>Scale</b> 1 / 1 / 1</li></ul>
-        <p><code>Location</code> moves the image across the surface, in metres. <code>Rotation</code> turns it; use Z to rotate it across the ground.</p>
-        <p><code>Scale</code> works in reverse: a larger value makes the image smaller, and a smaller value makes it larger. At 1, the image is about 10 m wide.</p>
-        <p>The image keeps its proportions unless you give X and Y different values to stretch it.</p>
+        <p><code>Location</code> moves the image across the surface. <code>Rotation</code> turns it; use Z to rotate it across the ground.</p>
+        <p><code>Scale</code> sets the size of the image. At 1 it covers the emitter; 2 makes it twice as large, and 0.5 half as large, so it repeats with the <code>Repeat</code> extension.</p>
+        <p>Give X and Y different values to stretch it in one direction.</p>
       </div>
     </article>
   </div>
@@ -289,14 +291,14 @@
     <article class="card text" id="group-texture-masks">
       <div>
         <h3>Group Texture Masks</h3>
-        <p>Select a group to open Group Texture Masks. The pattern applies to every layer in the group, so they all share the same patches, rows, or grid.</p>
+        <p>Select a folder in the layer list to open Group Texture Masks. The pattern applies to every layer in the folder, so they all share the same patches, rows, or grid.</p>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2, using the assets bundled with the add-on.</div>
+  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>

@@ -98,28 +98,162 @@
   </div>
 </header>
 
+<nav class="jump">
+  <div class="wrap">
+    <a href="#add">Adding water</a>
+    <a href="#waves">Waves</a>
+    <a href="#look">Look</a>
+    <a href="#objects">In the water</a>
+  </div>
+</nav>
+
 <section id="intro">
   <div class="wrap">
     <p class="lead">The Water tab adds water that fits your terrain, with waves from the wind, foam on the shore, caustics and light under the surface. Objects can float in it and leave a wake.</p>
-    <div class="note"><strong>Needs the ScatterFlow build of Blender.</strong> It comes with ScatterFlow Pro: extract it anywhere and start blender.exe.</div>
+    <div class="note"><strong>Needs the ScatterFlow build of Blender.</strong> The water comes from ScatterFlow's own build of Blender 5.3. In another Blender the tab only says that the build is needed.</div>
   </div>
 </section>
 
-<section id="soon">
+<section id="add">
   <div class="wrap">
-    <article class="card soon" id="coming-soon">
-      <div class="clip still"><img src="media/home/water.jpg" alt="Water" loading="lazy"></div>
+    <h2>Adding water</h2>
+    <p class="lead">Water that fills your terrain, ready in one click.</p>
+
+    <article class="card" id="add-water">
+      <div class="clip v53"><video src="videos/wa-add.mp4" poster="videos/wa-add.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Guide coming soon</h3>
-        <p>A full guide to Water, with a video for every setting, is on its way.</p>
-        <p>Until then, hover over any setting in Blender to see what it does.</p>
+        <h3>Add Water</h3>
+        <p>Select your terrain and click the <code>Add Water</code> button in the Water tab. The water fills the low parts of the terrain, and the shore foam is worked out for you.</p>
+        <p>With nothing selected, the water is added as a flat sheet at the 3D cursor. Move it up or down to change the water level.</p>
       </div>
     </article>
+
+    <article class="card" id="presets">
+      <div class="clip v53"><video src="videos/wa-presets.mp4" poster="videos/wa-presets.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Presets</h3>
+        <p>The <code>Choose a Preset</code> menu sets the colour, clarity and waves of a kind of water in one go. There are seas, lakes, small waters such as ponds and pools, and rivers.</p>
+        <p>Start with the preset closest to what you want, then change the settings below it.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="advanced">
+      <div>
+        <h3>Simple and Advanced</h3>
+        <p>The Advanced switch at the top right of the ScatterFlow panel shows more settings in every section, such as choppiness, swell and a Quality section. The simple settings are enough for most scenes.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="waves">
+  <div class="wrap">
+    <h2>Waves</h2>
+    <p class="lead">Waves made by the wind.</p>
+
+    <article class="card" id="wind">
+      <div class="clip v53"><video src="videos/wa-waves.mp4" poster="videos/wa-waves.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Wind Speed and Direction</h3>
+        <p><code>Wind Speed</code> sets how rough the water is, from a calm pond to whitecaps. <code>Wind Direction</code> turns the way the waves travel. <code>Wave Height</code> makes all waves taller or flatter.</p>
+        <p>The waves move when you play the animation, and they render the same in EEVEE and Cycles.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="calculate-waves">
+      <div>
+        <h3>Calculate Waves</h3>
+        <p>The <code>Calculate Waves</code> button turns the waves toward the shore and sets how far the wind blows over the water, so a small lake gets smaller waves than open sea.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="swell">
+      <div>
+        <h3>Open Water and Swell</h3>
+        <p>With Advanced on, <code>Open Water</code> sets how far the wind has blown over the water, and <code>Swell</code> adds long, slow waves from far away, as on a sea coast.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="look">
+  <div class="wrap">
+    <h2>Look</h2>
+    <p class="lead">The colour and clarity of the water.</p>
+
+    <article class="card" id="colour">
+      <div class="clip v53"><video src="videos/wa-look.mp4" poster="videos/wa-look.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Colour, Visibility and Caustics</h3>
+        <p><code>Color</code> is the colour of the water itself. <code>Visibility</code> is how far you can see into it: high for a clear mountain lake, low for a muddy pond.</p>
+        <p><code>Caustics</code> are the bright, rippling patterns of light on the bottom. <code>Reflected Caustics</code> throws them onto things above the water, such as a jetty.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="foam">
+      <div>
+        <h3>Foam</h3>
+        <p>Foam gathers along the shore and where waves break. If you change the terrain or move the water, click the <code>Calculate Foam</code> button so the foam fits the new shore. The section shows "Out of Date" when it needs this.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="shore">
+      <div>
+        <h3>Shore</h3>
+        <p>Sets the waves that wash up on the shore, the foam they leave, and how far up the ground looks wet.</p>
+      </div>
+    </article>
+
+    <article class="card" id="under">
+      <div class="clip v53"><video src="videos/wa-under.mp4" poster="videos/wa-under.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Under Water</h3>
+        <p>Take the camera below the surface and the water shows what it looks like from inside: hazy distance, light rays from above and caustics on the bottom.</p>
+        <p>The Under Water section sets how far you can see down there and how bright the light rays are.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="objects">
+  <div class="wrap">
+    <h2>In the water</h2>
+    <p class="lead">Objects that float, make waves, and plants that sway.</p>
+
+    <article class="card" id="float">
+      <div class="clip v53"><video src="videos/wa-float.mp4" poster="videos/wa-float.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Float</h3>
+        <p>Select one or more objects, then click the <code>Float</code> button. They bob on the waves, as deep in the water as they are now. Animated objects float along their path.</p>
+        <p>The Float section then sets how heavy they are, how fast they settle and how much they drift.</p>
+      </div>
+    </article>
+
+    <article class="card" id="wake">
+      <div class="clip v53"><video src="videos/wa-wake.mp4" poster="videos/wa-wake.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Wake</h3>
+        <p>Select a moving object and click the <code>Wake</code> button. It pushes waves and leaves a trail of foam where it goes, like a boat.</p>
+        <p>The Wake section sets how big the waves are and how much foam it leaves.</p>
+      </div>
+    </article>
+
+    <article class="card" id="bend">
+      <div class="clip v53"><video src="videos/wa-bend.mp4" poster="videos/wa-bend.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Bend</h3>
+        <p>Select the ground your plants are scattered on, or the plants themselves, and click the <code>Bend</code> button. Reeds and grass in and by the water sway with the waves, the current and passing wakes.</p>
+      </div>
+    </article>
+
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">Recorded in ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>

@@ -111,7 +111,7 @@
 
 <section id="intro">
   <div class="wrap">
-    <p class="lead">A biome is a ready-made set of scatter layers, with the assets, density, and masks already set up. Importing one adds its layers to your emitter as a group, which you can then adjust like any other layers.</p>
+    <p class="lead">A biome is a ready-made set of scatter layers, with the assets, density, and masks already set up. Importing one adds its layers to your emitter in a folder, which you can then adjust like any other layers.</p>
   </div>
 </section>
 
@@ -189,7 +189,7 @@
       <div class="clip win"><video src="videos/biome-import.mp4" poster="videos/biome-import.jpg" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>A whole biome</h3>
-        <p>Click a biome's name to add all of its layers to your emitter. They are grouped under the biome's name, so you can hide, duplicate, or adjust the whole biome at once, or change single layers. See <a href="layers.html#group-scattering">Group Scattering</a>.</p>
+        <p>Click a biome's name to add all of its layers to your emitter. They go into a folder named after the biome, so you can hide, duplicate, or adjust the whole biome at once, or change single layers. See <a href="layers.html#groups">Folders</a> and <a href="layers.html#group-scattering">Group Scattering</a>.</p>
         <p>Importing the same biome again reuses the plants already in your file.</p>
         <p>Helper objects that some assets carry for animation, such as wind controls, are kept out of the scatter automatically, so they never show up as empty spots.</p>
       </div>
@@ -210,7 +210,7 @@
       <div>
         <h3>Single layers</h3>
         <p>To take just one layer, click the arrow next to a biome's name to show its <code>Individual Layers</code>, then click the <code>+</code> button next to the one you want.</p>
-        <p>Single layers are not grouped, which makes it easy to mix layers from different biomes.</p>
+        <p>Single layers are not put in a folder, which makes it easy to mix layers from different biomes.</p>
       </div>
     </article>
   </div>
@@ -225,10 +225,10 @@
       <div>
         <h3>The Large Biome Import prompt</h3>
         <p>When a biome would create more than 100,000 instances, ScatterFlow asks how to handle it in the viewport.</p>
-        <p>The <code>Yes, use adaptive safety</code> button imports the layers hidden and lowers their <a href="optimization.html#viewport">viewport density</a>. Renders are not affected. Turn the layers on when you are ready to see them.</p>
-        <p>The <code>No, keep full viewport density</code> button imports the biome as it is. Choose this if your computer can handle it.</p>
+        <p>The <code>Yes — use adaptive safety</code> option imports the layers hidden and lowers their <a href="optimization.html#viewport">viewport density</a>. Renders are not affected. Turn the layers on when you are ready to see them.</p>
+        <p>The <code>No — keep full viewport density</code> option imports the biome as it is. Choose this if your computer can handle it.</p>
         <div class="note"><strong>Nothing visible after importing?</strong>
-        Adaptive safety starts the layers hidden. Turn them on with a layer's monitor icon or the group's eye icon. If they look too sparse, raise Viewport Density in Optimization.</div>
+        Adaptive safety starts the layers hidden. Turn them on with the eye icon on a layer's row or on the biome's folder. If they look too sparse, raise Viewport Density in Optimization.</div>
       </div>
     </article>
   </div>
@@ -243,7 +243,7 @@
       <div class="clip win"><video src="videos/biome-export.mp4" poster="videos/biome-export.jpg" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Export Biome</h3>
-        <p>Choose <code>Export Biome</code> from the down-arrow menu beside the layer list. It saves every layer on the emitter, with its settings and groups, as a .flow file.</p>
+        <p>Choose <code>Export Biome</code> from the down-arrow menu beside the layer list. It saves every layer on the emitter, with its settings and folders, as a .flow file.</p>
         <p>In the export window, the <code>Name</code> and <code>Category</code> fields set how the biome is listed in the Biome Browser. The <code>Partner</code> field can be left empty. <code>Preview Image</code> is an optional picture for the thumbnail.</p>
         <p>The surface's material is saved with the biome when it comes from one of your asset libraries, so importing the biome puts it back on the ground.</p>
         <p>Save the file inside your biome folder so the Biome Browser can find it, then refresh the browser.</p>
@@ -255,7 +255,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2, using the ScatterFlow content pack.</div>
+  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
