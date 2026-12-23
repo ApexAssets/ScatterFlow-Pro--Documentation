@@ -93,38 +93,40 @@
 <header class="top">
   <div class="wrap">
     <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Scatter</div>
-    <h1>Emitter, layers and groups</h1>
-    <p>Choose a surface, build your scatter in layers, and organize related layers into groups</p>
+    <h1>Emitter, layers and folders</h1>
+    <p>Choose a surface, build it up in layers, and keep related layers together in folders</p>
   </div>
 </header>
 
 <nav class="jump">
   <div class="wrap">
     <a href="#emitter">Emitter</a>
-    <a href="#layers">Scatter layers</a>
-    <a href="#groups">Groups</a>
+    <a href="#layers">The layer list</a>
+    <a href="#modes">Layer modes</a>
+    <a href="#groups">Folders</a>
     <a href="#group-scattering">Group Scattering</a>
+    <a href="#convert">Convert Scatter</a>
   </div>
 </nav>
 
 <section id="intro">
   <div class="wrap">
-    <div class="note"><strong>Changed in ScatterFlow Pro 1.29.</strong> The layer list shows one surface at a time, with folders, and layers are reordered by dragging. Export Biome, Import Biome and Refresh List are in the down-arrow menu beside it. An updated guide is coming soon.</div>
+    <p class="lead">The Scatter tab shows one surface at a time, such as a terrain, with everything placed on it. Each layer is one set of plants or objects with its own settings. Folders keep related layers together, so you can hide, copy, or adjust them as one.</p>
   </div>
 </section>
 
 <section id="emitter">
   <div class="wrap">
     <h2>Emitter</h2>
-    <p class="lead">An emitter is the object a scatter setup belongs to, usually a terrain. Choose one to see its layers and the rest of the Scatter tab.</p>
+    <p class="lead">The emitter is the surface you are working on. The list below it shows that surface's layers.</p>
 
     <article class="card" id="emitter-2">
-      <div class="clip"><video src="videos/emitter.mp4" poster="videos/emitter.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip"><video src="videos/ly-emitter.mp4" poster="videos/ly-emitter.jpg" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Emitter</h3>
-        <p>Choose an object in the <code>Emitter</code> field, or pick one in the viewport with the eyedropper.</p>
-        <p>Each emitter has its own layer list. Use separate emitters to organize scattering across several terrains, such as a meadow and a hill.</p>
-        <p>Switching emitters only changes which list you are editing. Layers on other emitters stay active in the scene.</p>
+        <p>Choose an object in the <code>Emitter</code> field, or pick one in the viewport with its eyedropper.</p>
+        <p>Each surface has its own layers. Choosing another emitter only changes which surface you are editing. Layers on other surfaces stay in the scene.</p>
+        <p>The <code>Biome Browser</code> button opens ready-made biomes to place on the emitter. See <a href="biomes.html">Biomes</a>.</p>
       </div>
     </article>
   </div>
@@ -132,61 +134,103 @@
 
 <section id="layers">
   <div class="wrap">
-    <h2>Scatter layers</h2>
-    <p class="lead">A layer is one scatter setup: the objects it places, their density, and the masks and settings that control them. The <code>System List</code> shows the current emitter's layers, and the settings below it apply to the selected layer.</p>
+    <h2>The layer list</h2>
+    <p class="lead">The list starts with the surface, followed by its folders and layers. The settings below the list belong to the row you select.</p>
+
+    <article class="card" id="rows-of-the-list">
+      <div class="clip"><video src="videos/ly-list.mp4" poster="videos/ly-list.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Rows of the list</h3>
+        <p>The icon of a row tells you what it is: a scatter layer, a folder, an ivy, or a physics layer. A scatter layer's icon shows the layer's colour, so similar layers are easy to tell apart.</p>
+        <p>Scatter layers are listed first, in their folders. Ivy and physics layers follow at the end of the list.</p>
+        <p>Click a row to show its settings. Double-click a name to rename it. Renaming the surface row renames the surface object itself.</p>
+        <p>To find a layer in a long list, open the list's filter options with the small arrow below it and type part of the name.</p>
+      </div>
+    </article>
 
     <article class="card" id="add-a-layer">
-      <div class="clip"><video src="videos/layer-add.mp4" poster="videos/layer-add.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip"><video src="videos/ly-add.mp4" poster="videos/ly-add.jpg" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Add a layer</h3>
-        <p>Click <code>+</code> beside the System List to add a layer, then choose its objects in the Instances section.</p>
-        <p>Double-click a layer's name to rename it. Clear names, such as Rocks, make the list easier to read.</p>
+        <p>Click the <code>+</code> button beside the list to add a scatter layer to the surface. Then choose what it places in the Instances section.</p>
+        <p>With a folder selected, the new layer goes into that folder.</p>
+        <p>When no surface is shown yet, the <code>+</code> button asks you to click a surface in the viewport instead. Press <code>Esc</code> to cancel.</p>
         <p>New layers start with the density, scale, and rotation defaults from the add-on preferences.</p>
-        <div class="note"><strong>Object Mode required.</strong>
-        Switch Blender to Object Mode before adding a layer.</div>
       </div>
     </article>
 
     <article class="card" id="show-hide-and-colour">
-      <div class="clip"><video src="videos/layer-visibility.mp4" poster="videos/layer-visibility.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip"><video src="videos/ly-visibility.mp4" poster="videos/ly-visibility.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Show, hide and colour</h3>
-        <p>The monitor icon shows or hides a layer in the viewport, and the camera icon does the same for renders. Hide heavy layers in the viewport but keep them on for rendering, so the scene stays easy to work with.</p>
-        <p>The colour swatch is only a label to help you tell layers apart. It does not change how they look in the scene.</p>
+        <h3>Show and hide</h3>
+        <p>On a layer's row, the eye icon shows or hides the layer in the viewport, and the camera icon does the same for renders. Hide heavy layers in the viewport but keep them on for rendering, so the scene stays easy to work with.</p>
+        <p>The icons are dimmed while a layer is shown, so the layers that are switched off stand out.</p>
+        <p>The eye on the surface row shows or hides all of the surface's scatter layers at once. Ivy and physics layers have their own eyes.</p>
       </div>
     </article>
 
     <article class="card" id="duplicate-layer">
-      <div class="clip"><video src="videos/layer-duplicate.mp4" poster="videos/layer-duplicate.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip"><video src="videos/ly-duplicate.mp4" poster="videos/ly-duplicate.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Duplicate Layer</h3>
-        <p>Choose <code>Duplicate Layer</code> from the arrow menu below the list buttons to copy the selected layer with all its settings.</p>
+        <h3>Duplicate a layer</h3>
+        <p>The <code>Duplicate</code> button beside the list copies the selected layer with all its settings.</p>
         <p>The copy places instances in the same spots as the original. Change its Seed for a new arrangement, or choose different objects to reuse the layout with another asset.</p>
       </div>
     </article>
 
     <article class="card" id="delete-a-layer">
-      <div class="clip"><video src="videos/layer-delete.mp4" poster="videos/layer-delete.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip"><video src="videos/ly-delete.mp4" poster="videos/ly-delete.jpg" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Delete a layer</h3>
-        <p>Select a layer, click <code>−</code>, and confirm. This removes the layer and its instances, but not the original objects.</p>
+        <p>Select a layer and click the <code>−</code> button. The layer and its instances are removed, but the objects it placed copies of stay in your file. Use Undo to bring a layer back.</p>
+        <p>With the surface row selected, the <code>−</code> button deletes everything on the surface after you confirm. The surface itself stays.</p>
       </div>
     </article>
 
     <article class="card" id="select-and-reorder">
-      <div class="clip"><video src="videos/layer-reorder.mp4" poster="videos/layer-reorder.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip"><video src="videos/ly-reorder.mp4" poster="videos/ly-reorder.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Select and reorder</h3>
-        <p>Click a row to edit that layer. Use the up and down arrows to reorder layers and keep related ones together.</p>
+        <h3>Reorder by dragging</h3>
+        <p>Drag a layer up or down the list to change its place. A line shows where it will land.</p>
+        <p>Drop a layer on a folder to put it in that folder, or below the folders to take it out again. Folders can be dragged too.</p>
+      </div>
+    </article>
+
+    <article class="card" id="move-to-another-surface">
+      <div class="clip"><video src="videos/ly-move-surface.mp4" poster="videos/ly-move-surface.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Move to Another Surface</h3>
+        <p>Use <code>Move to Another Surface</code> in the <code>More</code> menu, the down arrow beside the list, to move a layer to a different object without setting it up again. With a folder selected, all of its layers move.</p>
+        <p>Click the new surface in the viewport. It lights up under the mouse before you click. Press <code>Esc</code> to cancel.</p>
       </div>
     </article>
 
     <article class="card text" id="refresh-list-and-auto-refresh">
       <div>
-        <h3>Refresh List and Auto Refresh</h3>
-        <p>Both are in the same arrow menu as Duplicate Layer.</p>
-        <p>Choose <code>Refresh List</code> from that menu to bring the System List up to date with the current scene. Use it if the list still shows layers from another scene after you switch.</p>
-        <p>Turn on <code>Auto Refresh</code> to do this automatically when the scene changes.</p>
+        <h3>The rest of the More menu</h3>
+        <p><code>Refresh List</code> brings the list up to date with the current scene. Use it if the list still shows layers from another scene after you switch. Turn on the <code>Auto Refresh</code> checkbox to do this automatically when the scene changes.</p>
+        <p><code>Export Biome</code> saves the layers as a biome you can reuse, and <code>Import Biome</code> loads one. See <a href="biomes.html">Biomes</a>.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="modes">
+  <div class="wrap">
+    <h2>Layer modes</h2>
+    <p class="lead">The <code>Mode</code> menu at the top of a layer's settings sets what kind of layer it is.</p>
+
+    <article class="card" id="the-mode-menu">
+      <div class="clip"><video src="videos/ly-mode.mp4" poster="videos/ly-mode.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>The Mode menu</h3>
+        <p><code>Procedural</code> scatters over the surface by rules and masks. This is what a new layer starts as.</p>
+        <p><code>Manual</code> lets you paint the plants by hand, with the <code>Start Placing</code> button. See <a href="manual.html">Manual Mode</a>.</p>
+        <p><code>Ivy</code> grows ivy on the surface, with the <code>Enter Ivy Mode</code> button. See <a href="ivy.html">Ivy</a>.</p>
+        <p><code>Physics</code> drops objects onto the surface and lets them settle, with the <code>Enter Physics Mode</code> button. See <a href="physics.html">Physics</a>.</p>
+        <p>The icon button beside <code>Start Placing</code> and <code>Enter Ivy Mode</code> turns full screen on or off for that tool.</p>
+        <div class="note"><strong>Changing to another kind of layer starts it fresh.</strong>
+        Switching between Procedural and Manual keeps the layer. Switching to or from Ivy or Physics replaces the layer, and its assets, ivy, or placed objects are deleted. ScatterFlow asks first when there is something to lose.</div>
       </div>
     </article>
   </div>
@@ -194,41 +238,39 @@
 
 <section id="groups">
   <div class="wrap">
-    <h2>Groups</h2>
-    <p class="lead">A group is a folder for several layers. It lets you hide, duplicate, or adjust them together.</p>
+    <h2>Folders</h2>
+    <p class="lead">A folder holds several scatter layers of a surface. It lets you hide, copy, or adjust them together.</p>
 
     <article class="card" id="create-a-group-and-fill-it">
-      <div class="clip"><video src="videos/group-create.mp4" poster="videos/group-create.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip"><video src="videos/ly-folders.mp4" poster="videos/ly-folders.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Create a group and fill it</h3>
-        <p>Click the folder button beside the System List to create an empty group, and double-click its name to rename it.</p>
-        <p>To add a layer, select it and click <code>+</code> on the group's row. Adding a layer to a group does not change its own settings.</p>
+        <h3>Make a folder and fill it</h3>
+        <p>Click the <code>New Folder</code> button beside the list to make an empty folder. Double-click its name to rename it.</p>
+        <p>Drag layers onto the folder to put them in it, or select the folder and click <code>+</code> to add a new layer straight into it. Putting a layer in a folder does not change its own settings.</p>
       </div>
     </article>
 
     <article class="card" id="the-buttons-on-a-group-row">
-      <div class="clip"><video src="videos/group-controls.mp4" poster="videos/group-controls.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip"><video src="videos/ly-folder-controls.mp4" poster="videos/ly-folder-controls.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>The buttons on a group row</h3>
-        <p>The triangle opens or closes the group.</p>
-        <p>The eye shows or hides every layer in the group, in both the viewport and renders.</p>
-        <p>The <code>−</code> button on a grouped layer's row takes that layer out of the group. The group stays, even when it is empty.</p>
-        <p>The duplicate icon copies the group with all its layers.</p>
-        <div class="note"><strong>Deleting a group preserves its layers.</strong>
-        Select the group and click the System List's <code>−</code> button. Only the folder is removed, and its layers move back to the top level of the list.</div>
+        <h3>Working with a folder</h3>
+        <p>The arrow on a folder's row opens or closes it. A closed folder shows how many layers it holds.</p>
+        <p>The eye shows or hides every layer in the folder, in both the viewport and renders.</p>
+        <p>With a folder selected, the <code>Duplicate</code> button copies the folder with all its layers.</p>
+        <div class="note"><strong>Deleting a folder keeps its layers.</strong>
+        Select the folder, click the <code>−</code> button, and confirm. Only the folder is removed.</div>
       </div>
     </article>
-
   </div>
 </section>
 
 <section id="group-scattering">
   <div class="wrap">
     <h2>Group Scattering</h2>
-    <p class="lead">Select a group to see the <code>Group Scattering</code> section instead of the layer's Scattering section. Its controls affect every layer in the group, while each layer keeps its own Density and Seed.</p>
+    <p class="lead">Select a folder to see its own settings. The <code>Group Scattering</code> section affects every layer in the folder, while each layer keeps its own Density and Seed.</p>
 
     <article class="card" id="density">
-      <div class="clip"><video src="videos/group-density.mp4" poster="videos/group-density.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip"><video src="videos/ly-group-density.mp4" poster="videos/ly-group-density.jpg" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Density</h3>
         <ul class="facts"><li><b>Default</b> 100%</li></ul>
@@ -238,38 +280,57 @@
     </article>
 
     <article class="card" id="seed-offset">
-      <div class="clip"><video src="videos/group-seed.mp4" poster="videos/group-seed.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip"><video src="videos/ly-group-seed.mp4" poster="videos/ly-group-seed.jpg" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Seed Offset</h3>
         <ul class="facts"><li><b>Default</b> 0</li></ul>
-        <p>Shifts every layer's seed by the same amount. This gives the group a new arrangement, while each layer keeps its own seed and its own pattern.</p>
+        <p>Shifts every layer's seed by the same amount. This gives the folder a new arrangement, while each layer keeps its own seed and its own pattern.</p>
         <p>Set it back to 0 to return to the original arrangement.</p>
       </div>
     </article>
 
     <article class="card" id="type">
-      <div class="clip"><video src="videos/group-type.mp4" poster="videos/group-type.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip"><video src="videos/ly-group-type.mp4" poster="videos/ly-group-type.jpg" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Type</h3>
-        <ul class="facts"><li><b>Default</b> Procedural</li><li><b>Group Spread</b> 5.00</li></ul>
-        <p>Switches every layer in the group between Procedural and Manual.</p>
-        <p>In Manual, the <code>Start Placing</code> button paints all the group's layers at once, so you can place a mix of trees, bushes, and rocks in one stroke.</p>
-        <p><code>Group Spread</code> sets how far apart the layers place their instances around the brush. Lower values keep them close together; higher values spread them out.</p>
-        <p>See <a href="manual.html">Manual Mode</a> for the brush controls.</p>
+        <ul class="facts"><li><b>Default</b> Procedural</li></ul>
+        <p>The <code>Type</code> menu switches every layer in the folder between Procedural and Manual.</p>
+        <p>Density and Seed Offset only apply to Procedural layers, so they are hidden while the Type is Manual. Painted instances stay where you painted them.</p>
+        <p>A folder has no <code>Mode</code> menu or <code>Start Placing</code> button of its own. To paint, select a Manual layer in the folder and click its <code>Start Placing</code> button. See <a href="manual.html">Manual Mode</a>.</p>
       </div>
     </article>
 
     <article class="card text" id="other-group-sections">
       <div>
-        <h3>Other group sections</h3>
-        <p>Selecting a group also shows group versions of other sections, such as Group Surface and Group Scale. These are covered on their own feature pages.</p>
+        <h3>Other folder sections</h3>
+        <p>A selected folder also shows group versions of other sections, such as <code>Group Surface</code>, <code>Group Scale</code>, and <code>Group Culling</code>. They work like the layer sections, for every layer in the folder at once, and are covered on their own feature pages.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="convert">
+  <div class="wrap">
+    <h2>Convert Scatter</h2>
+    <p class="lead">Converting turns a layer into real geometry, for example to edit it by hand, or to take it to a program that does not read ScatterFlow layers.</p>
+
+    <article class="card" id="convert-to-a-mesh-or-objects">
+      <div class="clip"><video src="videos/ly-convert.mp4" poster="videos/ly-convert.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>One Mesh or Objects</h3>
+        <p>The <code>Convert Scatter</code> button is in the <code>Export</code> section at the bottom of a layer's settings. It asks what to make:</p>
+        <p><code>One Mesh</code> joins all the instances into one object.<br>
+        <code>Objects</code> makes a separate object for every instance, in a collection of its own.</p>
+        <p>The result matches what a render shows, and the layer leaves the list. With a folder selected, every layer in it is converted. For an ivy, the button is called <code>Convert Ivy</code>.</p>
+        <div class="note"><strong>Large layers can take a long time.</strong>
+        The dialog shows how many instances will be converted. A very large scatter may crash Blender, so save your file first.</div>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2, using the assets bundled with the add-on.</div>
+  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>

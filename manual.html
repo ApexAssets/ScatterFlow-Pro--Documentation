@@ -101,32 +101,61 @@
 <nav class="jump">
   <div class="wrap">
     <a href="#start">Starting</a>
-    <a href="#assets">Scatter Manager</a>
+    <a href="#full-screen">Full screen painting</a>
+    <a href="#assets">Choosing assets</a>
     <a href="#controls">Controls</a>
     <a href="#placing">Placing brushes</a>
     <a href="#editing">Editing brushes</a>
-    <a href="#groups">Groups</a>
   </div>
 </nav>
-
-<section id="intro">
-  <div class="wrap">
-    <div class="note"><strong>Changed in ScatterFlow Pro 1.29.</strong> Manual Mode now opens full screen, with the Asset Browser in the viewport and undo for every stroke. An updated guide is coming soon.</div>
-  </div>
-</section>
 
 <section id="start">
   <div class="wrap">
     <h2>Starting Manual Mode</h2>
-    <p class="lead">Manual Mode lets you place instances by hand, such as a hero tree, plants along a path, or the edge of a clearing. Set the layer's Scattering <code>Type</code> to Manual to open the <code>Manual Mode</code> section. See <a href="scatter-setup.html#scattering">Scattering Type</a> for how it compares with Procedural mode.</p>
+    <p class="lead">Manual Mode lets you place instances by hand, such as a hero tree, plants along a path, or the edge of a clearing. It works on a Manual layer: a scatter layer whose instances you paint instead of generating them by rules. See <a href="layers.html">Layers</a> for the layer list.</p>
+
+    <article class="card" id="making-a-layer-manual">
+      <div class="clip"><video src="videos/mm-mode.mp4" poster="videos/mm-mode.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Making a layer Manual</h3>
+        <p>Select a scatter layer in the list and choose <code>Manual</code> from the <code>Mode</code> menu at the top of its settings. Choose <code>Procedural</code> to switch it back. Both are the same layer, so this does not ask for confirmation.</p>
+        <p>The <code>Start Placing</code> button appears under the menu. Until the layer has assets, a hint below it reminds you to select some in the Asset Browser.</p>
+        <p>The other sections of the layer, such as Scale, Rotation and the masks, still apply to the instances you paint.</p>
+      </div>
+    </article>
 
     <article class="card" id="start-placing-and-the-mode-dials">
       <div class="clip"><video src="videos/manual-start.mp4" poster="videos/manual-start.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Start Placing and the mode dials</h3>
-        <p>Click <code>Start Placing</code> to show the brush dials in the viewport. Pick a brush by clicking its dial or pressing its number, 1–9. Nothing is placed until you pick one.</p>
-        <p>Click the active dial again to get back to the full brush list.</p>
-        <p>Press <code>Esc</code>, <code>Enter</code>, or right-click to leave Manual Mode. Your placements stay on the layer.</p>
+        <h3>Start Placing and the brush dials</h3>
+        <p>Click the <code>Start Placing</code> button to start painting. The brush dials appear on the left of the viewport. Pick a brush by clicking its dial or pressing its number, <code>1</code>–<code>9</code>. Nothing is placed until you pick one.</p>
+        <p>Click the active dial again to get back to the full brush list. In full screen, right-click does the same.</p>
+        <p>Press <code>Esc</code> or <code>Enter</code> to stop painting. While painting, the button reads <code>Stop</code>, and clicking it does the same. Your placements stay on the layer.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="full-screen">
+  <div class="wrap">
+    <h2>Full screen painting</h2>
+    <p class="lead">By default, painting fills the whole window with the viewport, so the brushes and the assets have room.</p>
+
+    <article class="card" id="the-painting-bar">
+      <div class="clip"><video src="videos/mm-fullscreen.mp4" poster="videos/mm-fullscreen.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>The painting bar</h3>
+        <p>A small bar at the top of the viewport holds the controls you need while painting. Hover over a button to see what it does.</p>
+        <p>The <code>Assets</code> button shows or hides the asset browser on the left. The next button shows or hides Blender's overlays, including the outlines of selected objects. The question-mark button shows the keys of the brush in use along the bottom of the viewport. The last button stops painting and brings your layout back.</p>
+        <p>Messages, such as a reminder to choose assets, appear just below the bar.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="painting-without-full-screen">
+      <div>
+        <h3>Painting without full screen</h3>
+        <p>The <code>Full Screen Painting</code> toggle is the icon button beside <code>Start Placing</code>. Turn it off to paint in your normal layout, with the sidebar still visible. You can switch it while painting.</p>
+        <p>Without full screen there is no painting bar and no asset browser in the viewport. Choose assets in Blender's own Asset Browser instead, and right-click stops painting.</p>
       </div>
     </article>
   </div>
@@ -134,17 +163,29 @@
 
 <section id="assets">
   <div class="wrap">
-    <h2>Scatter Manager</h2>
-    <p class="lead">Choose which objects the placement brushes can use.</p>
+    <h2>Choosing assets</h2>
+    <p class="lead">The brushes place the assets you choose. You can pick them from your asset libraries or use objects already in the scene.</p>
 
-    <article class="card" id="scatter-manager">
-      <div class="clip"><video src="videos/manual-scatter-manager.mp4" poster="videos/manual-scatter-manager.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="choosing-assets-to-paint-with">
+      <div class="clip"><video src="videos/mm-assets.mp4" poster="videos/mm-assets.jpg" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Scatter Manager</h3>
-        <p>The list shows the objects from the layer's Instances section. Untick an object to leave it out of new placements, for example to paint only the trees from a mixed collection.</p>
-        <p>The <code>All</code> button ticks every object; the <code>None</code> button unticks them all.</p>
-        <div class="note"><strong>Enable at least one object.</strong>
-        Start Placing cannot begin when every object is disabled.</div>
+        <h3>Assets from your libraries</h3>
+        <p>In full screen, the asset browser opens on the left of the viewport. The menu at its top picks <code>All Libraries</code>, <code>Current File</code>, or one of your libraries. Browse by catalog, or type in the <code>Search</code> field to find assets by name or tag.</p>
+        <p>Click a picture to paint with that asset only. Hold <code>Ctrl</code> or <code>Shift</code> and click to add more assets, or to leave one out again. The brushes then place only the chosen assets.</p>
+        <p>New assets come into the layer at your next brush stroke, which can take a moment for large ones.</p>
+        <p>Assets you select in Blender's Asset Browser before clicking <code>Start Placing</code> are used too.</p>
+        <div class="note"><strong>Make the browser fit your screen.</strong>
+        Drag its top to move it off the side, drag its edge to resize it, and hold <code>Ctrl</code> while scrolling over the pictures to make them larger or smaller.</div>
+      </div>
+    </article>
+
+    <article class="card" id="objects-in-the-scene">
+      <div class="clip"><video src="videos/mm-in-scene.mp4" poster="videos/mm-in-scene.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Objects in the scene</h3>
+        <p>The <code>In Scene</code> catalog of the asset browser lists the objects of your scene, sorted by collection. The ones the layer paints with are highlighted.</p>
+        <p>Click an object to paint with it or stop painting with it. <code>Ctrl</code> + click paints with that object only. The <code>All</code> and <code>None</code> buttons turn every object on or off.</p>
+        <p>To add your own objects, select them and click the <code>+</code> button at the top of the browser. While painting, a click is a brush stroke, so <code>Alt</code> + click an object to select it, and <code>Shift</code> + <code>Alt</code> + click to add more.</p>
       </div>
     </article>
   </div>
@@ -158,9 +199,18 @@
       <div class="clip"><video src="videos/manual-erase-resize.mp4" poster="videos/manual-erase-resize.jpg" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Erase and brush size</h3>
-        <p>Hold <code>Ctrl</code> and drag to erase instances. The exceptions are Scale, where <code>Ctrl</code> shrinks instances, and Attract, where it pushes them away.</p>
+        <p>In Area, Precision and Align, hold <code>Ctrl</code> and drag to erase instances. In Scale, <code>Ctrl</code> shrinks instances, and in Attract it pushes them away.</p>
         <p>Hold <code>F</code> and move the mouse sideways to change the brush size. This is the same as the <code>Radius</code> dial.</p>
-        <p>You can still move around the viewport while painting.</p>
+        <p>You can still orbit, pan and zoom the viewport while painting.</p>
+      </div>
+    </article>
+
+    <article class="card" id="undo-and-redo">
+      <div class="clip"><video src="videos/mm-undo.mp4" poster="videos/mm-undo.jpg" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Undo and redo</h3>
+        <p>Press <code>Ctrl</code>+<code>Z</code> to undo the last stroke, and again to go further back. Press <code>Ctrl</code>+<code>Shift</code>+<code>Z</code> or <code>Ctrl</code>+<code>Y</code> to redo it.</p>
+        <p>This works stroke by stroke while you paint, without leaving Manual Mode.</p>
       </div>
     </article>
 
@@ -183,7 +233,7 @@
       <div class="clip"><video src="videos/manual-area.mp4" poster="videos/manual-area.jpg" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>1 &nbsp;Area</h3>
-        <ul class="facts"><li><b>Density</b> 1</li><li><b>Delay</b> 1.00</li><li><b>Surface Rotation</b> on</li></ul>
+        <ul class="facts"><li><b>Density</b> 10</li><li><b>Delay</b> 0.01</li><li><b>Surface Rotation</b> on</li></ul>
         <p>Places random instances inside the brush as you drag.</p>
         <p><code>Density</code> is how many instances each step of the stroke adds.</p>
         <p><code>Delay</code> is the distance between steps, not a time. Low values give a continuous band; high values give separate clusters.</p>
@@ -198,7 +248,7 @@
         <ul class="facts"><li><b>Scale</b> 1.00</li><li><b>Mesh Preview</b> on</li></ul>
         <p>Places one instance at a time. Press and drag to position it, then release to place it.</p>
         <p><code>Scale</code> sets the size of the next instance.</p>
-        <p>Click the <code>Swap Preview</code> dial, or press <code>F8</code>, to switch to another object. It works when the layer uses a collection with more than one object ticked in Scatter Manager.</p>
+        <p>When you paint with more than one asset, each placement picks another one. Click the <code>Swap Preview</code> dial, or press <code>F8</code>, to switch before you place.</p>
         <p><code>Mesh Preview</code> shows a see-through preview of the object at the cursor. Turn it off to show a simple ring instead.</p>
       </div>
     </article>
@@ -218,7 +268,7 @@
 <section id="editing">
   <div class="wrap">
     <h2>Editing brushes</h2>
-    <p class="lead">These brushes change the instances you have placed by hand on the active layer. Other layers are not affected.</p>
+    <p class="lead">These brushes change the instances you have placed by hand on the layer. Other layers are not affected.</p>
 
     <article class="card" id="4-move">
       <div class="clip"><video src="videos/manual-move.mp4" poster="videos/manual-move.jpg" muted loop playsinline preload="none"></video></div>
@@ -284,15 +334,8 @@
   </div>
 </section>
 
-<section id="groups">
-  <div class="wrap">
-    <h2>Manual Mode on a group</h2>
-    <p class="lead">Set a group's Type to Manual to paint all its layers together. <code>Group Spread</code> sets how far apart the layers are placed around the brush. See <a href="layers.html#group-scattering">Group Scattering</a>.</p>
-  </div>
-</section>
-
 <footer>
-  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2, using the assets bundled with the add-on.</div>
+  <div class="wrap">ScatterFlow Pro 1.29.</div>
 </footer>
 
 <!-- /sf:main --></main>
