@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dynamics | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Dynamics in ScatterFlow Pro: Make the instances of a layer move">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group" open>
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html" class="active" aria-current="page">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,13 +93,12 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Scatter</div>
     <h1>Dynamics</h1>
-    <p>Animate layers with wind, transition effects, and object interaction</p>
+    <p>Make the instances of a layer move</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
     <a href="#wind">Wind</a>
     <a href="#transition">Transition Effects</a>
@@ -106,49 +106,75 @@
   </div>
 </nav>
 
-<section id="intro">
-  <div class="wrap">
-    <p class="lead">Dynamics adds movement over time. Play Blender's timeline to preview it.</p>
-  </div>
-</section>
-
 <section id="wind">
   <div class="wrap">
     <h2>Wind</h2>
-    <p class="lead">Makes a layer's instances sway, in the viewport and EEVEE. Wind is off on new layers.</p>
-    <div class="note"><strong>For plants that bend and flutter, use the <a href="wind.html">Wind tab</a>.</strong> It moves trunks, branches and leaves separately and also works in Cycles, but needs the ScatterFlow build of Blender. Give a layer one kind of wind, not both.</div>
+    <p class="lead">Sway a whole layer in the wind. For branches that bend and leaves that flutter, use the <a href="wind.html">Wind tab</a>.</p>
 
     <article class="card" id="wind-type">
-      <div class="clip"><video src="videos/wind-type.mp4" poster="videos/wind-type.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/wind-type.mp4?v=2d5d0d6c" poster="videos/wind-type.jpg?v=477d960b" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Wind Type</h3>
-        <ul class="facts"><li><b>Default</b> No Wind</li></ul>
-        <p><code>Wind-Performance</code> is the fastest. It tilts and rocks each instance as a whole.</p>
-        <p><code>Wind-Semi-Realistic</code> adds waves of wind moving across the layer. It balances detail and speed.</p>
-        <div class="note"><strong>Adjust Strength to the scale of your assets.</strong>
-        Wind moves instances by a set distance in the scene, so a value that suits a large tree can bend small plants too far. Lower Strength if plants bend too much or lie flat.</div>
+        <p>Chooses how the instances sway. Play the timeline (<code>Space</code>) to see the wind move.</p>
+        <p><code>Wind-Performance</code> tilts each instance like a stiff pole, in gusts that travel across the layer. <code>Wind-Semi-Realistic</code> slants the instances while their base stays flat on the ground. Each one sways in place, which looks calmer. <code>No Wind</code> turns it off.</p>
+        <div class="note"><strong>Is the wind much too weak or too strong after you change the type?</strong>
+        Click <code>Apply Preset</code> again. The two types need different values.</div>
       </div>
     </article>
 
-    <article class="card" id="main-settings">
-      <div class="clip"><video src="videos/wind-main.mp4" poster="videos/wind-main.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="wind-presets">
+      <div class="clip wide"><video src="videos/wind-presets.mp4?v=7f5abf75" poster="videos/wind-presets.jpg?v=f45df1c9" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Main settings</h3>
-        <ul class="facts"><li><b>Direction</b> 0&deg;</li><li><b>Strength</b> 2</li><li><b>Speed</b> 1</li><li><b>Scale</b> 2</li></ul>
-        <p><code>Direction</code> sets the compass direction the wind blows toward. <code>Strength</code> sets how far instances are pushed, and <code>Speed</code> how fast they sway.</p>
-        <p><code>Scale</code> sets the size of the gusts. Lower values make large areas move together. Higher values make neighbouring instances move more differently.</p>
-        <p>Wind-Performance also has <code>Smoothness</code>, which softens the motion.</p>
+        <h3>Preset</h3>
+        <p>Sets the wind for you, as a starting point. Choose <code>Gentle Breeze</code>, <code>Windy</code> or <code>Storm</code>, then click <code>Apply Preset</code>. Nothing changes until you click it.</p>
+        <p>A preset changes Strength, Speed and Scale, and puts Direction back to 0. Adjust them afterwards.</p>
       </div>
     </article>
 
-    <article class="card" id="presets">
-      <div class="clip"><video src="videos/wind-presets.mp4" poster="videos/wind-presets.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="wind-direction">
+      <div class="clip wide"><video src="videos/wind-direction.mp4?v=4336d3f0" poster="videos/wind-direction.jpg?v=19d0bad6" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Presets</h3>
-        <ul class="facts"><li><b>Presets</b> Gentle Breeze, Windy, Storm</li></ul>
-        <p>Pick a preset from the <code>Preset</code> list and click the <code>Apply Preset</code> button to set Strength, Speed, and Scale for the current Wind Type. Use it as a starting point, then fine-tune it for your assets.</p>
-        <p>Gentle Breeze is a light sway, Windy is stronger, steady movement, and Storm gives heavy leaning and gusts.</p>
-        <p>Presets differ between Wind Types, so apply the preset again after changing the type.</p>
+        <h3>Direction</h3>
+        <p>Sets where the wind blows to, in degrees. At 0 it follows Blender's red axis line, and at 90 the green one.</p>
+        <p>Give all your layers the same Direction, so the grass and the trees lean the same way.</p>
+      </div>
+    </article>
+
+    <article class="card" id="wind-strength">
+      <div class="clip wide"><video src="videos/wind-strength.mp4?v=42658ef0" poster="videos/wind-strength.jpg?v=e7e8b69f" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Strength</h3>
+        <p>Sets how far the instances lean. Raise it in small steps.</p>
+        <p>With Wind-Performance, 0.1 is a light breeze and 0.3 a strong wind. Wind-Semi-Realistic needs about three times as much.</p>
+        <div class="note"><strong>Are the instances lying flat, stretched or upside down?</strong>
+        Strength is too high. Lower it until they look right again.</div>
+      </div>
+    </article>
+
+    <article class="card" id="wind-speed">
+      <div class="clip wide"><video src="videos/wind-speed.mp4?v=96dc0b9d" poster="videos/wind-speed.jpg?v=c6b4371a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Speed</h3>
+        <p>Sets how quickly the instances sway. Use a low value for large trees, which move slowly, and a higher one for grass.</p>
+        <p>At 0 the instances lean but do not move.</p>
+      </div>
+    </article>
+
+    <article class="card" id="wind-scale">
+      <div class="clip wide"><video src="videos/wind-scale.mp4?v=c8e14ab4" poster="videos/wind-scale.jpg?v=de6ff8b1" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Scale</h3>
+        <p>Sets the size of the gusts. The lower the value, the wider the gust, so neighbouring instances lean together. With a high value, each instance moves by itself.</p>
+        <p>Keep it above 0, or the instances stop moving. With Wind-Performance a higher Scale also makes them sway quicker, so you may need to lower <code>Speed</code>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="wind-smoothness">
+      <div class="clip wide"><video src="videos/wind-smoothness.mp4?v=90759c57" poster="videos/wind-smoothness.jpg?v=6c177f47" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Smoothness</h3>
+        <p>Calms the swaying. Raise it if the layer looks restless. Only Wind-Performance has this setting.</p>
+        <p>Keep it between 0 and 1. At 1 the instances stop swaying, and above 1 the swaying comes back.</p>
       </div>
     </article>
   </div>
@@ -157,31 +183,67 @@
 <section id="transition">
   <div class="wrap">
     <h2>Transition Effects</h2>
-    <p class="lead">Animate a layer appearing or disappearing over a range of frames. There are twenty presets, and they all share the same Animation settings.</p>
+    <p class="lead">Make a layer appear or disappear in an animation, such as a forest growing on bare ground.</p>
 
     <article class="card" id="preset">
-      <div class="clip"><video src="videos/transition-presets.mp4" poster="videos/transition-presets.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/transition-presets.mp4?v=cf04c694" poster="videos/transition-presets.jpg?v=73fd9e97" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Preset</h3>
-        <ul class="facts"><li><b>Default</b> No Effect</li></ul>
-        <p>Pick an effect from the <code>Preset</code> list and play the timeline. For example:</p>
-        <p><code>Popup</code>: instances appear in a wave across the layer.<br>
-        <code>Radial</code>: the layer grows out from its centre.<br>
-        <code>Vortex</code>: instances spin down into place.<br>
-        <code>Rain</code>: instances fall into place from above.</p>
-        <p>The other presets, such as Ripple, Geyser, and Bloom, work the same way.</p>
+        <p>Chooses how the instances appear. Play the timeline (<code>Space</code>) to see the effect.</p>
+        <ul class="keys">
+        <li>From the middle of the surface: Radial, Ripple, Meteor, Bloom</li>
+        <li>From one side: Popup, Aurora Front, Card Cascade, Shutters</li>
+        <li>Through the air: Rain, Vortex, Geyser, Orbit Assemble</li>
+        <li>Here and there: Popcorn, Corkscrew, Spinup, Jelly Pop, Pop Bounce, Seedling Timelapse, Verdant</li>
+        </ul>
+        <p><code>No Effect</code> turns it off.</p>
+        <div class="note"><strong>Did the layer disappear?</strong>
+        The timeline is at the start of the effect, where nothing has appeared yet. Go to a later frame.</div>
+      </div>
+    </article>
+
+    <article class="card" id="transition-seed">
+      <div class="clip wide"><video src="videos/transition-seed.mp4?v=d2fcf1ed" poster="videos/transition-seed.jpg?v=cfdbd221" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Seed</h3>
+        <p>Changes the order in which the instances appear. Try a few values until you like one. Give two layers with the same effect a different Seed, so they do not look alike.</p>
+        <p>It works with effects that fill the surface at random, such as Popcorn or Rain. Effects that spread from the middle or from one side stay almost the same.</p>
       </div>
     </article>
 
     <article class="card" id="animation-settings">
-      <div class="clip"><video src="videos/transition-animation.mp4" poster="videos/transition-animation.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/transition-frames.mp4?v=056ecc67" poster="videos/transition-frames.jpg?v=496610fa" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Animation settings</h3>
-        <ul class="facts"><li><b>Start Frame</b> 1</li><li><b>End Frame</b> 60 to 90</li><li><b>Reverse</b> off</li><li><b>Seed</b> 0</li></ul>
-        <p><code>Start Frame</code> and <code>End Frame</code> set when the transition starts and when the layer is fully visible. A shorter range makes the effect faster, and a later Start Frame delays it.</p>
-        <p>Turn on <code>Reverse</code> to play the transition backward, so the full layer animates out.</p>
-        <p><code>Seed</code> changes the order in which instances appear.</p>
-        <p>Each preset also has an <code>Effect Settings</code> panel with its own controls, such as Edge Width for Radial.</p>
+        <h3>Start Frame and End Frame</h3>
+        <p>Set when the effect begins and when it is finished. The layer is empty until <code>Start Frame</code> and complete from <code>End Frame</code> on.</p>
+        <p>Move them further apart for a slower effect. To bring in the grass first and the trees later, give the trees a later Start Frame.</p>
+        <div class="note"><strong>Do all instances appear at once?</strong>
+        End Frame has to be later than Start Frame.</div>
+      </div>
+    </article>
+
+    <article class="card" id="transition-reverse">
+      <div class="clip wide"><video src="videos/transition-reverse.mp4?v=bcdb26df" poster="videos/transition-reverse.jpg?v=a4a5e3fd" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Reverse</h3>
+        <p>Plays the effect backwards, so the instances disappear. The layer is complete until <code>Start Frame</code> and empty from <code>End Frame</code> on.</p>
+        <p>Use it to clear a forest from a building site, for example.</p>
+      </div>
+    </article>
+
+    <article class="card" id="transition-effect-settings">
+      <div class="clip wide"><video src="videos/transition-effect-settings.mp4?v=aa4179e4" poster="videos/transition-effect-settings.jpg?v=aee77933" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Effect Settings</h3>
+        <p>Opens the settings of the chosen effect. Each effect has its own. The most common are:</p>
+        <ul class="keys">
+        <li><code>Direction Degrees</code> sets the side the effect starts from.</li>
+        <li><code>Stagger</code> sets how much the instances follow one another. With a low value they come in nearly together.</li>
+        <li><code>Edge Width</code> is how wide the strip of growing instances is, in metres.</li>
+        <li>Settings with <code>Height</code> in their name set how far the instances rise or fall.</li>
+        </ul>
+        <div class="note"><strong>Do some instances stay tilted after a Popup?</strong>
+        Raise <code>Cascade Span</code> to about the width of your surface, in metres.</div>
       </div>
     </article>
   </div>
@@ -190,35 +252,37 @@
 <section id="collision">
   <div class="wrap">
     <h2>Collision</h2>
-    <p class="lead">Flattens instances near an object, such as grass under a ball, foot, or wheel.</p>
+    <p class="lead">Make plants give way to objects, such as a ball rolling through a field of flowers.</p>
 
     <article class="card" id="collision-objects-and-distance">
-      <div class="clip"><video src="videos/collision.mp4" poster="videos/collision.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/collision.mp4?v=1fee686f" poster="videos/collision.jpg?v=e298e603" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Collision Objects and Distance</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Min</b> 0</li><li><b>Max</b> 0.2</li></ul>
-        <p>Turn on <code>Collision</code> and pick a collection in the <code>Collision Objects</code> field. Instances near any object in it bend down, then spring back when it moves away.</p>
-        <p><code>Max</code> sets how far the effect reaches from the object. The default only reaches the area right around it, so raise it to flatten a wider area.</p>
-        <p><code>Min</code> is the distance within which instances are completely flat. Between Min and Max, they are partly flattened.</p>
+        <h3>Collision Objects</h3>
+        <p>Flattens the instances near an object and tips them away from it. They stand up again when the object moves on.</p>
+        <p>First put the object in a collection: select it, press <code>M</code> and choose <code>New Collection</code>. Choose that collection in the field, then turn on <code>Collision</code>. The collection can hold several objects.</p>
+        <div class="note"><strong>Is the whole layer squashed flat?</strong>
+        Check that a collection is chosen in the field, and that <code>Max</code> is higher than <code>Min</code>.</div>
       </div>
     </article>
 
-    <article class="card text" id="group-dynamics">
+    <article class="card" id="collision-distance">
+      <div class="clip wide"><video src="videos/collision-distance.mp4?v=fd0df34e" poster="videos/collision-distance.jpg?v=89d8a8e0" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Group Dynamics</h3>
-        <p>Select a folder in the layer list to open Group Dynamics. Its settings apply to every layer in the folder, so a whole planting moves the same way.</p>
+        <h3>Distance: Min and Max</h3>
+        <p>Set how close an object has to be, in metres. Instances further away than <code>Max</code> stay as they are. The closer they are, the flatter they get, and closer than <code>Min</code> they are squashed paper-thin.</p>
+        <p>Raise Max for a wider trail. Raise Min if the plants right next to the object still stand up too much.</p>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Updated for ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

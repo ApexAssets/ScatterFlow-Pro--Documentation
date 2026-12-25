@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Culling and Proximity | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Culling and Proximity in ScatterFlow Pro: Choose where a layer can and cannot place instances">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group" open>
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html" class="active" aria-current="page">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,15 +93,14 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Scatter</div>
     <h1>Culling and Proximity</h1>
-    <p>Control placement with painted masks, nearby objects, and curves</p>
+    <p>Choose where a layer can and cannot place instances</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#culling">Culling</a>
+    <a href="#culling">Vertex Group</a>
     <a href="#box">Bounding Box</a>
     <a href="#geometry">Geometry Proximity</a>
     <a href="#curve">Curve Proximity</a>
@@ -110,47 +110,54 @@
 <section id="culling">
   <div class="wrap">
     <h2>Culling: Vertex Group</h2>
-    <p class="lead">Paint a vertex group on the scatter surface to choose where a layer appears. Instances stay in painted areas and are removed everywhere else.</p>
+    <p class="lead">Paint where the instances go. Blender saves the paint in a <em>vertex group</em>.</p>
 
     <article class="card" id="vertex-group">
-      <div class="clip"><video src="videos/culling-vertex-group.mp4" poster="videos/culling-vertex-group.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/culling-vertex-group.mp4?v=08c34bcf" poster="videos/culling-vertex-group.jpg?v=5d03ce52" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Vertex Group</h3>
-        <ul class="facts"><li><b>Default</b> off</li></ul>
-        <p>Turn on <code>Vertex Group</code> and pick a group. You can keep several groups and switch between them to try different layouts.</p>
-        <p>The list shows the vertex groups on the layer's surface: its emitter, or its Single Surface object.</p>
-        <div class="note"><strong>Mask detail depends on the surface mesh.</strong>
-        Weights are stored per vertex, so a coarse mesh gives a rough edge. Subdivide the area when you need finer control.</div>
+        <p>Places instances only in the painted area. Choose a vertex group in the field, then turn on <code>Vertex Group</code>. If you do not have one yet, <a href="#painting-the-mask">paint one</a> first.</p>
+        <div class="note"><strong>Did the layer disappear?</strong>
+        Check that a vertex group is chosen in the field, and that something is painted in it.</div>
       </div>
     </article>
 
     <article class="card" id="painting-the-mask">
-      <div class="clip"><video src="videos/culling-paint.mp4" poster="videos/culling-paint.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/culling-paint.mp4?v=bfde754e" poster="videos/culling-paint.jpg?v=2f3c798e" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Painting the mask</h3>
-        <p>Select the surface object and click the brush button at the end of the row to start weight painting. Paint where the layer should appear.</p>
-        <p>Click the button again to go back to Object Mode.</p>
-        <p>On heavy layers, turn on the <code>Update on Stroke End</code> checkbox. The scatter then updates after each brush stroke instead of during it, which keeps painting smooth.</p>
+        <h3>Paint a vertex group</h3>
+        <p>First, make a vertex group. Click the surface, open the <code>Data</code> tab (the green triangle) in Blender's Properties editor, and click <code>+</code> next to <code>Vertex Groups</code>.</p>
+        <p>In ScatterFlow, choose the new vertex group and turn on <code>Vertex Group</code>. Keep the surface selected, click the brush button at the end of the field, and paint where you want instances. Hold <code>Ctrl</code> to erase. Click the button again when you are done.</p>
+        <div class="note"><strong>Are there no instances where you painted?</strong>
+        The paint may be too weak. Paint over it again, or raise the brush's <code>Strength</code> at the top of the viewport. Also check that the same vertex group is selected in Blender and in ScatterFlow.</div>
+        <div class="note"><strong>Is the edge rough?</strong>
+        The surface needs more detail. In Edit Mode, press <code>A</code>, then right-click and choose <code>Subdivide</code>. Then repaint the edge.</div>
+      </div>
+    </article>
+
+    <article class="card" id="update-on-stroke-end">
+      <div class="clip wide"><video src="videos/culling-stroke-end.mp4?v=bece42f4" poster="videos/culling-stroke-end.jpg?v=571ac1cb" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Update on Stroke End</h3>
+        <p>Updates the instances only when you release the mouse button. Turn it on if painting feels slow.</p>
       </div>
     </article>
 
     <article class="card" id="smooth-transition">
-      <div class="clip"><video src="videos/culling-transition.mp4" poster="videos/culling-transition.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/culling-transition.mp4?v=abaf55de" poster="videos/culling-transition.jpg?v=89247e64" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Smooth Transition</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Transition</b> 1.0</li></ul>
-        <p>Without Smooth Transition, instances are either kept or removed. With it on, instances get smaller where the paint is lighter, so the edge of the mask fades out.</p>
-        <p><code>Transition</code> sets how much paint an instance needs to reach full size. Lower values reach full size in lightly painted areas. Higher values need heavier paint.</p>
+        <p>Makes the instances smaller where the paint is weaker, so the edge fades out.</p>
+        <p>Lower <code>Transition</code> to keep more instances at full size. Keep it above 0 and no higher than 1.</p>
       </div>
     </article>
 
     <article class="card" id="invert">
-      <div class="clip"><video src="videos/culling-invert.mp4" poster="videos/culling-invert.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/culling-invert.mp4?v=c8b07bf5" poster="videos/culling-invert.jpg?v=58079ed9" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Invert</h3>
-        <ul class="facts"><li><b>Default</b> off</li></ul>
-        <p>Reverses the mask, so the layer appears outside the painted area. The arrow button next to the vertex group field does the same.</p>
-        <p>This lets one mask serve several layers. For example, paint a path, use it as it is for gravel or flowers, and invert it on a tree layer to keep trees off the path.</p>
+        <p>Places instances everywhere except the painted area. The double-arrow button next to the field does the same thing.</p>
+        <p>Two layers can share one vertex group this way. For example, paint a path, put gravel on it, and turn on Invert for the trees.</p>
       </div>
     </article>
   </div>
@@ -159,14 +166,24 @@
 <section id="box">
   <div class="wrap">
     <h2>Culling: Bounding Box</h2>
-    <p class="lead">Keeps a layer inside a box you can move, turn and scale, for example to limit a layer to one part of a large terrain.</p>
+    <p class="lead">Keep a layer inside a box. Use it to fill one part of a large surface without painting.</p>
 
-    <article class="card text" id="bounding-box">
+    <article class="card" id="bounding-box">
+      <div class="clip wide"><video src="videos/culling-box.mp4?v=1c68c14b" poster="videos/culling-box.jpg?v=38bf5dee" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Add Box and Invert</h3>
-        <p>Turn on the <code>Bounding Box</code> checkbox in the Culling section and click the <code>Add Box</code> button. A wire box appears over the surface, and the layer only places instances inside it.</p>
-        <p>Move, rotate and scale the box like any object to change the area. Turn on the <code>Invert</code> checkbox to clear the inside of the box instead.</p>
-        <p>Each layer or group gets its own box. The boxes are kept in a <code>Culling Boxes</code> collection and never show in renders.</p>
+        <h3>Bounding Box</h3>
+        <p>Click <code>Add Box</code>, then move, rotate or scale the box like any other object. Only the instances inside it stay. The box does not show in renders.</p>
+        <p>If you duplicate the layer, both layers use the same box. Click <code>Add Box</code> on the new layer to give it its own.</p>
+        <div class="note"><strong>Did the layer disappear?</strong>
+        The box has to touch the surface. Move it back, or make it taller.</div>
+      </div>
+    </article>
+
+    <article class="card" id="box-invert">
+      <div class="clip wide"><video src="videos/culling-box-invert.mp4?v=f34bdf73" poster="videos/culling-box-invert.jpg?v=4c40d71a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Invert</h3>
+        <p>Removes the instances inside the box instead. Use it to clear a space, such as a building site.</p>
       </div>
     </article>
   </div>
@@ -175,43 +192,46 @@
 <section id="geometry">
   <div class="wrap">
     <h2>Geometry Proximity</h2>
-    <p class="lead">Use nearby objects to keep a layer away from them, or only close to them. For example, clear space around boulders, or grow plants along walls and around tree stumps.</p>
+    <p class="lead">Keep instances away from an object, or only close to it. For example, clear the space around a house, or grow weeds along a wall.</p>
 
     <article class="card" id="object-and-distance">
-      <div class="clip"><video src="videos/proximity-geometry-distance.mp4" poster="videos/proximity-geometry-distance.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/proximity-geometry-object.mp4?v=b191dec2" poster="videos/proximity-geometry-object.jpg?v=2d807109" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Object and Distance</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Distance</b> 0 m</li></ul>
-        <p>Turn on <code>Geometry Proximity</code>, pick an object in the <code>Object</code> field, and set a <code>Distance</code>. By default, instances within that distance are removed.</p>
-        <p>Distance is measured from the object's surface, not its centre, so the cleared area follows its shape.</p>
+        <p>In the <code>Object</code> field, choose the object to keep clear, such as a house. Turn on <code>Geometry Proximity</code>, then raise <code>Distance</code> to clear the space around it.</p>
+        <div class="note"><strong>Did the layer disappear?</strong>
+        Check that an object is chosen in the field.</div>
+        <div class="note"><strong>Are there still instances inside a large object?</strong>
+        Raise Distance until they are gone.</div>
       </div>
     </article>
 
     <article class="card" id="smooth-transition-2">
-      <div class="clip"><video src="videos/proximity-geometry-transition.mp4" poster="videos/proximity-geometry-transition.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/proximity-geometry-transition.mp4?v=11665a8d" poster="videos/proximity-geometry-transition.jpg?v=820e7b21" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Smooth Transition</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Transition</b> 1 m</li></ul>
-        <p>Softens the edge of the cleared area. Instances grow from nothing at the Distance edge to full size <code>Transition</code> metres further out.</p>
+        <p>Makes the instances smaller near the cleared area, so it has a soft edge.</p>
+        <p><code>Transition</code> sets how wide this edge is, in metres. It must be above 0 to work.</p>
       </div>
     </article>
 
     <article class="card" id="behaviour">
-      <div class="clip"><video src="videos/proximity-geometry-behaviour.mp4" poster="videos/proximity-geometry-behaviour.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/proximity-geometry-behaviour.mp4?v=95258879" poster="videos/proximity-geometry-behaviour.jpg?v=4a11f0e7" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Behaviour</h3>
-        <ul class="facts"><li><b>Default</b> Avoid</li></ul>
-        <p>Set Behaviour to <code>Avoid</code> to remove instances within the Distance of the object.</p>
-        <p>Set it to <code>Seek</code> to keep instances only within that Distance. Use it to gather plants around something, such as weeds at the foot of a wall or ferns around a stump.</p>
+        <p><code>Avoid</code> keeps instances away from the object.</p>
+        <p><code>Seek</code> keeps only the instances close to the object. Use it for ferns around a tree stump. <code>Distance</code> sets how far they can spread, and must be above 0.</p>
       </div>
     </article>
 
     <article class="card" id="type-single-object-or-multiple-objects">
-      <div class="clip"><video src="videos/proximity-geometry-multiple.mp4" poster="videos/proximity-geometry-multiple.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/proximity-geometry-multiple.mp4?v=5187cec1" poster="videos/proximity-geometry-multiple.jpg?v=00b9cb39" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Type: Single Object or Multiple Objects</h3>
-        <ul class="facts"><li><b>Default</b> Single Object</li></ul>
-        <p>Set Type to <code>Single Object</code> to use one object. Set it to <code>Multiple Objects</code> to use a collection instead, which applies the same settings to every object in it.</p>
+        <h3>Type: Multiple Objects</h3>
+        <p>Uses several objects instead of one.</p>
+        <p>Select them, press <code>M</code> and choose <code>New Collection</code>. Then set <code>Type</code> to <code>Multiple Objects</code> and choose that collection in the field below.</p>
+        <div class="note"><strong>Is the layer empty or unchanged?</strong>
+        The Type menu can be wrong after you select another layer. Set it to <code>Single Object</code>, then back to <code>Multiple Objects</code>.</div>
       </div>
     </article>
   </div>
@@ -220,63 +240,66 @@
 <section id="curve">
   <div class="wrap">
     <h2>Curve Proximity</h2>
-    <p class="lead">Use a curve to shape a path, road, stream, fence line, or any other long boundary. The scatter updates as you edit the curve.</p>
+    <p class="lead">Keep instances away from a curve, or only close to it. Use it for paths, roads, streams and fences.</p>
 
     <article class="card" id="curve-and-distance">
-      <div class="clip"><video src="videos/proximity-curve-distance.mp4" poster="videos/proximity-curve-distance.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/proximity-curve-distance.mp4?v=563e00f1" poster="videos/proximity-curve-distance.jpg?v=5034d085" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Curve and Distance</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Distance</b> 1 m</li></ul>
-        <p>Turn on <code>Curve Proximity</code> and pick a curve in the <code>Curve</code> field. With Avoid, <code>Distance</code> is the clearance on each side of the curve, so set it to half the width of your path.</p>
+        <p>Choose your curve in the <code>Curve</code> field, then turn on <code>Curve Proximity</code>.</p>
+        <p><code>Distance</code> is the space on each side of the curve. For a path 4 m wide, set it to 2 m.</p>
+        <div class="note"><strong>Did the layer disappear?</strong>
+        Check that a curve is chosen in the field.</div>
       </div>
     </article>
 
     <article class="card" id="smooth-transition-3">
-      <div class="clip"><video src="videos/proximity-curve-transition.mp4" poster="videos/proximity-curve-transition.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/proximity-curve-transition.mp4?v=443709ed" poster="videos/proximity-curve-transition.jpg?v=d3a74cf2" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Smooth Transition</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Transition</b> 2</li></ul>
-        <p>Fades the edge of the path. Instances grow to full size over the <code>Transition</code> distance instead of stopping abruptly.</p>
+        <p>Makes the instances smaller near the cleared path, so it has a soft edge.</p>
+        <p><code>Transition</code> sets how wide this edge is on each side, in metres. It must be above 0 to work.</p>
       </div>
     </article>
 
     <article class="card" id="infinite-z">
-      <div class="clip"><video src="videos/proximity-curve-infinite-z.mp4" poster="videos/proximity-curve-infinite-z.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/proximity-curve-infinite-z.mp4?v=325ace82" poster="videos/proximity-curve-infinite-z.jpg?v=748083af" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Infinite Z</h3>
-        <ul class="facts"><li><b>Default</b> off</li></ul>
-        <p>Distance is normally measured in 3D. If the curve sits too far above the terrain, its effect weakens or disappears, and the path can close up.</p>
-        <p>Turn on <code>Infinite Z</code> to ignore height, so the curve affects the ground directly below it. This lets you shape a path on uneven terrain with a flat curve above the ground.</p>
+        <p>Keeps the path at its full width, even where the curve is above or below the ground.</p>
+        <p>Turn it on when the path is too narrow in places, or missing. This can happen with a flat curve over hills.</p>
       </div>
     </article>
 
     <article class="card" id="behaviour-2">
-      <div class="clip"><video src="videos/proximity-curve-behaviour.mp4" poster="videos/proximity-curve-behaviour.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/proximity-curve-behaviour.mp4?v=fe8f29de" poster="videos/proximity-curve-behaviour.jpg?v=4b93312e" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Behaviour</h3>
-        <ul class="facts"><li><b>Default</b> Avoid</li></ul>
-        <p>Set Behaviour to <code>Avoid</code> to clear instances along the curve. Set it to <code>Seek</code> to keep them only near the curve, which suits hedges, tree-lined avenues, or reeds along a stream.</p>
+        <p><code>Avoid</code> keeps instances away from the curve.</p>
+        <p><code>Seek</code> keeps only the instances close to the curve. Use it for a hedge, or reeds along a stream. <code>Distance</code> sets how far they can spread.</p>
       </div>
     </article>
 
     <article class="card" id="type-single-curve-or-multiple-curves">
-      <div class="clip"><video src="videos/proximity-curve-multiple.mp4" poster="videos/proximity-curve-multiple.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/proximity-curve-multiple.mp4?v=e9ed0603" poster="videos/proximity-curve-multiple.jpg?v=075be19a" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Type: Single Curve or Multiple Curves</h3>
-        <ul class="facts"><li><b>Default</b> Single Curve</li></ul>
-        <p>Set Type to <code>Single Curve</code> to use one curve. Set it to <code>Multiple Curves</code> to use a collection, so one set of settings can control a whole network of paths.</p>
+        <h3>Type: Multiple Curves</h3>
+        <p>Uses several curves instead of one, for example all the paths in a park.</p>
+        <p>Select them, press <code>M</code> and choose <code>New Collection</code>. Then set <code>Type</code> to <code>Multiple Curves</code> and choose that collection in the field below.</p>
+        <div class="note"><strong>Is the layer empty or unchanged?</strong>
+        The Type menu can be wrong after you select another layer. Set it to <code>Single Curve</code>, then back to <code>Multiple Curves</code>.</div>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Updated for ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

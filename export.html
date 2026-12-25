@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Export | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Export in ScatterFlow Pro: Send your scene to Unreal Engine or Godot, or walk through it in Blender">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,69 +93,67 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Export tab</div>
     <h1>Export</h1>
-    <p>Transfer objects and scatter layers from Blender to Unreal Engine or Godot</p>
+    <p>Send your scene to Unreal Engine or Godot, or walk through it in Blender</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#how">How it works</a>
-    <a href="#connect">1. Connect</a>
-    <a href="#queue">2. Choose what to send</a>
-    <a href="#export">3. Export</a>
-    <a href="#settings">Export settings</a>
-    <a href="#sent">What is sent</a>
+    <a href="#connect">Connect</a>
+    <a href="#choose">Choose</a>
+    <a href="#export">Export</a>
+    <a href="#settings">Settings</a>
     <a href="#baking">Texture Baking</a>
-    <a href="#bake-how">How baking works</a>
-    <a href="#bake-nodes">Node groups</a>
-    <a href="#bake-problems">Bake problems</a>
     <a href="#preview">Player Preview</a>
+    <a href="#advanced">Advanced Settings</a>
   </div>
 </nav>
 
-<section id="how">
-  <div class="wrap">
-    <h2>How it works</h2>
-    <p class="lead">ScatterFlow connects Blender to an open Unreal Engine or Godot project, so you can send your scene straight to the engine without exporting and importing files.</p>
-    <p class="lead"><b>Objects</b> such as rocks, buildings, and terrain arrive with their materials. <b>Scatter layers</b> arrive as editable ScatterFlow layers, not thousands of separate objects, so you can keep adjusting them in the engine.</p>
-    <p class="lead">Exporting again updates what you sent before instead of making duplicates.</p>
-    <div class="note"><strong>Install the engine plugin first.</strong>
-        The project must be open in the engine with the ScatterFlow plugin installed. This page covers Blender's side; see the Unreal and Godot guides for setting up the engine.</div>
-  </div>
-</section>
-
 <section id="connect">
   <div class="wrap">
-    <h2>Step 1: Connect to your engine</h2>
+    <h2>Connect</h2>
+    <p class="lead">Link Blender to a game engine on the same computer.</p>
 
-    <article class="card" id="pick-the-engine-and-click-connect">
-      <div class="clip"><video src="videos/export-connect.mp4" poster="videos/export-connect.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="connect-to-your-engine">
+      <div class="clip wide"><video src="videos/export-connect.mp4?v=defa63c2" poster="videos/export-connect.jpg?v=a3c51286" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Pick the engine and click Connect</h3>
-        <p>First open your project in the engine with the ScatterFlow plugin enabled. In Unreal, click <code>ScatterFlow</code> in the main toolbar. In Godot, open the <code>ScatterFlow Pro</code> dock.</p>
-        <p>Then click the <code>Unreal</code> or <code>Godot</code> button at the top of Blender's Export tab and click <code>Connect</code>. The status light is green when you are connected, orange while connecting, and red when not connected.</p>
-        <p>Click <code>Disconnect</code> before switching to another engine.</p>
-        <div class="note"><strong>Connection remains red?</strong>
-        Check that the engine plugin is running. Then make sure the <code>Link URL</code> field in ScatterFlow's <code>Export</code> preferences matches the address shown in the engine's ScatterFlow panel.</div>
+        <h3>Unreal, Godot and Connect</h3>
+        <p>Links Blender to the project that is open in your game engine. Choose <code>Unreal</code> or <code>Godot</code>, then click <code>Connect</code>. The light turns green when it works.</p>
+        <p>The engine needs the ScatterFlow plugin. Install it in <a href="unreal.html#install">Unreal Engine</a> or in <a href="godot.html#install">Godot</a> first.</p>
+        <div class="note"><strong>Does the light stay red or yellow?</strong>
+        Check that your project is open and that the plugin is turned on. The <code>Link URL</code> in the <a href="getting-started.html#export-megascans-and-debug-logging">preferences</a> must match the address that the plugin shows.</div>
+        <div class="note"><strong>Are Unreal and Godot greyed out?</strong>
+        Click <code>Disconnect</code> first, then choose the other engine.</div>
       </div>
     </article>
   </div>
 </section>
 
-<section id="queue">
+<section id="choose">
   <div class="wrap">
-    <h2>Step 2: Choose what to send</h2>
+    <h2>Choose what to send</h2>
+    <p class="lead">Tick what you want in the engine: objects, scatter layers, or both.</p>
 
-    <article class="card" id="tick-what-you-want-to-export">
-      <div class="clip"><video src="videos/export-queue.mp4" poster="videos/export-queue.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="selected-objects">
+      <div class="clip wide"><video src="videos/export-objects.mp4?v=9d229d16" poster="videos/export-objects.jpg?v=bae9a323" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Tick what you want to export</h3>
-        <p>The two checkboxes under <code>Export</code> choose what is sent. <code>Selected Objects</code> sends the objects selected in the viewport. Its count shows which are new and which were sent before and will be updated.</p>
-        <p><code>Scatter System</code> sends the layers ticked in the <code>Scatter Layers</code> list. Ivy layers and water bodies are listed there too. The <code>All</code> and <code>None</code> buttons tick or untick every row.</p>
-        <div class="note"><strong>Excluding a layer does not delete it from the engine.</strong>
-        It just skips that layer's update, so untick layers you have not changed to make the export quicker.</div>
+        <h3>Selected Objects</h3>
+        <p>Sends the objects that you select: meshes, curves, text, empties, cameras, and all lights except the sun.</p>
+        <p>ScatterFlow remembers them. On the next export they are updated even if they are not selected. If you delete one in Blender, it is deleted in the engine too.</p>
+        <div class="note"><strong>Does it say &ldquo;1 new&rdquo; for an object you already sent?</strong>
+        This number counts everything you select. The object is not added a second time.</div>
+      </div>
+    </article>
+
+    <article class="card" id="scatter-system">
+      <div class="clip wide"><video src="videos/export-queue.mp4?v=0cd6e8c3" poster="videos/export-queue.jpg?v=9296e3eb" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Scatter System</h3>
+        <p>Sends your scatter layers, ivy and water. To leave a layer out, untick it in the list. <code>All</code> and <code>None</code> tick or untick the whole list.</p>
+        <p>A layer you leave out stays in the engine as it is.</p>
+        <div class="note"><strong>Do you want to remove a layer from the engine?</strong>
+        Delete it in Blender, then export again with at least one other layer ticked. If it was your only layer, delete it in the engine yourself.</div>
       </div>
     </article>
   </div>
@@ -162,14 +161,25 @@
 
 <section id="export">
   <div class="wrap">
-    <h2>Step 3: Export</h2>
+    <h2>Export</h2>
+    <p class="lead">Send your scene, and update it in the engine after a change.</p>
 
-    <article class="card" id="click-export-to-unreal">
-      <div class="clip"><video src="videos/export-run.mp4" poster="videos/export-run.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="export-button">
+      <div class="clip wide"><video src="videos/export-run.mp4?v=a16ae156" poster="videos/export-run.jpg?v=20285651" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Click Export to Unreal</h3>
-        <p>Click <code>Export to Unreal</code> or <code>Export to Godot</code>. Objects and scatter layers can be sent in the same export.</p>
-        <p>Keep working in Blender and export again whenever you want to update the engine. Anything you sent before is updated in place, not duplicated.</p>
+        <h3>Export to Unreal or Godot</h3>
+        <p>Sends everything you ticked. Save your Blender file first, because the files for the engine go into a folder next to it.</p>
+        <p>When you change something in Blender, click the button again. What is already in the engine is updated, so nothing appears twice.</p>
+        <div class="note"><strong>Did nothing arrive?</strong>
+        Check that the light is green. Without a connection the button still finishes, but nothing reaches the engine.</div>
+      </div>
+    </article>
+
+    <article class="card text" id="not-sent">
+      <div>
+        <h3>What is not sent</h3>
+        <p>The sky, sun, fog, wind, weather and rivers stay in Blender. Set up the sky, wind and weather in the engine instead: <a href="unreal-sky.html">sky</a>, <a href="unreal-wind.html">wind</a> and <a href="unreal-weather.html">weather</a> in Unreal, or <a href="godot-sky.html">sky</a>, <a href="godot-wind.html">wind</a> and <a href="godot-weather.html">weather</a> in Godot.</p>
+        <p>To send a layer as normal objects, use <a href="layers.html#convert">Convert Scatter</a> first.</p>
       </div>
     </article>
   </div>
@@ -178,290 +188,219 @@
 <section id="settings">
   <div class="wrap">
     <h2>Export settings</h2>
-    <p class="lead">Click the gear button beside the <code>Export</code> title for optional controls. The defaults suit most scenes.</p>
+    <p class="lead">Choose what goes along with the export. Click the gear button next to <em>Export</em> to open them.</p>
 
-    <article class="card" id="what-is-sent-along">
-      <div class="clip"><video src="videos/export-settings.mp4" poster="videos/export-settings.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="materials">
+      <div class="clip wide"><video src="videos/export-materials.mp4?v=465f35e0" poster="videos/export-materials.jpg?v=fa3191e2" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>What is sent along</h3>
-        <p><b>For objects</b></p>
-        <p>The <code>Materials</code> checkbox sends the object's materials. Turn it off if you will build the materials in the engine yourself.</p>
-        <p>The <code>Collision</code> checkbox adds collision, so characters can stand on surfaces and are blocked by solid objects.</p>
-        <p><code>Nanite</code> (Unreal only) turns on Unreal's Nanite, which suits detailed meshes.</p>
-        <p><b>For scatter layers</b></p>
-        <p>The <code>Emitter</code> checkbox sends the terrain the layers sit on. Turn it off when the terrain is already in the engine and only the layers need updating.</p>
-        <p><code>Nanite</code> (Unreal only) turns on Nanite for the terrain and the scattered assets.</p>
-        <p>The <code>PCG Mode</code> menu sets how a layer starts out in the engine. <code>Exact Mode</code> keeps the instance positions from Blender. <code>Procedural Mode</code> lets the engine regenerate the scatter, so you can adjust density and distribution there. You can switch modes later in the engine.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="sent">
-  <div class="wrap">
-    <h2>What is sent, and what is not</h2>
-    <p class="lead">Export sends the content listed below. Anything else needs to be set up in the engine.</p>
-
-    <article class="card text" id="sent-to-the-engine">
-      <div>
-        <h3>Sent to the engine</h3>
-        <p><b>Selected mesh objects</b>, with their materials and optional collision. Materials are baked when needed (see Texture Baking).</p>
-        <p><b>Lights</b>, except sun lamps. <b>Collection instances</b> arrive with the collection's meshes.</p>
-        <p><b>ScatterFlow scatter layers</b>, with their instances. Very large layers, over 1,000,000 instances or 500,000 for Godot, are streamed in around the camera.</p>
-        <p><b>Ivy layers</b> and <b>water bodies</b> made with ScatterFlow.</p>
-        <p>Objects set to show only in shadows (Camera off, Shadow on, under Object Properties &gt; Visibility) stay shadow-only in the engine. Objects turned off for rendering arrive hidden.</p>
+        <h3>Materials</h3>
+        <p>Sends the materials of your objects. Turn it off if you make the materials in the engine. Scatter layers always bring theirs.</p>
+        <div class="note"><strong>Did you change a material while this was off?</strong>
+        Turning it on does not send that change. Change the material once more, then export.</div>
       </div>
     </article>
 
-    <article class="card text" id="not-sent-set-these-up-in-the-engine">
+    <article class="card" id="collision">
+      <div class="clip wide"><video src="videos/export-collision.mp4?v=53f822b0" poster="videos/export-collision.jpg?v=c1f6e85c" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Not sent: set these up in the engine</h3>
-        <p><b>The World:</b> sky, HDRI, sky light, exposure, and view transform, including a sky made in the <code>Sky</code> tab. Set these up in the engine, or use the engine's ScatterFlow sky (<a href="unreal-sky.html">Unreal</a>, <a href="godot-sky.html">Godot</a>).</p>
-        <p><b>Sun lamps</b> and <b>fog boxes:</b> use the engine's own sun and fog.</p>
-        <p><b>Wind:</b> wind set up in the <code>Wind</code> tab stays in Blender. Use the engine's ScatterFlow wind (<a href="unreal-wind.html">Unreal</a>, <a href="godot-wind.html">Godot</a>).</p>
-        <p><b>Weather:</b> turn on rain and snow with the engine's ScatterFlow controls.</p>
-        <p><b>Rivers:</b> water bodies are sent, but river systems are not.</p>
+        <h3>Collision</h3>
+        <p>Makes your objects solid, so players cannot walk through them.</p>
+        <p>It also works for models that are already in the engine. Turn it on and export again. Scatter layers do not use this setting.</p>
       </div>
     </article>
 
-    <article class="card text" id="not-sent-other-scattering">
+    <article class="card text" id="nanite">
       <div>
-        <h3>Not sent: other scattering</h3>
-        <p>Only ScatterFlow layers are sent as scatter. Particle systems, other Geometry Nodes setups, and instances from other scatter tools are left out. Convert them to real objects or bring them into ScatterFlow first. GScatter environments can be imported as biomes; see <a href="partner-gscatter.html">GScatter environments</a>.</p>
-        <p>OpenVDB volumes are also left out, and the export log lists them.</p>
+        <h3>Nanite</h3>
+        <p>Turns on Nanite for the models you send, so Unreal can draw very detailed models faster. The first checkbox is for objects, the second for scatter layers. Godot does not have Nanite.</p>
+        <div class="note"><strong>Is the object already in Unreal?</strong>
+        The first checkbox then only works after you also change the shape of the object. You can turn on Nanite in Unreal instead. Scatter layers change with the next export.</div>
       </div>
     </article>
 
+    <article class="card" id="emitter">
+      <div class="clip wide"><video src="videos/export-emitter.mp4?v=5c9f991c" poster="videos/export-emitter.jpg?v=323f679f" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Emitter</h3>
+        <p>Sends the surface that your layers stand on. Turn it off if you finish the ground in the engine, so that the next export leaves it alone.</p>
+        <div class="note"><strong>Do instances float or sink into the ground?</strong>
+        The ground in Blender has changed. Turn Emitter on and export again.</div>
+      </div>
+    </article>
+
+    <article class="card" id="pcg-mode">
+      <div class="clip wide"><video src="videos/export-pcg-mode.mp4?v=590a604f" poster="videos/export-pcg-mode.jpg?v=64a55159" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>PCG Mode</h3>
+        <p>Sets how a new layer starts in the engine. <code>Exact Mode</code> puts every instance where it is in Blender. <code>Procedural Mode</code> lets the engine scatter the layer itself, so you can change its settings there.</p>
+        <p>Layers that are already in the engine keep their mode. You can switch each one in <a href="unreal-scatter.html">Unreal</a> or <a href="godot-scatter.html">Godot</a>.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <section id="baking">
   <div class="wrap">
     <h2>Texture Baking</h2>
+    <p class="lead">Turn Blender materials into pictures that a game engine can show. This is called <em>baking</em>.</p>
 
-    <article class="card" id="when-your-materials-need-converting">
-      <div class="clip"><video src="videos/export-baking.mp4" poster="videos/export-baking.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="bake-on-export">
+      <div class="clip wide"><video src="videos/export-baking.mp4?v=3006bb9b" poster="videos/export-baking.jpg?v=9ce682bb" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>When your materials need converting</h3>
-        <p>Some Blender materials, such as those with procedural textures, colour ramps, or mixed shaders, cannot be rebuilt in the engine as they are. ScatterFlow turns them into image textures during export. This is called baking.</p>
-        <p>The settings are in the <code>Texture Baking</code> section, below the Export button. Its header shows which mode is active: <code>Auto</code>, <code>Bake All</code>, or <code>Off</code>.</p>
-        <p>The <code>Bake on Export if not PBR</code> toggle bakes only the materials that need it. It is on by default and suits most scenes.</p>
-        <p>The <code>Bake All</code> toggle bakes every material, including image-based ones. Use it when a material looks different in the engine than in Blender.</p>
-        <p>The <code>Resolution</code> buttons set the size of baked textures. <code>Source</code> matches the material's own images. 2K and 4K are sharper but make larger files.</p>
-        <p>Raise <code>Samples</code> if baked textures look grainy.</p>
-        <p><code>Timeout per Pass (min)</code> limits how long one bake pass may take. If a pass runs over, the object is exported without baking. See <a href="#bake-problems">When a bake is skipped or fails</a>.</p>
-        <div class="note"><strong>Initial exports can take longer.</strong>
-        Baking happens during export. Later exports reuse the baked images unless something has changed.</div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="bake-how">
-  <div class="wrap">
-    <h2>How baking works</h2>
-    <p class="lead">This section explains what gets baked, where the results are kept, and what a baked texture cannot hold.</p>
-
-    <article class="card text" id="which-materials-are-baked">
-      <div>
-        <h3>Which materials are baked</h3>
-        <p>Materials made of image textures plugged into a Principled BSDF are sent without baking. The engine rebuilds them from those textures.</p>
-        <p>Other materials are baked. This includes procedural textures, Color Ramps, Mix Shaders, shaders other than Principled BSDF, and node groups that change their inputs.</p>
-        <p>Two kinds of extra nodes do not cause a bake:</p>
-        <p><b>Simple image adjustments</b>, such as tiling, offset, tint, brightness, contrast, or roughness changes. The engine applies these itself.</p>
-        <p><b>Inactive operations</b>, such as a Mix at factor 0, a Bump at strength 0, muted nodes, or groups with no influence. ScatterFlow looks past them to the textures underneath.</p>
+        <h3>Bake on Export if not PBR</h3>
+        <p>Bakes only the materials that a game engine cannot read, such as patterns made in Blender. Plain colours and pictures are sent as they are.</p>
+        <p>The first export takes longer. The next ones use the same baked pictures again.</p>
+        <div class="note"><strong>Did the pattern not arrive?</strong>
+        The object needs a UV map. Select it, press <code>Tab</code>, then <code>A</code>, and choose <code>UV &gt; Smart UV Project</code>. Export again.</div>
+        <div class="note"><strong>Did you change a baking setting later?</strong>
+        Layers are updated, but objects you already sent keep their old pictures. Change their material too, then export.</div>
       </div>
     </article>
 
-    <article class="card text" id="what-happens-during-a-bake">
+    <article class="card" id="bake-all">
+      <div class="clip wide"><video src="videos/export-bake-all.mp4?v=462abee0" poster="videos/export-bake-all.jpg?v=6bc22013" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>What happens during a bake</h3>
-        <p>Each material channel, such as Base Color, Roughness, and Normal, is baked into its own image. Bump and normal maps are combined into the baked normal map.</p>
-        <p>Baking runs in the background, so you can keep working in Blender, and a failed bake will not close your session. A progress card in the viewport shows how far it has got. Press <code>Esc</code> to cancel.</p>
-        <p>Baking uses the GPU set in Blender's Preferences &gt; System, or the CPU if no GPU is set. You can also choose the device with the <code>Device</code> buttons under Texture Baking in ScatterFlow's Export preferences.</p>
+        <h3>Bake All</h3>
+        <p>Bakes every material, even those that do not need it.</p>
+        <p>Try it when a material looks different in the engine. For example, pixel art can turn blurry there. Baked, it stays sharp.</p>
       </div>
     </article>
 
-    <article class="card text" id="re-exports-reuse-the-bakes">
+    <article class="card" id="bake-quality">
+      <div class="clip wide"><video src="videos/export-resolution.mp4?v=6cad2818" poster="videos/export-resolution.jpg?v=ce86b839" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Re-exports reuse the bakes</h3>
-        <p>Baked images are saved in a <code>_BakeCache</code> folder in the export's Sync Folder, which is next to your .blend file by default. Later exports reuse them unless the material, the UVs, or the bake settings change.</p>
-        <p>Objects that share a UV-based material, such as tree variants with the same leaves, also share one bake.</p>
-        <p>To force a full rebake, delete <code>_BakeCache</code> before exporting.</p>
+        <h3>Resolution, Samples and Timeout</h3>
+        <p>Sets how sharp the baked pictures are. Raise <code>Resolution</code> if a pattern looks blurry. Larger pictures take longer to bake. <code>Source</code> uses the size of the largest picture in the material, or 1K if there is none.</p>
+        <p>Raise <code>Samples</code> if the edges in a pattern look jagged. <code>Timeout per Pass</code> stops a bake that takes too long, after this many minutes.</p>
       </div>
     </article>
 
-    <article class="card text" id="ground-materials-that-blend-two-textures">
+    <article class="card" id="what-baking-cannot-keep">
+      <div class="clip wide"><video src="videos/export-bake-limits.mp4?v=58ee3240" poster="videos/export-bake-limits.jpg?v=11a9b109" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Ground materials that blend two textures</h3>
-        <p>Terrain materials often blend two tiling textures, such as grass and dirt, with a mask. Baking all of that into one image would lose detail across a large terrain.</p>
-        <p>Instead, ScatterFlow bakes each texture as a tile and sends the mask separately, and the engine blends them. For this to work, each texture set must use one Mapping node with no rotation, the first UV map, and nothing based on position or normals.</p>
+        <h3>What baking cannot keep</h3>
+        <p>Baking makes one picture per material, so all instances of an object look the same. If a material gives each instance a random colour, they all get one colour in the engine.</p>
+        <p>To keep different colours, make an object for each colour and use them together in the layer. Colours that change with the viewing angle become one colour as well.</p>
       </div>
     </article>
-
-    <article class="card text" id="uv-maps">
-      <div>
-        <h3>UV maps</h3>
-        <p>Baking uses the object's <b>first UV map</b>, the same one the engine uses.</p>
-        <p>UVs outside the 0–1 range are wrapped, so repeating textures such as tiled bark or planks bake correctly.</p>
-        <p>UDIM materials are baked into one image, so their tiles overlap. The export log warns you when this happens.</p>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<section id="bake-nodes">
-  <div class="wrap">
-    <h2>Complicated materials and node groups</h2>
-    <p class="lead">Node groups are fine, but some material effects cannot be stored in a baked image.</p>
-
-    <article class="card text" id="node-groups-nested-groups-and-layered-shaders">
-      <div>
-        <h3>Node groups, nested groups and layered shaders</h3>
-        <p>Baking works through node groups and nested groups, so there is no need to ungroup a material before exporting.</p>
-        <p>Layered materials, such as rock, moss, and dirt blended with masks, are baked as their combined result. Material Outputs inside groups are found too.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="nodes-that-depend-on-the-camera-or-the-lighting">
-      <div>
-        <h3>Nodes that depend on the camera or the lighting</h3>
-        <p><code>Fresnel</code>, <code>Layer Weight</code>, <code>Light Path</code>, <code>Camera Data</code>, and <code>Ambient Occlusion</code> can change with the view or lighting. A bake freezes them, so they no longer react to the camera in the engine.</p>
-        <p>The exception is glass transparency driven by Fresnel or Layer Weight. ScatterFlow rebuilds this in the engine instead of baking it.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="variation-per-copy-or-over-time">
-      <div>
-        <h3>Variation per copy or over time</h3>
-        <p><b>Per-object variation:</b> <code>Object Info</code> (such as Random or Location) and <code>Particle Info</code> can give each copy its own colour in Blender. Copies share one baked image, so this variation is lost. Use separate mesh variants, or the engine's per-instance variation controls.</p>
-        <p><b>Animation:</b> animated material values are baked at the current frame, so the animation is lost.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="displacement-volumes-and-weather">
-      <div>
-        <h3>Displacement, volumes and weather</h3>
-        <p><b>Displacement:</b> material displacement does not change the shape of the exported mesh. Procedural displacement is baked into the normal map as surface detail instead. An image height map on its own does not cause a bake.</p>
-        <p><b>Volume shaders:</b> not baked. Set up fog and other volume effects in the engine.</p>
-        <p><b>Rain ripples and wetness:</b> ScatterFlow's weather effects are left out of the bake. The engine's weather system adds them live.</p>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<section id="bake-problems">
-  <div class="wrap">
-    <h2>When a bake is skipped or fails</h2>
-    <p class="lead">A failed bake does not stop the export. The material is sent with whatever textures and values it has.</p>
-    <p class="lead">After exporting, the status bar sums up the result. The <code>Info</code> editor lists any skipped objects and why. For full bake details, open <code>Window &gt; Toggle System Console</code>.</p>
-
-    <article class="card text" id="no-uv-map">
-      <div>
-        <h3>"no UV map"</h3>
-        <p>The object has no UV map to bake onto, so its procedural materials are sent without baking.</p>
-        <p><b>Fix:</b> unwrap the object in Edit Mode, for example by choosing <code>UV &gt; Smart UV Project</code> from the menu, then export again.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="invalid-nan-infinite-coordinates">
-      <div>
-        <h3>"invalid (NaN / infinite) coordinates"</h3>
-        <p>The first UV map has broken values, often from an import or a modifier.</p>
-        <p><b>Fix:</b> unwrap the object again with <code>UV &gt; Smart UV Project</code> or <code>Unwrap</code>. If a modifier creates the UVs, apply it and check the result in the UV Editor.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="bake-timed-out">
-      <div>
-        <h3>"bake timed out"</h3>
-        <p>A bake pass took longer than <code>Timeout per Pass</code>, so the object was sent without baking.</p>
-        <p><b>Fix:</b> raise <code>Timeout per Pass</code>. Dense meshes, 4K output, high Samples, and CPU baking all make bakes take longer.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="bakes-are-very-slow">
-      <div>
-        <h3>Bakes are very slow</h3>
-        <p><b>GPU not configured:</b> check <code>Edit &gt; Preferences &gt; System &gt; Cycles Render Devices</code>, and bake on a GPU rather than the CPU where you can.</p>
-        <p><b>Bake settings:</b> <code>Samples</code> 4 is enough for most materials. <code>Source</code> resolution keeps your textures at their existing size. A 4K bake takes about four times as long as 2K.</p>
-        <p><b>First export:</b> nothing has been baked yet. Later exports only bake what has changed.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="pink-or-magenta-textures">
-      <div>
-        <h3>Pink or magenta textures</h3>
-        <p>The material is missing an image, often after moving a scene to another computer. ScatterFlow looks for it next to the .blend file and in a <code>textures</code> folder there.</p>
-        <p><b>Fix:</b> choose <code>File &gt; External Data &gt; Find Missing Files</code> from the menu, pick the folder with the textures, and export again.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="grainy-blurry-or-different-from-blender">
-      <div>
-        <h3>Grainy, blurry or different from Blender</h3>
-        <p><b>Grainy:</b> raise <code>Samples</code>.</p>
-        <p><b>Blurry:</b> raise <code>Resolution</code>. <code>Source</code> uses the largest image in the material, or 1K for fully procedural materials.</p>
-        <p><b>Different appearance:</b> turn on <code>Bake All</code>, so the material is baked instead of rebuilt from its textures. If it still looks different, see the limits under Complicated materials and node groups.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="an-object-is-not-baked-at-all">
-      <div>
-        <h3>An object is not baked at all</h3>
-        <p>Only mesh objects are baked. Curves, text, and other object types are sent without baking.</p>
-        <p><b>Fix:</b> convert the object by choosing <code>Object &gt; Convert &gt; Mesh</code> from the menu. Work on a copy if you want to keep the editable original.</p>
-      </div>
-    </article>
-
   </div>
 </section>
 
 <section id="preview">
   <div class="wrap">
     <h2>Player Preview</h2>
+    <p class="lead">Walk through your scene in Blender as a player. You do not need a game engine for it.</p>
 
-    <article class="card" id="walk-through-your-scene">
-      <div class="clip"><video src="videos/export-preview.mp4" poster="videos/export-preview.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="start-the-preview">
+      <div class="clip wide"><video src="videos/export-preview.mp4?v=92b36061" poster="videos/export-preview.jpg?v=ba12d8da" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Walk through your scene</h3>
-        <p>Player Preview lets you walk through your Blender scene from a player's view before exporting. It does not need the engine or a connection.</p>
-        <p>Place the viewport where you want to start, then click the <code>Preview</code> button in the <code>Player Preview</code> section. A shortcut card lists the controls:</p>
-        <p><code>W A S D</code> moves, the mouse looks around, <code>Shift</code> runs, <code>Space</code> jumps, and <code>Ctrl</code> crouches.<br>
-        <code>V</code> switches between first-person, third-person, and top-down views.<br>
-        The mouse wheel sets the camera distance in third-person and top-down views.<br>
-        Hold the right mouse button to zoom.<br>
-        <code>H</code> hides the shortcut card. <code>Esc</code> ends the preview and returns to your previous view.</p>
-        <p>The <code>Settings</code> section below Preview sets the starting camera and position (such as the current view or the 3D Cursor), full screen, movement speed, mouse sensitivity, and collision with scattered objects.</p>
+        <h3>Preview</h3>
+        <p>Starts a walk from the place you are looking from. Move with <code>W A S D</code> and look around with the mouse. The other keys are shown on the screen. Press <code>Esc</code> to stop and get your view back.</p>
+        <p>Open <code>Settings</code> below the button to change how you walk. <code>Fullscreen Preview</code> hides the panels during the walk.</p>
+        <div class="note"><strong>Can you not change a setting?</strong>
+        Press Esc first. Change the setting, then click Preview again.</div>
       </div>
     </article>
 
-    <article class="card text" id="slow-viewport-slow-character">
+    <article class="card" id="camera-view">
+      <div class="clip wide"><video src="videos/preview-camera.mp4?v=0a0d5974" poster="videos/preview-camera.jpg?v=df14adb4" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Slow viewport, slow character</h3>
-        <p>Movement speed stays the same whatever your frame rate, down to <b>20 frames per second</b>. Below that, the character slows down: at 10 frames per second it moves at half speed. Make the viewport faster rather than raising <code>Walk Speed</code>.</p>
-        <p><b>What makes a scene slow to draw</b></p>
-        <p><b>Scatter density:</b> lower <code>Viewport Density</code> or use Nano; see <a href="optimization.html">Optimization</a>. Renders keep their full density.</p>
-        <p><b>Complex meshes:</b> detailed assets repeated many times. Use lighter meshes or proxies while editing.</p>
-        <p><b>Modifiers:</b> Subdivision Surface, Geometry Nodes, and other modifiers that recalculate.</p>
-        <p><b>Animation:</b> armatures, drivers, simulations, animated objects, and wind.</p>
-        <p><b>Shading:</b> heavy materials, lights, or textures in Material Preview or Rendered shading.</p>
-        <p><b>Other applications:</b> an open game engine or another 3D app shares the GPU.</p>
-        <p><b>Preview settings:</b> turn on <code>Fullscreen Preview</code>, and leave <code>Collide with Scattered Objects</code> off in dense scenes.</p>
+        <h3>Camera View</h3>
+        <p>Shows the walk through the eyes of the player, from behind, or from above. Press <code>V</code> during the walk to switch.</p>
+        <p>When you see the player, turn the mouse wheel to move the camera closer or further away. You can also set this under <code>Camera Feel</code>, with <code>Third Person Distance</code> or <code>Top Down Height</code>. <code>Side Offset</code> moves the camera to the side.</p>
+      </div>
+    </article>
+
+    <article class="card" id="spawn-point">
+      <div class="clip wide"><video src="videos/preview-spawn.mp4?v=22b122e0" poster="videos/preview-spawn.jpg?v=fe874ff1" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Spawn Point</h3>
+        <p>Sets where the walk starts: at your view or at the 3D Cursor. To place the cursor, hold <code>Shift</code> and right-click in the scene.</p>
+        <p><code>Snap View Start to Floor</code> in the Advanced Settings puts the player on the ground below your view. <code>Floor Search</code> sets how far down it looks for the ground. From higher up, the player starts in the air and falls.</p>
+      </div>
+    </article>
+
+    <article class="card" id="speeds">
+      <div class="clip wide"><video src="videos/preview-jump.mp4?v=20a8b1c8" poster="videos/preview-jump.jpg?v=395c151c" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Walk, Sprint, Crouch and Jump Speed</h3>
+        <p>Sets how fast the player moves, in metres per second. Hold <code>Shift</code> to sprint and <code>Ctrl</code> to crouch.</p>
+        <p>A higher <code>Jump Speed</code> makes the player jump higher. Use the values of your game to see which places a player can reach.</p>
+      </div>
+    </article>
+
+    <article class="card" id="collide-with-scattered-objects">
+      <div class="clip wide"><video src="videos/preview-collide.mp4?v=a472b7ad" poster="videos/preview-collide.jpg?v=f7fb90fa" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Collide with Scattered Objects</h3>
+        <p>Stops the player at the instances of your layers. When it is off, the player walks through them, but still cannot walk through normal objects.</p>
+        <p>Leave it off if the walk gets slow in a scene with a lot of instances.</p>
+      </div>
+    </article>
+
+    <article class="card" id="camera-feel">
+      <div class="clip wide"><video src="videos/preview-fov.mp4?v=65c7848c" poster="videos/preview-fov.jpg?v=900a2c56" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Camera Feel</h3>
+        <p>Sets what the player sees. A higher <code>Base FOV</code> (field of view) shows more of the scene. <code>Zoom FOV</code> is used while you hold the right mouse button. <code>Mouse Sensitivity</code> sets how fast you look around.</p>
+        <p><code>Head Bob</code> moves the view up and down with each step. <code>Bob Amount</code> sets how far, and <code>Bob Speed</code> how fast.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="advanced">
+  <div class="wrap">
+    <h2>Player Preview: Advanced Settings</h2>
+    <p class="lead">Match the player to your own game. Open <code>Advanced Settings</code> below <em>Camera Feel</em>.</p>
+
+    <article class="card" id="movement-response">
+      <div class="clip wide"><video src="videos/preview-gravity.mp4?v=7cd11a8e" poster="videos/preview-gravity.jpg?v=94e95778" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Movement Response</h3>
+        <p>Sets how the player moves. A lower <code>Gravity</code> makes jumps higher and longer.</p>
+        <p><code>Ground Response</code> sets how quickly the player starts and stops. <code>Air Response</code> sets how well you can steer during a jump.</p>
+      </div>
+    </article>
+
+    <article class="card" id="player-collision">
+      <div class="clip wide"><video src="videos/preview-step.mp4?v=24f8df90" poster="videos/preview-step.jpg?v=6f7b203b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Player Collision</h3>
+        <p>Sets where the player can go. <code>Step Height</code> is the highest step it can walk up, and <code>Max Slope</code> the steepest ground, in degrees. <code>Standing Height</code> and <code>Crouch Height</code> decide what it can walk under.</p>
+        <p>The <code>Eye</code> values set how high the camera is, <code>Player Radius</code> how far the player stays from a wall, and <code>Crouch Smoothness</code> how quickly it ducks.</p>
+        <div class="note"><strong>Does the player slip through a narrow gap?</strong>
+        The preview does not check how wide the player is. Test narrow doors and gaps in your game engine.</div>
+      </div>
+    </article>
+
+    <article class="card" id="camera-tuning">
+      <div class="clip wide"><video src="videos/preview-camera-wall.mp4?v=362bfad6" poster="videos/preview-camera-wall.jpg?v=38fc7c18" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Camera Tuning</h3>
+        <p>Changes how the camera follows. <code>Third Person Camera Collision</code> moves the camera closer when a wall is in the way, and <code>Camera Collision Padding</code> sets the gap to the wall. <code>Pivot Height Offset</code> moves the camera up or down.</p>
+        <p><code>Invert Y</code> swaps up and down for the mouse. <code>Sprint FOV Boost</code> widens the view while you sprint. <code>FOV Smoothness</code> and <code>Camera Switch Smoothness</code> set how fast the camera reacts: higher is faster.</p>
+      </div>
+    </article>
+
+    <article class="card" id="character-animation">
+      <div class="clip wide"><video src="videos/preview-character.mp4?v=7cd57130" poster="videos/preview-character.jpg?v=819d34ff" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Character Animation</h3>
+        <p>Changes the character you see from behind and from above. <code>Character Scale</code> changes how big it looks, but not the size used for collisions.</p>
+        <p><code>Animation Speed</code> sets how fast it moves its legs, and <code>Turn Smoothness</code> how quickly it turns. <code>Facing Offset</code> turns the character if it looks the wrong way. If it jerks on stairs, lower <code>Stair Visual Smoothness</code>, but keep it above 0.</p>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

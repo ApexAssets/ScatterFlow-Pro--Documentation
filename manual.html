@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual Mode | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Manual Mode in ScatterFlow Pro: Paint instances by hand with nine brushes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group" open>
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html" class="active" aria-current="page">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,45 +93,60 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Scatter</div>
     <h1>Manual Mode</h1>
-    <p>Place and edit instances directly with nine brushes</p>
+    <p>Paint instances by hand with nine brushes</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#start">Starting</a>
-    <a href="#full-screen">Full screen painting</a>
-    <a href="#assets">Choosing assets</a>
-    <a href="#controls">Controls</a>
-    <a href="#placing">Placing brushes</a>
-    <a href="#editing">Editing brushes</a>
+    <a href="#start">Start</a>
+    <a href="#full-screen">Painting Screen</a>
+    <a href="#assets">Assets</a>
+    <a href="#controls">Every Brush</a>
+    <a href="#area">Area</a>
+    <a href="#precision">Precision</a>
+    <a href="#align">Align</a>
+    <a href="#move">Move</a>
+    <a href="#scale">Scale</a>
+    <a href="#rotate">Rotate</a>
+    <a href="#dilute">Dilute</a>
+    <a href="#attract">Attract</a>
+    <a href="#comb">Comb</a>
+    <a href="#folder">Folders</a>
   </div>
 </nav>
 
 <section id="start">
   <div class="wrap">
-    <h2>Starting Manual Mode</h2>
-    <p class="lead">Manual Mode lets you place instances by hand, such as a hero tree, plants along a path, or the edge of a clearing. It works on a Manual layer: a scatter layer whose instances you paint instead of generating them by rules. See <a href="layers.html">Layers</a> for the layer list.</p>
+    <h2>Start Painting</h2>
+    <p class="lead">Place instances yourself, such as a large tree beside a house, a hedge along a path or flowers around a bench.</p>
 
     <article class="card" id="making-a-layer-manual">
-      <div class="clip"><video src="videos/mm-mode.mp4" poster="videos/mm-mode.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/mm-mode.mp4?v=eb8dfac9" poster="videos/mm-mode.jpg?v=38fdc669" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Making a layer Manual</h3>
-        <p>Select a scatter layer in the list and choose <code>Manual</code> from the <code>Mode</code> menu at the top of its settings. Choose <code>Procedural</code> to switch it back. Both are the same layer, so this does not ask for confirmation.</p>
-        <p>The <code>Start Placing</code> button appears under the menu. Until the layer has assets, a hint below it reminds you to select some in the Asset Browser.</p>
-        <p>The other sections of the layer, such as Scale, Rotation and the masks, still apply to the instances you paint.</p>
+        <h3>Mode: Manual</h3>
+        <p>Turns the layer into one that you paint yourself. Select the layer and choose <code>Manual</code> in the <code>Mode</code> menu. The layer is empty until you paint.</p>
+        <p>Choose <code>Procedural</code> to go back. What you painted is kept, and returns when you choose Manual again.</p>
       </div>
     </article>
 
     <article class="card" id="start-placing-and-the-mode-dials">
-      <div class="clip"><video src="videos/manual-start.mp4" poster="videos/manual-start.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/manual-start.mp4?v=0b1f887f" poster="videos/manual-start.jpg?v=d9fdade9" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Start Placing and the brush dials</h3>
-        <p>Click the <code>Start Placing</code> button to start painting. The brush dials appear on the left of the viewport. Pick a brush by clicking its dial or pressing its number, <code>1</code>–<code>9</code>. Nothing is placed until you pick one.</p>
-        <p>Click the active dial again to get back to the full brush list. In full screen, right-click does the same.</p>
-        <p>Press <code>Esc</code> or <code>Enter</code> to stop painting. While painting, the button reads <code>Stop</code>, and clicking it does the same. Your placements stay on the layer.</p>
+        <h3>Start Placing</h3>
+        <p>Opens the painting screen. Pick a brush on the left, then drag over the surface. Press <code>Esc</code> when you are done. Your instances stay on the layer.</p>
+        <div class="note"><strong>Does nothing appear when you paint?</strong>
+        The layer has nothing to place yet. <a href="#choosing-assets-to-paint-with">Choose an asset</a> first.</div>
+      </div>
+    </article>
+
+    <article class="card" id="painting-without-full-screen">
+      <div class="clip wide"><video src="videos/mm-window.mp4?v=f83da917" poster="videos/mm-window.jpg?v=85edb429" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Full Screen Painting</h3>
+        <p>Fills the whole window with the viewport while you paint. It is the button with two arrows next to <code>Start Placing</code>. Turn it off to keep the sidebar open while you paint.</p>
+        <p>Without full screen, choose what to paint in Blender's own Asset Browser, and click <code>Stop</code> when you are done.</p>
       </div>
     </article>
   </div>
@@ -138,24 +154,41 @@
 
 <section id="full-screen">
   <div class="wrap">
-    <h2>Full screen painting</h2>
-    <p class="lead">By default, painting fills the whole window with the viewport, so the brushes and the assets have room.</p>
+    <h2>The Painting Screen</h2>
+    <p class="lead">Pick a brush on the left, and use the small bar at the top for everything else.</p>
 
-    <article class="card" id="the-painting-bar">
-      <div class="clip"><video src="videos/mm-fullscreen.mp4" poster="videos/mm-fullscreen.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="brush-list">
+      <div class="clip wide"><video src="videos/mm-brushes.mp4?v=e7938bdb" poster="videos/mm-brushes.jpg?v=6e2f7d75" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>The painting bar</h3>
-        <p>A small bar at the top of the viewport holds the controls you need while painting. Hover over a button to see what it does.</p>
-        <p>The <code>Assets</code> button shows or hides the asset browser on the left. The next button shows or hides Blender's overlays, including the outlines of selected objects. The question-mark button shows the keys of the brush in use along the bottom of the viewport. The last button stops painting and brings your layout back.</p>
-        <p>Messages, such as a reminder to choose assets, appear just below the bar.</p>
+        <h3>Brushes</h3>
+        <p>Chooses what the mouse does. Click a brush, or press its number from <code>1</code> to <code>9</code>, counted from the top. The settings of that brush then appear below it.</p>
+        <p>Click the brush again, or right-click in the scene, to go back to the list.</p>
       </div>
     </article>
 
-    <article class="card text" id="painting-without-full-screen">
+    <article class="card" id="the-painting-bar">
+      <div class="clip wide"><video src="videos/mm-overlays.mp4?v=c7c55ca1" poster="videos/mm-overlays.jpg?v=c576132c" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Painting without full screen</h3>
-        <p>The <code>Full Screen Painting</code> toggle is the icon button beside <code>Start Placing</code>. Turn it off to paint in your normal layout, with the sidebar still visible. You can switch it while painting.</p>
-        <p>Without full screen there is no painting bar and no asset browser in the viewport. Choose assets in Blender's own Asset Browser instead, and right-click stops painting.</p>
+        <h3>Overlays button</h3>
+        <p>Hides or shows the outlines around selected objects. It is the button with two circles in the bar. Turn it off when the outlines distract you from what you paint.</p>
+      </div>
+    </article>
+
+    <article class="card" id="key-hints">
+      <div class="clip wide"><video src="videos/mm-help.mp4?v=f498f3d2" poster="videos/mm-help.jpg?v=2113ec21" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Keys button</h3>
+        <p>Shows the keys of the brush you are using along the bottom of the screen. It is the <code>?</code> button in the bar. Turn it on while you learn the brushes.</p>
+        <p>The middle mouse button and the wheel turn and zoom the view as usual, so you can look around between two strokes.</p>
+      </div>
+    </article>
+
+    <article class="card" id="leave">
+      <div class="clip wide"><video src="videos/mm-leave.mp4?v=c57cd2f1" poster="videos/mm-leave.jpg?v=46c1ddef" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Leave button</h3>
+        <p>Ends painting and brings your normal window back. It is the <code>×</code> in the bar. <code>Esc</code> and <code>Enter</code> do the same.</p>
+        <p>If the asset browser is open, the first <code>Esc</code> closes it and the second one leaves.</p>
       </div>
     </article>
   </div>
@@ -163,29 +196,71 @@
 
 <section id="assets">
   <div class="wrap">
-    <h2>Choosing assets</h2>
-    <p class="lead">The brushes place the assets you choose. You can pick them from your asset libraries or use objects already in the scene.</p>
+    <h2>Choosing Assets</h2>
+    <p class="lead">Pick what the brushes place, from your asset libraries or from your scene.</p>
+
+    <article class="card" id="asset-browser">
+      <div class="clip wide"><video src="videos/mm-browser.mp4?v=d8f937ad" poster="videos/mm-browser.jpg?v=f1823194" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Assets button</h3>
+        <p>Opens and closes the asset browser on the left. It is the first button in the bar at the top. Close the browser when you need more room. The brushes keep the assets you chose.</p>
+      </div>
+    </article>
 
     <article class="card" id="choosing-assets-to-paint-with">
-      <div class="clip"><video src="videos/mm-assets.mp4" poster="videos/mm-assets.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/mm-assets.mp4?v=f8d4eadc" poster="videos/mm-assets.jpg?v=013fa3f5" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Assets from your libraries</h3>
-        <p>In full screen, the asset browser opens on the left of the viewport. The menu at its top picks <code>All Libraries</code>, <code>Current File</code>, or one of your libraries. Browse by catalog, or type in the <code>Search</code> field to find assets by name or tag.</p>
-        <p>Click a picture to paint with that asset only. Hold <code>Ctrl</code> or <code>Shift</code> and click to add more assets, or to leave one out again. The brushes then place only the chosen assets.</p>
-        <p>New assets come into the layer at your next brush stroke, which can take a moment for large ones.</p>
-        <p>Assets you select in Blender's Asset Browser before clicking <code>Start Placing</code> are used too.</p>
-        <div class="note"><strong>Make the browser fit your screen.</strong>
-        Drag its top to move it off the side, drag its edge to resize it, and hold <code>Ctrl</code> while scrolling over the pictures to make them larger or smaller.</div>
+        <h3>Choose assets</h3>
+        <p>Click a picture to paint with that asset. Hold <code>Ctrl</code> or <code>Shift</code> and click to add more, or to take one out again. With several assets, each new instance is one of them at random.</p>
+        <p>A new asset joins the layer when you start to paint. A large one can take a moment.</p>
+        <div class="note"><strong>Is something else placed too?</strong>
+        Objects from your scene stay on when you click a picture. Turn them off in <a href="#objects-in-the-scene">In Scene</a>.</div>
+      </div>
+    </article>
+
+    <article class="card" id="catalogs">
+      <div class="clip wide"><video src="videos/mm-catalogs.mp4?v=446b56b0" poster="videos/mm-catalogs.jpg?v=11fb9d5d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Catalogs and libraries</h3>
+        <p>Shows only one kind of asset, such as rocks or flowers. Open the menu under the search field and click a catalog.</p>
+        <p>To look in one asset library only, open the second menu inside it and choose the library. <code>Current File</code> shows the assets of the file you have open.</p>
+      </div>
+    </article>
+
+    <article class="card" id="search">
+      <div class="clip wide"><video src="videos/mm-search.mp4?v=3d9daf2d" poster="videos/mm-search.jpg?v=c9827008" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Search</h3>
+        <p>Finds assets by name or tag in the open catalog. Click the field, type a part of the name and press <code>Enter</code>.</p>
+        <div class="note"><strong>Is an asset missing?</strong>
+        Empty the search field, and choose <code>All</code> in the catalog menu.</div>
       </div>
     </article>
 
     <article class="card" id="objects-in-the-scene">
-      <div class="clip"><video src="videos/mm-in-scene.mp4" poster="videos/mm-in-scene.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/mm-in-scene.mp4?v=5c261f52" poster="videos/mm-in-scene.jpg?v=888ef8fc" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Objects in the scene</h3>
-        <p>The <code>In Scene</code> catalog of the asset browser lists the objects of your scene, sorted by collection. The ones the layer paints with are highlighted.</p>
-        <p>Click an object to paint with it or stop painting with it. <code>Ctrl</code> + click paints with that object only. The <code>All</code> and <code>None</code> buttons turn every object on or off.</p>
-        <p>To add your own objects, select them and click the <code>+</code> button at the top of the browser. While painting, a click is a brush stroke, so <code>Alt</code> + click an object to select it, and <code>Shift</code> + <code>Alt</code> + click to add more.</p>
+        <h3>In Scene</h3>
+        <p>Paints with objects that are already in your scene. Open the catalog menu and choose <code>In Scene</code>. Click an object to turn it on or off, or hold <code>Ctrl</code> and click to use only that one.</p>
+        <p>At the bottom, <code>None</code> turns every object off. <code>All</code> turns on every object that the layer already uses.</p>
+      </div>
+    </article>
+
+    <article class="card" id="add-selected">
+      <div class="clip wide"><video src="videos/mm-add.mp4?v=69958381" poster="videos/mm-add.jpg?v=5dc60cc2" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Add button</h3>
+        <p>Adds the objects you have selected, so the brushes can place them. It is the <code>+</code> next to the search field.</p>
+        <p>While you use a brush, hold <code>Alt</code> and click an object to select it. Hold <code>Shift</code> too to select several.</p>
+      </div>
+    </article>
+
+    <article class="card" id="browser-size">
+      <div class="clip wide"><video src="videos/mm-browser-size.mp4?v=66137052" poster="videos/mm-browser-size.jpg?v=cfa6e2e6" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Move and resize the browser</h3>
+        <p>Drag the right edge to make the browser wider. Hold <code>Ctrl</code> and scroll over the pictures to change their size.</p>
+        <p>Drag the small handle at the top to place the browser anywhere on the screen. Double-click the handle to put it back on the left.</p>
       </div>
     </article>
   </div>
@@ -193,154 +268,374 @@
 
 <section id="controls">
   <div class="wrap">
-    <h2>Controls shared by every brush</h2>
+    <h2>Controls of Every Brush</h2>
+    <p class="lead">Change a setting, resize the brush, erase and undo without leaving the painting screen.</p>
+
+    <article class="card" id="using-the-setting-dials">
+      <div class="clip wide"><video src="videos/mm-dials.mp4?v=167b026f" poster="videos/mm-dials.jpg?v=5ce24b1b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Round buttons</h3>
+        <p>Change the settings of the brush. Drag a round button sideways, or scroll the mouse wheel over it. Hold <code>Shift</code> for finer steps. Click a button that says On or Off to switch it.</p>
+        <p>Hold <code>Ctrl</code> and click a button to go back to its original value.</p>
+      </div>
+    </article>
+
+    <article class="card" id="radius">
+      <div class="clip wide"><video src="videos/mm-radius.mp4?v=0490d0b9" poster="videos/mm-radius.jpg?v=709a14ab" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Radius</h3>
+        <p>Sets the size of the brush, which is the circle on the surface. You can also hold <code>F</code> and move the mouse sideways, so you do not have to leave the spot you are painting.</p>
+        <p>Precision places one instance at a time. There, Radius is the size of the eraser.</p>
+      </div>
+    </article>
 
     <article class="card" id="erase-and-brush-size">
-      <div class="clip"><video src="videos/manual-erase-resize.mp4" poster="videos/manual-erase-resize.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/mm-erase.mp4?v=63c33b19" poster="videos/mm-erase.jpg?v=59715466" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Erase and brush size</h3>
-        <p>In Area, Precision and Align, hold <code>Ctrl</code> and drag to erase instances. In Scale, <code>Ctrl</code> shrinks instances, and in Attract it pushes them away.</p>
-        <p>Hold <code>F</code> and move the mouse sideways to change the brush size. This is the same as the <code>Radius</code> dial.</p>
-        <p>You can still orbit, pan and zoom the viewport while painting.</p>
+        <h3>Erase</h3>
+        <p>Removes instances instead of placing them. Hold <code>Ctrl</code> and drag with Area, Precision or Align. The circle turns red.</p>
+        <p>Instances of other layers stay where they are, so you can clean up the grass without losing a tree.</p>
       </div>
     </article>
 
     <article class="card" id="undo-and-redo">
-      <div class="clip"><video src="videos/mm-undo.mp4" poster="videos/mm-undo.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/mm-undo.mp4?v=56550b02" poster="videos/mm-undo.jpg?v=51b0b1e7" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Undo and redo</h3>
-        <p>Press <code>Ctrl</code>+<code>Z</code> to undo the last stroke, and again to go further back. Press <code>Ctrl</code>+<code>Shift</code>+<code>Z</code> or <code>Ctrl</code>+<code>Y</code> to redo it.</p>
-        <p>This works stroke by stroke while you paint, without leaving Manual Mode.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="using-the-setting-dials">
-      <div>
-        <h3>Using the setting dials</h3>
-        <p>Drag a dial sideways to change its value. Hold <code>Shift</code> for finer control, or scroll the mouse wheel over the dial.</p>
-        <p><code>Ctrl</code>+click or double-click resets a dial. Click an on/off dial to toggle it.</p>
-        <p>Every brush has a <code>Radius</code> dial. It starts at 2.0, or 0.7 for Precision.</p>
+        <p>Takes back your last stroke. Press <code>Ctrl + Z</code>, and press it again to go further back. <code>Ctrl + Shift + Z</code> brings a stroke back.</p>
+        <p>Do this before you leave the painting screen. Afterwards, one <code>Ctrl + Z</code> takes back everything you painted.</p>
       </div>
     </article>
   </div>
 </section>
 
-<section id="placing">
+<section id="area">
   <div class="wrap">
-    <h2>Placing brushes</h2>
+    <h2>Area</h2>
+    <p class="lead">Cover ground quickly, such as a meadow with flowers or a beach with pebbles.</p>
 
     <article class="card" id="1-area">
-      <div class="clip"><video src="videos/manual-area.mp4" poster="videos/manual-area.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/manual-area.mp4?v=624e264b" poster="videos/manual-area.jpg?v=bdf6559a" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>1 &nbsp;Area</h3>
-        <ul class="facts"><li><b>Density</b> 10</li><li><b>Delay</b> 0.01</li><li><b>Surface Rotation</b> on</li></ul>
-        <p>Places random instances inside the brush as you drag.</p>
-        <p><code>Density</code> is how many instances each step of the stroke adds.</p>
-        <p><code>Delay</code> is the distance between steps, not a time. Low values give a continuous band; high values give separate clusters.</p>
-        <p><code>Surface Rotation</code> tilts new instances to match the slope. Turn it off to keep them upright.</p>
+        <h3>Area brush</h3>
+        <p>Places instances at random inside the circle while you drag.</p>
+        <div class="note"><strong>Do large instances stand inside each other?</strong>
+        Lower <code>Density</code> and raise <code>Delay</code>. Trees need far fewer instances than grass.</div>
       </div>
     </article>
 
-    <article class="card" id="2-precision">
-      <div class="clip"><video src="videos/manual-precision.mp4" poster="videos/manual-precision.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="area-density">
+      <div class="clip wide"><video src="videos/mm-area-density.mp4?v=33878209" poster="videos/mm-area-density.jpg?v=f8c222d0" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>2 &nbsp;Precision</h3>
-        <ul class="facts"><li><b>Scale</b> 1.00</li><li><b>Mesh Preview</b> on</li></ul>
-        <p>Places one instance at a time. Press and drag to position it, then release to place it.</p>
-        <p><code>Scale</code> sets the size of the next instance.</p>
-        <p>When you paint with more than one asset, each placement picks another one. Click the <code>Swap Preview</code> dial, or press <code>F8</code>, to switch before you place.</p>
-        <p><code>Mesh Preview</code> shows a see-through preview of the object at the cursor. Turn it off to show a simple ring instead.</p>
+        <h3>Density</h3>
+        <p>Sets how many instances the brush adds at a time. One click adds them once. While you drag, the brush adds the same number again and again.</p>
       </div>
     </article>
 
-    <article class="card" id="3-align">
-      <div class="clip"><video src="videos/manual-align.mp4" poster="videos/manual-align.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="area-delay">
+      <div class="clip wide"><video src="videos/mm-area-delay.mp4?v=51c6e54b" poster="videos/mm-area-delay.jpg?v=2d077949" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>3 &nbsp;Align</h3>
-        <ul class="facts"><li><b>Density</b> 1</li><li><b>Delay</b> 1.00</li><li><b>Surface Rotation</b> on</li></ul>
-        <p>Works like Area, but turns each instance to face along the stroke. Use it for fences, logs, hedges, or crop rows.</p>
-        <p><code>Density</code>, <code>Delay</code>, and <code>Surface Rotation</code> work as in Area, but Align keeps its own values.</p>
+        <h3>Delay</h3>
+        <p>Sets how far you drag before the brush adds instances again, in metres. It is a distance, not a time.</p>
+        <p>A low value paints a continuous band. A high value makes separate clumps, such as tufts of flowers.</p>
       </div>
     </article>
   </div>
 </section>
 
-<section id="editing">
+<section id="precision">
   <div class="wrap">
-    <h2>Editing brushes</h2>
-    <p class="lead">These brushes change the instances you have placed by hand on the layer. Other layers are not affected.</p>
+    <h2>Precision</h2>
+    <p class="lead">Place one instance exactly where you want it, such as a large tree or a bench.</p>
+
+    <article class="card" id="2-precision">
+      <div class="clip wide"><video src="videos/manual-precision.mp4?v=9535a779" poster="videos/manual-precision.jpg?v=62fd04c8" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Precision brush</h3>
+        <p>Places one instance at a time. Click to place it, or hold the mouse button, drag the instance to the right spot and let go.</p>
+      </div>
+    </article>
+
+    <article class="card" id="precision-scale">
+      <div class="clip wide"><video src="videos/mm-precision-scale.mp4?v=a672a48b" poster="videos/mm-precision-scale.jpg?v=16cd7c76" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Scale</h3>
+        <p>Sets the size of the next instance. The ones you have already placed do not change.</p>
+      </div>
+    </article>
+
+    <article class="card" id="mesh-preview">
+      <div class="clip wide"><video src="videos/mm-mesh-preview.mp4?v=c892f80d" poster="videos/mm-mesh-preview.jpg?v=3c231813" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Mesh Preview</h3>
+        <p>Shows the object under the mouse before you place it, so you can check that it fits. Turn it off if a large object hides the spot you are aiming for.</p>
+      </div>
+    </article>
+
+    <article class="card" id="swap-preview">
+      <div class="clip wide"><video src="videos/mm-swap.mp4?v=d5528471" poster="videos/mm-swap.jpg?v=45b746a4" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Swap Preview</h3>
+        <p>Switches to another of the assets you chose, so you decide what to place next. Click the button, or press <code>F8</code> to keep the mouse where it is.</p>
+        <p>The button only appears when you paint with more than one asset. The brush also switches at random after each instance.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="align">
+  <div class="wrap">
+    <h2>Align</h2>
+    <p class="lead">Place things in line with your stroke, such as fences, hedges or rows of crops.</p>
+
+    <article class="card" id="3-align">
+      <div class="clip wide"><video src="videos/manual-align.mp4?v=c3ae9108" poster="videos/manual-align.jpg?v=4db86cba" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Align brush</h3>
+        <p>Places instances that face the way you drag. For a fence, set <code>Density</code> to 1 and make <code>Radius</code> very small, so that every piece stays on the line.</p>
+        <div class="note"><strong>Do the pieces face sideways?</strong>
+        The side that you see in Blender's Front view points to the end of the stroke. Turn the model in Edit Mode before you add it to the layer.</div>
+      </div>
+    </article>
+
+    <article class="card" id="align-density">
+      <div class="clip wide"><video src="videos/mm-align-density.mp4?v=6a24a42f" poster="videos/mm-align-density.jpg?v=c9513eed" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Density</h3>
+        <p>Sets how many instances the brush adds at each spot along the stroke. Use 1 for a single line, such as a fence. Raise it together with <code>Radius</code> for a wide band, such as a field of plants that all face the same way.</p>
+      </div>
+    </article>
+
+    <article class="card" id="align-delay">
+      <div class="clip wide"><video src="videos/mm-align-spacing.mp4?v=6ea1309e" poster="videos/mm-align-spacing.jpg?v=7165e4b9" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Delay</h3>
+        <p>Sets the distance from one instance to the next along the stroke, in metres. For a fence or a hedge, use the length of one piece, so that the pieces touch.</p>
+      </div>
+    </article>
+
+    <article class="card" id="align-surface-rotation">
+      <div class="clip wide"><video src="videos/mm-align-surface.mp4?v=1e9aef3f" poster="videos/mm-align-surface.jpg?v=a9a01f27" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Surface Rotation</h3>
+        <p>Tilts new instances to match the slope. Turn it off to keep them upright, which looks right for a fence or a row of trees on a hill.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="move">
+  <div class="wrap">
+    <h2>Move</h2>
+    <p class="lead">Move instances you have painted to a better spot.</p>
 
     <article class="card" id="4-move">
-      <div class="clip"><video src="videos/manual-move.mp4" poster="videos/manual-move.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/manual-move.mp4?v=de859002" poster="videos/manual-move.jpg?v=3534c335" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>4 &nbsp;Move</h3>
-        <ul class="facts"><li><b>Adjust Normals</b> off</li></ul>
-        <p>Drag to move instances across the surface. The brush picks up whatever is inside it when you start dragging, so make <code>Radius</code> big enough to cover the whole group.</p>
-        <p>Turn on <code>Adjust Normals</code> to tilt moved instances to match the slope at their new spot.</p>
+        <h3>Move brush</h3>
+        <p>Moves everything inside the circle. Press the mouse button over the instances, drag them to a new place and let go.</p>
+        <p>Make <code>Radius</code> large to move a whole clump, or small to move a single instance.</p>
       </div>
     </article>
+
+    <article class="card" id="move-adjust-normals">
+      <div class="clip wide"><video src="videos/mm-move-normals.mp4?v=f724bcd7" poster="videos/mm-move-normals.jpg?v=c978c4e1" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Adjust Normals</h3>
+        <p>Tilts the instances to match the slope they are moved to. Turn it on for things that lie on the ground, such as rocks. Leave it off for trees, so they stay upright.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="scale">
+  <div class="wrap">
+    <h2>Scale</h2>
+    <p class="lead">Make some instances larger or smaller, so they do not all look the same.</p>
 
     <article class="card" id="5-scale">
-      <div class="clip"><video src="videos/manual-scale.mp4" poster="videos/manual-scale.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/manual-scale.mp4?v=c601beb7" poster="videos/manual-scale.jpg?v=1b3c322f" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>5 &nbsp;Scale</h3>
-        <ul class="facts"><li><b>Scale Speed</b> 0.05</li></ul>
-        <p>Hold the mouse button over instances to grow them, or hold <code>Ctrl</code> to shrink them. Scaling keeps going while you hold the button, so use short presses for small changes.</p>
-        <p><code>Scale Speed</code> sets how fast they grow or shrink.</p>
+        <h3>Scale brush</h3>
+        <p>Makes instances grow for as long as you hold the mouse button. Hold <code>Ctrl</code> as well to make them shrink. The effect is strongest in the middle of the circle.</p>
       </div>
     </article>
+
+    <article class="card" id="scale-speed">
+      <div class="clip wide"><video src="videos/mm-scale-speed.mp4?v=fb3b2e01" poster="videos/mm-scale-speed.jpg?v=eb5e5c7a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Scale Speed</h3>
+        <p>Sets how fast the instances grow or shrink. Lower it if a short press already changes them too much.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="rotate">
+  <div class="wrap">
+    <h2>Rotate</h2>
+    <p class="lead">Tilt and turn instances at random, so they look less tidy.</p>
 
     <article class="card" id="6-rotate">
-      <div class="clip"><video src="videos/manual-rotate.mp4" poster="videos/manual-rotate.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/manual-rotate.mp4?v=7901c975" poster="videos/manual-rotate.jpg?v=938253a8" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>6 &nbsp;Rotate</h3>
-        <ul class="facts"><li><b>Jitter</b> 0.10</li></ul>
-        <p>Adds random tilt to instances under the brush, building up the longer you stay over them. Use it to break up an arrangement that looks too even.</p>
-        <p><code>Jitter</code> sets how much tilt each step adds.</p>
+        <h3>Rotate brush</h3>
+        <p>Gives each instance its own random tilt and turn. It keeps going for as long as you hold the mouse button.</p>
+        <p>An instance never leans more than 35 degrees, so nothing falls over. For trees, a short press is usually enough.</p>
       </div>
     </article>
+
+    <article class="card" id="jitter">
+      <div class="clip wide"><video src="videos/mm-jitter.mp4?v=09a5dc76" poster="videos/mm-jitter.jpg?v=7a06f8bc" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Jitter</h3>
+        <p>Sets how fast the instances tilt and turn. Lower it for a light, natural variation. Raise it to mess up a pile of planks or stones.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="dilute">
+  <div class="wrap">
+    <h2>Dilute</h2>
+    <p class="lead">Thin out places where the instances stand too close together.</p>
 
     <article class="card" id="7-dilute">
-      <div class="clip"><video src="videos/manual-dilute.mp4" poster="videos/manual-dilute.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/manual-dilute.mp4?v=457155b9" poster="videos/manual-dilute.jpg?v=9330e2f9" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>7 &nbsp;Dilute</h3>
-        <ul class="facts"><li><b>Probability</b> 0.10</li><li><b>Min Distance</b> 0.70</li></ul>
-        <p>Thins out crowded areas by removing instances that are too close together.</p>
-        <p><code>Min Distance</code> is the spacing you want. Instances closer than this may be removed.</p>
-        <p><code>Probability</code> is the chance that each of those instances is removed on a pass. Low values thin gradually over several strokes; high values remove more at once.</p>
+        <h3>Dilute brush</h3>
+        <p>Removes instances that are too close to another one while you drag over them. Use it when trees grow into each other. Drag over the same place again to remove more.</p>
       </div>
     </article>
+
+    <article class="card" id="probability">
+      <div class="clip wide"><video src="videos/mm-probability.mp4?v=d717efb1" poster="videos/mm-probability.jpg?v=c86cbad2" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Probability</h3>
+        <p>Sets how likely a crowded instance is to be removed when the brush passes over it. Keep it low, so you can thin out little by little.</p>
+        <div class="note"><strong>Is nearly everything gone?</strong>
+        A high value can clear the whole circle at once. Press <code>Ctrl + Z</code> and lower <code>Probability</code>.</div>
+      </div>
+    </article>
+
+    <article class="card" id="min-distance">
+      <div class="clip wide"><video src="videos/mm-min-distance.mp4?v=e55f8950" poster="videos/mm-min-distance.jpg?v=779ab5ac" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Min Distance</h3>
+        <p>Sets how much room each instance should have, in metres. The brush only removes an instance if another one is closer than this.</p>
+        <div class="note"><strong>Does the brush remove nothing?</strong>
+        Raise <code>Min Distance</code>. It is measured from the middle of one instance to the middle of the next, so wide objects need a higher value.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="attract">
+  <div class="wrap">
+    <h2>Attract</h2>
+    <p class="lead">Pull instances into a clump, or push them aside to make a clearing.</p>
 
     <article class="card" id="8-attract">
-      <div class="clip"><video src="videos/manual-attract.mp4" poster="videos/manual-attract.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/manual-attract.mp4?v=6e57ff96" poster="videos/manual-attract.jpg?v=d6fc6117" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>8 &nbsp;Attract</h3>
-        <ul class="facts"><li><b>Pull Speed</b> 0.03</li><li><b>Adjust Normals</b> off</li></ul>
-        <p>Hold the mouse button to pull instances toward the cursor. The longer you hold, the tighter the cluster, until they can all end up on the same spot.</p>
-        <p>Hold <code>Ctrl</code> to push them out to the edge of the brush instead, which is handy for opening a clearing. Increase <code>Radius</code> to affect a larger area.</p>
-        <p><code>Pull Speed</code> sets how fast they move. Turn on <code>Adjust Normals</code> to keep them aligned to the surface as they move.</p>
+        <h3>Attract brush</h3>
+        <p>Pulls instances to the middle of the circle for as long as you hold the mouse button. Let go in time, or they all end up on the same spot.</p>
       </div>
     </article>
 
-    <article class="card" id="9-comb">
-      <div class="clip"><video src="videos/manual-comb.mp4" poster="videos/manual-comb.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="push-away">
+      <div class="clip wide"><video src="videos/mm-push.mp4?v=7613ce07" poster="videos/mm-push.jpg?v=c69f50d4" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>9 &nbsp;Comb</h3>
-        <ul class="facts"><li><b>Rotate Speed</b> 0.015</li></ul>
-        <p>Leans instances in the direction you stroke. Use it to flatten grass or give trees a wind-blown look.</p>
-        <p><code>Rotate Speed</code> sets how strongly each stroke changes the lean.</p>
+        <h3>Push away</h3>
+        <p>Moves instances out to the edge of the circle. Hold <code>Ctrl</code> while you press the mouse button. Use it to open a clearing, for example for a tent, without deleting anything.</p>
+      </div>
+    </article>
+
+    <article class="card" id="pull-speed">
+      <div class="clip wide"><video src="videos/mm-pull-speed.mp4?v=abbd8dd2" poster="videos/mm-pull-speed.jpg?v=9fdac6c9" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Pull Speed</h3>
+        <p>Sets how fast the instances move, both when you pull and when you push. Lower it if they reach the middle before you can let go.</p>
+      </div>
+    </article>
+
+    <article class="card" id="attract-adjust-normals">
+      <div class="clip wide"><video src="videos/mm-attract-normals.mp4?v=a1922fb2" poster="videos/mm-attract-normals.jpg?v=fa1576b5" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Adjust Normals</h3>
+        <p>Tilts the instances to match the slope while they move. Leave it off to keep trees upright. This is the same switch as in the Move brush, so it changes in both.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="comb">
+  <div class="wrap">
+    <h2>Comb</h2>
+    <p class="lead">Lean instances in one direction, such as tall grass in the wind.</p>
+
+    <article class="card" id="9-comb">
+      <div class="clip wide"><video src="videos/manual-comb.mp4?v=737284f5" poster="videos/manual-comb.jpg?v=d3f6b1ec" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Comb brush</h3>
+        <p>Leans instances the way you drag. Drag the other way to stand them up again.</p>
+        <p>They stop at 35 degrees, so nothing ends up lying on the ground.</p>
+      </div>
+    </article>
+
+    <article class="card" id="rotate-speed">
+      <div class="clip wide"><video src="videos/mm-comb-speed.mp4?v=6b60cfb2" poster="videos/mm-comb-speed.jpg?v=5dd2a8c3" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Rotate Speed</h3>
+        <p>Sets how much one stroke leans the instances. Lower it to build up a light lean with several strokes.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="folder">
+  <div class="wrap">
+    <h2>Painting a Folder</h2>
+    <p class="lead">Paint several layers in one stroke, such as trees together with the bushes around them.</p>
+
+    <article class="card" id="paint-a-folder">
+      <div class="clip wide"><video src="videos/mm-folder.mp4?v=d5fa2eb7" poster="videos/mm-folder.jpg?v=7d6ee093" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Start Placing in a folder</h3>
+        <p>Paints all the layers of a folder together. Select the folder in the layer list, choose <code>Manual</code> in its <code>Mode</code> menu and click <code>Start Placing</code>. Give every layer its assets first.</p>
+        <p>Wherever the brush places something, each layer adds one instance, so every tree comes with its bush.</p>
+        <div class="note"><strong>Is another folder painted too?</strong>
+        The brush paints every folder of the surface that is checked in the <a href="#scatter-manager">Scatter Manager</a>. Clear the checkbox of the other folder.</div>
+      </div>
+    </article>
+
+    <article class="card" id="scatter-manager">
+      <div class="clip wide"><video src="videos/mm-scatter-manager.mp4?v=a9a7f9b5" poster="videos/mm-scatter-manager.jpg?v=268bb4a9" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Scatter Manager</h3>
+        <p>Chooses which folders and layers you paint. Clear a checkbox to leave that folder or layer alone: nothing is added to it or erased from it. <code>All</code> and <code>None</code> change every checkbox.</p>
+        <p>Select a folder and open <code>Manual Mode</code> in the sidebar to find it. To use it while you paint, turn off <a href="#painting-without-full-screen">full screen painting</a>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="group-spread">
+      <div class="clip wide"><video src="videos/mm-spread.mp4?v=5c2485a1" poster="videos/mm-spread.jpg?v=b8d112a8" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Group Spread</h3>
+        <p>Sets how far apart the instances of the different layers can land, in metres. Some land closer together. At 0 they stand inside each other.</p>
+        <p>It appears below <code>Radius</code> when you paint a folder with Area, Precision or Align.</p>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

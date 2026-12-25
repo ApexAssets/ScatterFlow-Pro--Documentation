@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surface, Instances and Scattering | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Surface, Instances and Scattering in ScatterFlow Pro: Choose what a layer covers, which objects it places, and how many">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group" open>
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html" class="active" aria-current="page">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,42 +93,61 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Scatter</div>
     <h1>Surface, Instances and Scattering</h1>
-    <p>Control where a layer scatters, which objects it uses, and how densely they are placed</p>
+    <p>Choose what a layer covers, which objects it places, and how many</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
+    <a href="#mode">Mode</a>
     <a href="#surface">Surface</a>
     <a href="#instances">Instances</a>
     <a href="#scattering">Scattering</a>
   </div>
 </nav>
 
-<section id="intro">
+<section id="mode">
   <div class="wrap">
-    <p class="lead">Surface, Instances, and Scattering are the first three sections of a scatter layer's settings, below the layer list and the <code>Mode</code> menu. They all apply to the selected layer.</p>
+    <h2>Mode</h2>
+    <p class="lead">Choose who places the instances: ScatterFlow, or you.</p>
+
+    <article class="card" id="type-procedural-or-manual">
+      <div class="clip wide"><video src="videos/scatter-type.mp4?v=fc8a3d60" poster="videos/scatter-type.jpg?v=c19a22a1" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Procedural or Manual</h3>
+        <p><b>Procedural</b> fills the surface for you. Use it for large areas, such as a forest or a field of grass.</p>
+        <p><b>Manual</b> lets you paint instances by hand. Use it for plants along a path, or one tree in an exact spot. Click <code>Start Placing</code> to begin. See <a href="manual.html">Manual Mode</a>.</p>
+        <p>You can switch between them at any time without losing anything.</p>
+        <div class="note"><strong>Ivy and Physics replace the layer</strong>
+        <a href="ivy.html">Ivy</a> and <a href="physics.html">Physics</a> are in the same menu. Choosing one removes this layer's instances and settings. Your original objects stay in the scene.</div>
+      </div>
+    </article>
   </div>
 </section>
 
 <section id="surface">
   <div class="wrap">
     <h2>Surface</h2>
-    <p class="lead">Choose what the layer scatters on: the emitter itself, another object, or a collection of objects.</p>
+    <p class="lead">Choose what the layer covers. With <code>Emitter Object</code>, it covers the object in the <a href="layers.html#emitter">Emitter</a> field, above the layer list.</p>
 
     <article class="card" id="type">
-      <div class="clip"><video src="videos/surface-type.mp4" poster="videos/surface-type.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/surface-single.mp4?v=4c9ea547" poster="videos/surface-single.jpg?v=260a5745" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Type</h3>
-        <ul class="facts"><li><b>Default</b> Emitter Object</li></ul>
-        <p>In the <code>Type</code> menu, <code>Emitter Object</code> scatters on the current emitter.</p>
-        <p><code>Single Surface</code> scatters on another object you choose. Use it to put a layer on one surface, such as a boulder, without changing its emitter.</p>
-        <p><code>Multiple Surfaces</code> scatters on every object in a collection. For example, choose a collection of boulders to cover the rocks and leave the terrain around them clear.</p>
-        <p>Whatever surface it uses, the layer stays in its emitter's layer list.</p>
-        <div class="note"><strong>Collection missing from the picker?</strong>
-        Multiple Surfaces only lists collections directly under the Scene Collection. Move a nested collection up to that level to use it.</div>
+        <h3>Single Surface</h3>
+        <p>Covers one object you choose, instead of the emitter. Use it when only one thing needs covering, such as moss on a boulder.</p>
+        <p>Choose the object in the field below the <code>Type</code> menu.</p>
+      </div>
+    </article>
+
+    <article class="card" id="multiple-surfaces">
+      <div class="clip wide"><video src="videos/surface-multiple.mp4?v=3eb50f48" poster="videos/surface-multiple.jpg?v=f0f7868d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Multiple Surfaces</h3>
+        <p>Covers every object in a collection. Use it for a set of things, such as all the rocks in a scene.</p>
+        <p>Choose the collection in the field below the <code>Type</code> menu. Objects you add to it later are covered too.</p>
+        <div class="note"><strong>Collection not in the list?</strong>
+        The list only shows collections directly under Scene Collection. In the Outliner, drag yours onto Scene Collection.</div>
       </div>
     </article>
   </div>
@@ -136,24 +156,25 @@
 <section id="instances">
   <div class="wrap">
     <h2>Instances</h2>
-    <p class="lead">Choose the objects the layer places on its surface.</p>
+    <p class="lead">Choose what the layer places: one object, or a mix. Each object it places is called an <em>instance</em>. A new layer is empty until you choose something here.</p>
 
     <article class="card" id="single-instance">
-      <div class="clip"><video src="videos/instances-single.mp4" poster="videos/instances-single.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/instances-single.mp4?v=a340d20f" poster="videos/instances-single.jpg?v=3305a7fa" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Single Instance</h3>
-        <p>Scatters one object. Choose it in the field below <code>Type</code>, or pick it with the eyedropper.</p>
-        <p>Swapping the object keeps the same positions, so you can compare a tree, rock, or bush in the same layout.</p>
+        <p>Places the same object everywhere. Use it for things that can all look alike, such as a field of one kind of grass.</p>
+        <p>Choose the object in the field below the <code>Type</code> menu. You can swap it at any time, and the positions stay the same.</p>
       </div>
     </article>
 
     <article class="card" id="multiple-instances">
-      <div class="clip"><video src="videos/instances-multiple.mp4" poster="videos/instances-multiple.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/instances-multiple.mp4?v=05ef0eb8" poster="videos/instances-multiple.jpg?v=6b19839f" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Multiple Instances</h3>
-        <p>Set <code>Type</code> to Multiple Instances to scatter a mix of objects from a collection. Each point uses one of the collection's objects.</p>
-        <p>Add or remove objects in the collection to change the mix. The layer updates automatically.</p>
-        <p>With the ScatterFlow build of Blender, you can also select several assets in the Asset Browser and drag them onto the collection field at once. They go into a new collection for the layer. Hold <code>Ctrl</code> while dropping to add them to the collection the layer already uses. See <a href="content-pack.html#scatter">Scattering an asset</a>.</p>
+        <p>Places a random mix of objects. Use it for variety, such as a forest with three kinds of tree.</p>
+        <p>Put the objects in one collection, then choose it in the field below the <code>Type</code> menu. To change the mix, add or remove objects.</p>
+        <div class="note"><strong>Using the Asset Browser?</strong>
+        In the ScatterFlow build of Blender, you can drag several assets onto the field at once. They go into a new collection. To add them to the current collection instead, hold <code>Ctrl</code> as you drop. See <a href="content-pack.html#scatter">Scattering an asset</a>.</div>
       </div>
     </article>
   </div>
@@ -162,72 +183,63 @@
 <section id="scattering">
   <div class="wrap">
     <h2>Scattering</h2>
-    <p class="lead">Choose how instances are placed, how many there are, and how far apart they sit.</p>
+    <p class="lead">Set how many instances there are and how they are spread out. This section is hidden in Manual mode.</p>
 
-    <article class="card" id="type-procedural-or-manual">
-      <div class="clip"><video src="videos/scatter-type.mp4" poster="videos/scatter-type.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Mode: Procedural or Manual</h3>
-        <ul class="facts"><li><b>Default</b> Procedural</li></ul>
-        <p>The <code>Mode</code> menu at the top of a layer's settings sets what kind of layer it is.</p>
-        <p><code>Procedural</code> spreads instances across the surface based on settings such as Density and masks. It updates whenever you change a setting.</p>
-        <p><code>Manual</code> starts empty and lets you place instances with brushes. Click the <code>Start Placing</code> button under the Mode menu. See <a href="manual.html">Manual Mode</a> for the brushes.</p>
-        <p>Use Procedural for coverage that follows changes to your setup, and Manual for deliberate placement, such as a hero tree or a path edge. To combine both, make one layer of each with the same objects.</p>
-        <p>The same menu also turns a layer into <a href="ivy.html">Ivy</a> or <a href="physics.html">Physics</a>. That replaces the layer, so ScatterFlow asks first.</p>
-        <div class="note"><strong>Switching between Procedural and Manual keeps your placements.</strong>
-        Going back to Procedural restores the automatic scatter, and switching to Manual again brings back your hand-placed instances.</div>
-      </div>
-    </article>
-
-<article class="card" id="density-m">
-      <div class="clip"><video src="videos/scatter-density.mp4" poster="videos/scatter-density.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="density-m">
+      <div class="clip wide"><video src="videos/scatter-density.mp4?v=bbe7cf43" poster="videos/scatter-density.jpg?v=f50b44b0" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Density / m&sup2;</h3>
-        <p>Sets how many instances are placed per square metre of surface, before any masks remove some.</p>
-        <p>Use higher values for small plants and lower values for trees.</p>
+        <p>Sets how many instances are placed on each square metre. Use a low value for trees and a higher one for grass.</p>
+        <p>At 0.1 you get about one tree every 10 square metres. Raise it slowly, because too many instances can slow Blender down.</p>
       </div>
     </article>
 
     <article class="card" id="seed">
-      <div class="clip"><video src="videos/scatter-seed.mp4" poster="videos/scatter-seed.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/scatter-seed.mp4?v=bcb97bbc" poster="videos/scatter-seed.jpg?v=f4e8c1f6" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Seed</h3>
-        <ul class="facts"><li><b>Default</b> 0</li></ul>
-        <p>Changes the random arrangement without changing how many instances there are.</p>
-        <p>Type a value, or click the dice for a random one. Give separate layers different seeds so they do not place instances in the same spots.</p>
+        <p>Moves the instances to new random positions. Density stays the same.</p>
+        <p>Click the dice button until you like the result. The same Seed always gives the same positions.</p>
+        <div class="note"><strong>Two layers in the same spots?</strong>
+        They have the same Seed. Give each layer its own.</div>
       </div>
     </article>
 
     <article class="card" id="factor">
-      <div class="clip"><video src="videos/scatter-factor.mp4" poster="videos/scatter-factor.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/scatter-factor.mp4?v=9df9993c" poster="videos/scatter-factor.jpg?v=19df18f4" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Factor</h3>
-        <ul class="facts"><li><b>Default</b> 2.00</li></ul>
-        <p>Sets the step used by the four Density buttons: multiply, divide, add, and subtract.</p>
-        <p>With <code>Factor</code> at 2, <code>*</code> doubles Density and <code>/</code> halves it. <code>+</code> and <code>−</code> add or subtract the Factor itself, so use a small Factor, such as 0.1, on sparse layers.</p>
+        <p>Changes Density in quick steps. <code>Factor</code> is the number used by the four buttons below it.</p>
+        <ul class="keys">
+        <li><code>*</code> multiplies Density by the Factor</li>
+        <li><code>/</code> divides Density by the Factor</li>
+        <li><code>+</code> adds the Factor to Density</li>
+        <li><code>-</code> subtracts the Factor from Density</li>
+        </ul>
+        <div class="note"><strong>Layer empty after clicking the - button?</strong>
+        Density went to 0 or below. Type a new Density, then use a small Factor, such as 0.1, for <code>+</code> and <code>-</code>.</div>
       </div>
     </article>
 
     <article class="card" id="limit-self-collision">
-      <div class="clip"><video src="videos/scatter-self-collision.mp4" poster="videos/scatter-self-collision.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/scatter-self-collision.mp4?v=43269be2" poster="videos/scatter-self-collision.jpg?v=2731a578" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Limit Self-Collision</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Minimum Distance</b> 0 m</li></ul>
-        <p>Keeps instances in the same layer a minimum distance apart. Set <code>Minimum Distance</code> to the closest they may be.</p>
-        <p>Instances that are too close are removed, so a larger Minimum Distance means fewer instances. At large values, spacing rather than Density decides how many you get.</p>
-        <p>It only checks the current layer. To space out different layers, use Ecosystem.</p>
+        <p>Keeps the instances in a layer apart. Use it when trees or rocks overlap.</p>
+        <p>Turn it on, then raise <code>Minimum Distance</code> above 0 until the instances no longer touch. Instances that are too close are removed, so you get fewer.</p>
+        <p>To keep different layers apart, use <a href="ecosystem.html">Ecosystem</a>.</p>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

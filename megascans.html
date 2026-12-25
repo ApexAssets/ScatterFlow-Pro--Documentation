@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Megascans installer | ScatterFlow documentation</title>
+<title>Megascans | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Megascans in ScatterFlow Pro: Turn your downloaded Megascans into Blender assets">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,76 +93,51 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Getting started</div>
-    <h1>Megascans installer</h1>
-    <p>Convert downloaded Megascans assets into a reusable Blender asset library</p>
+    <h1>Megascans</h1>
+    <p>Turn your downloaded Megascans into Blender assets</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#location">Install location</a>
-    <a href="#settings">The settings</a>
-    <a href="#install">Install an asset</a>
-    <a href="#use">Use it in a scene</a>
-    <a href="#what">What an install makes</a>
+    <a href="#location">Set up</a>
+    <a href="#install">Install</a>
+    <a href="#use">Use</a>
   </div>
 </nav>
 
-<section id="intro">
-  <div class="wrap">
-    <p class="lead">ScatterFlow turns your Megascans downloads into ready-to-use Blender assets, with their materials already set up. They are saved in the <code>Megascans_SF</code> asset library, so you can use them from the Asset Browser in any Blender file.</p>
-  </div>
-</section>
-
 <section id="location">
   <div class="wrap">
-    <h2>Install location</h2>
-    <p class="lead">Choose a library location before installing your first asset.</p>
+    <h2>Set up</h2>
+    <p class="lead">Choose where your Megascans are kept. You do this once, in the <a href="getting-started.html#open-preferences">ScatterFlow preferences</a>, under <code>Settings</code> and <code>Megascans</code>.</p>
 
-    <article class="card" id="megascans-preferences">
-      <div class="clip win"><video src="videos/megascans-setup.mp4" poster="videos/megascans-setup.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Megascans preferences</h3>
-        <p>The Megascans settings are in ScatterFlow's add-on preferences, in the <code>Megascans</code> section of the <code>Settings</code> panel. Set the <code>Folder</code> field to where you want to keep your Megascans assets, then click the <code>Register / Refresh Asset Library</code> button.</p>
-        <p>Pick a location with room for both the extracted downloads and the finished Blender assets.</p>
-        <p>See <a href="#settings">The settings, one by one</a> for details on each option.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="settings">
-  <div class="wrap">
-    <h2>The settings, one by one</h2>
-    <p class="lead">The Megascans panel has two settings and a button that registers the library.</p>
-
-    <article class="card text" id="megascans-folder">
+    <article class="card" id="megascans-folder">
+      <div class="clip wide"><video src="videos/megascans-setup.mp4?v=d6f1237c" poster="videos/megascans-setup.jpg?v=f97488b2" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Folder</h3>
-        <p>Where all your installed Megascans content is kept. You need to choose a folder before you can install anything.</p>
-        <p>Inside it, the <code>Assets</code> folder holds one .blend file per asset, sorted by type. These are what the Asset Browser shows. <code>SourceFiles</code> holds the extracted downloads with their full-resolution textures. The materials use these textures, so do not delete this folder. <code>blender_assets.cats.txt</code> stores the Asset Browser catalogs.</p>
-        <p>One extracted download can take several hundred megabytes. To move the library, move the whole folder, update the <code>Folder</code> field, and click the <code>Register / Refresh Asset Library</code> button.</p>
+        <p>Sets the folder where your models and their textures are saved. Click the folder button, open the folder you want, and click <code>Select Directory</code>.</p>
+        <p>Choose a drive with plenty of space. Do not move or delete the folder later, because your scenes load their textures from it.</p>
       </div>
     </article>
 
-    <article class="card text" id="install-lod-versions">
+    <article class="card" id="install-lod-versions">
+      <div class="clip wide"><video src="videos/megascans-lod.mp4?v=2613a418" poster="videos/megascans-lod.jpg?v=9af63b8b" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Install LOD Versions</h3>
-        <ul class="facts"><li><b>Default</b> Off</li></ul>
-        <p>Some Megascans downloads include several levels of detail (LODs). LOD0 is the most detailed model, and each higher number has fewer polygons.</p>
-        <p><b>Off:</b> installs only the most detailed model, which keeps the files smaller. Use it when you render in Blender.</p>
-        <p><b>On:</b> installs every LOD into the same asset, and the asset's description lists which ones it has. Use it when you also need lighter models for distant scattering or game engines.</p>
-        <p>The setting only applies when you install. It does not change existing assets, so install a download again to change its LODs.</p>
+        <p>Also installs the simpler versions of a model, if the download has them. <code>LOD0</code> has the most detail, and each higher number has less. Use a simple one for models far from the camera.</p>
+        <p>Turn it on before you install. If you already have the asset, <a href="#installing-the-same-asset-again">install it again</a>.</p>
+        <div class="note"><strong>Do you see only one model in the scene?</strong>
+        All versions arrive on the same spot. Move them apart, or delete the ones you do not need.</div>
       </div>
     </article>
 
-    <article class="card text" id="register-refresh-asset-library">
+    <article class="card" id="register-refresh-asset-library">
+      <div class="clip wide"><video src="videos/megascans-register.mp4?v=7ad437d1" poster="videos/megascans-register.jpg?v=33e7618f" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Register / Refresh Asset Library</h3>
-        <p>Registers your folder in Blender as the <code>Megascans_SF</code> asset library. It creates the folder and the Megascans catalogs if they are missing, and saves your preferences so the library is still there after you restart Blender.</p>
-        <p>The library uses the <code>Append</code> import method, so assets you add to a scene are editable copies.</p>
-        <p>Installing an asset does all of this too. Use the button when you first set up, after changing the <code>Folder</code> field, or if the library is missing from the Asset Browser.</p>
+        <p>Adds your folder to the Asset Browser, as a library with the name <code>Megascans_SF</code>. Click it once after you choose the folder, and again if the library is ever missing.</p>
+        <div class="note"><strong>Did you choose another folder later?</strong>
+        It becomes a second library, <code>Megascans_SF.001</code>. The assets you installed before stay in the first one.</div>
       </div>
     </article>
   </div>
@@ -169,17 +145,35 @@
 
 <section id="install">
   <div class="wrap">
-    <h2>Install an asset</h2>
+    <h2>Install</h2>
+    <p class="lead">Add your downloads to the Asset Browser. Leave them as zip files.</p>
 
     <article class="card" id="install-megascans">
-      <div class="clip win"><video src="videos/megascans-install.mp4" poster="videos/megascans-install.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/megascans-install.mp4?v=ad731e8e" poster="videos/megascans-install.jpg?v=5e327960" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Install Megascans</h3>
-        <p>Click the <code>Install Megascans</code> button in the header of an Asset Browser and choose one or more downloaded Megascans .zip files. You can also browse into a Megascans folder you have already extracted.</p>
-        <p>Any editor, such as the Timeline, can be switched to an Asset Browser.</p>
-        <p>Installed assets are in the <code>Megascans_SF</code> library, sorted into its <code>Megascans</code> catalogs.</p>
-        <div class="note"><strong>Asset not visible?</strong>
-        Click the refresh arrows beside the library menu.</div>
+        <ol>
+        <li><a href="content-pack.html#set-the-asset-library-path">Open the Asset Browser</a> and choose <code>Megascans_SF</code> at its top left.</li>
+        <li>Click <code>Install Megascans</code> at its top right.</li>
+        <li>Click your zip file. For more files, hold <code>Ctrl</code> and click each one.</li>
+        <li>Click the blue <code>Install Megascans</code> button.</li>
+        <li>Click the round arrows next to the library name to see the new assets.</li>
+        </ol>
+        <p>Always click a zip file first. Otherwise, the whole open folder is copied into your library.</p>
+        <div class="note"><strong>"Choose an Asset Library folder first."</strong>
+        Choose a <a href="#megascans-folder">Folder</a> in the preferences.</div>
+        <div class="note"><strong>"Install failed: No supported mesh or Megascans texture maps were found in that source."</strong>
+        No zip file was clicked, or it is not a Megascans download. Try again and click the right file.</div>
+      </div>
+    </article>
+
+    <article class="card text" id="installing-the-same-asset-again">
+      <div>
+        <h3>Install the same asset again</h3>
+        <p>Replaces the asset in the library. Do this to get larger textures or the LOD versions.</p>
+        <p>First open a new file with <code>File &gt; New &gt; General</code>. If your open file already uses the asset, the new one gets another name, such as <code>Roman Capital.001</code>.</p>
+        <div class="note"><strong>Did a model in an older file turn pink?</strong>
+        The new download has another texture size, and the old textures are gone. Delete the model and drag it in from the Asset Browser again.</div>
       </div>
     </article>
   </div>
@@ -187,70 +181,47 @@
 
 <section id="use">
   <div class="wrap">
-    <h2>Use it in a scene</h2>
+    <h2>Use</h2>
+    <p class="lead">Place an asset in your scene, or scatter it with a layer.</p>
 
     <article class="card" id="drag-and-drop">
-      <div class="clip win"><video src="videos/megascans-use.mp4" poster="videos/megascans-use.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/megascans-use.mp4?v=924f604b" poster="videos/megascans-use.jpg?v=2176dd3b" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Drag and drop</h3>
-        <p>Drag an asset from the Asset Browser into the viewport. It becomes an ordinary object that you can move, edit, or scatter.</p>
-        <p>Its material is already set up with the textures that came with it, such as colour, roughness, normal, and displacement.</p>
-        <p>Assets are appended, not linked, so editing one in your scene does not change the library copy.</p>
-        <p>To scatter it, choose it in a layer's <a href="scatter-setup.html#instances">Instances</a> section.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="what">
-  <div class="wrap">
-    <h2>What an install makes</h2>
-
-    <article class="card text" id="models-plants-and-surfaces">
-      <div>
-        <h3>Models, plants and surfaces</h3>
-        <p>The installer detects each download's type and puts it in the matching catalog.</p>
-        <p><b>3D assets and 3D plants</b> become model assets. A download with several variations becomes one asset that holds them all. Dragging it into a scene brings in every variation, ready to use together in a scatter layer.</p>
-        <p><b>Surfaces, decals, imperfections, atlases, and brushes</b> have only textures, so they become material assets. Drag one onto an object to apply it.</p>
-        <p>Supported model formats are FBX, OBJ, glTF, USD, Alembic, PLY, and STL. Supported texture formats are JPG, PNG, TIFF, EXR, TGA, BMP, WebP, and HDR.</p>
+        <h3>Drag into the scene</h3>
+        <p>Drag a model from the Asset Browser to the place where you want it. It arrives in its real size.</p>
+        <p>Surfaces and decals are materials. Drop one on an object to use it there. It replaces the material that the object has.</p>
+        <div class="note"><strong>Does the object get one plain colour?</strong>
+        It has no UV map, so Blender cannot place the texture. Select it, press <code>Tab</code> and <code>A</code>, then <code>U</code>, and choose <code>Smart UV Project</code>.</div>
+        <div class="note"><strong>Do you see only one plant, but the download has several?</strong>
+        They all arrive on the same spot. Move them apart.</div>
       </div>
     </article>
 
-    <article class="card text" id="the-material">
+    <article class="card" id="scatter-a-model">
+      <div class="clip wide"><video src="videos/megascans-scatter.mp4?v=504ca74a" poster="videos/megascans-scatter.jpg?v=4d8afaf7" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>The material</h3>
-        <p>The material is built from the download's textures, recognised by filename. All the common maps are supported, including colour, roughness or gloss, normal, displacement, opacity, and translucency. The highest-resolution version of each texture is used.</p>
-        <p>Opacity maps give cutout materials for leaves and grass. With a displacement map, the material uses <code>Displacement and Bump</code>. In Cycles, the surface is displaced when the mesh has enough geometry; otherwise it adds bump detail.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="installing-the-same-asset-again">
-      <div>
-        <h3>Installing the same asset again</h3>
-        <p>Installing an asset again replaces its .blend file and its files in <code>SourceFiles</code>. Use this to change its LODs or to repair it.</p>
-        <p>Objects already in your scenes are separate copies, so they are not updated.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="megascans-install-problems">
-      <div>
-        <h3>When an install fails</h3>
-        <p><b>“Choose an Asset Library folder first.”</b> Set the <code>Folder</code> field in the Megascans preferences. See <a href="#location">Install location</a>.</p>
-        <p><b>“Select a Megascans ZIP, or browse into a Megascans folder.”</b> Select the .zip files themselves, or open an extracted Megascans folder and click the <code>Install Megascans</code> button without selecting a file.</p>
-        <p><b>“No supported mesh or Megascans texture maps were found in that source.”</b> No model or texture files were recognised. Check that it is a supported Megascans download.</p>
-        <p><b>“Installed 2 of 3 source(s). 1 failed; see System Console.”</b> Some downloads in a batch failed. Choose <code>Window &gt; Toggle System Console</code> from Blender's top menu to see why.</p>
+        <h3>Scatter a model</h3>
+        <ol>
+        <li>Drag the model into the scene. Leave it selected.</li>
+        <li>With the mouse over the scene, press <code>Ctrl</code>+<code>A</code> and choose <code>Rotation &amp; Scale</code>.</li>
+        <li>Select your layer. In <a href="scatter-setup.html#single-instance">Instances</a>, set <code>Type</code> to <code>Single Instance</code> and choose the model in the field below.</li>
+        </ol>
+        <div class="note"><strong>Are the instances huge, or do they lie on their side?</strong>
+        Step 2 is missing. Select the model and do it now. The layer updates by itself.</div>
+        <div class="note"><strong>Does the download have several plants?</strong>
+        Set <code>Type</code> to <a href="scatter-setup.html#multiple-instances">Multiple Instances</a> and choose the collection with the asset's name. If you installed LOD versions, first delete the ones you do not need.</div>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

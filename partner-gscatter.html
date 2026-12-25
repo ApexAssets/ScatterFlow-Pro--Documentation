@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GScatter environments | ScatterFlow documentation</title>
+<meta name="description" data-auto content="GScatter environments in ScatterFlow Pro: Use plantings made for GScatter as biomes in ScatterFlow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,50 +93,41 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Partner Biomes</div>
     <h1>GScatter environments</h1>
-    <p>Import GScatter environments as ScatterFlow biomes, without the GScatter add-on</p>
+    <p>Use plantings made for GScatter as biomes in ScatterFlow</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#get">Getting environments</a>
-    <a href="#install">Installing</a>
-    <a href="#find">Finding and importing</a>
+    <a href="#install">Install</a>
+    <a href="#find">Import</a>
   </div>
 </nav>
 
-<section id="intro">
+<section id="install">
   <div class="wrap">
-    <p class="lead">ScatterFlow can import GScatter environments (.gscatter files) as biomes, without the GScatter add-on. They become ordinary ScatterFlow layers that you can edit like any other.</p>
-  </div>
-</section>
-
-<section id="get">
-  <div class="wrap">
-    <h2>Getting environments</h2>
+    <h2>Install</h2>
+    <p class="lead">Install an environment once, and use it in all your files.</p>
 
     <article class="card text" id="where-to-get-gscatter-environments">
       <div>
-        <h3>Where to get GScatter environments</h3>
-        <p>GScatter environments are available from the GScatter store at <a href="https://store.gscatter.com">store.gscatter.com</a>. Keep your downloads so you can reinstall them later.</p>
-        <p>Check each environment's licence before using it commercially.</p>
+        <h3>What you need</h3>
+        <p>An environment is a ready-made planting for GScatter, a separate add-on by another maker. Its file ends with <code>.gscatter</code> and has the plants in it. You do not need the GScatter add-on, or a library for the plants.</p>
+        <p>You can get environments from the <a href="https://store.gscatter.com" target="_blank" rel="noopener">GScatter store</a>. Their maker sets the license, so read it before you use one in paid work.</p>
       </div>
     </article>
-  </div>
-</section>
-
-<section id="install">
-  <div class="wrap">
-    <h2>Installing</h2>
 
     <article class="card" id="installing-a-gscatter-file">
-      <div class="clip win"><video src="videos/gscatter-install.mp4" poster="videos/gscatter-install.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/gscatter-install.mp4?v=fcdade25" poster="videos/gscatter-install.jpg?v=a0fe0adf" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Installing a .gscatter file</h3>
-        <p>Install .gscatter files the same way as biome packs, with the <code>Install biome packs</code> button. A biome folder needs to be set first; see <a href="getting-started.html#biomes">Install the biomes</a>.</p>
-        <p>Large files can take a moment to install. You can keep working in Blender in the meantime, and <code>Esc</code> cancels.</p>
+        <h3>Install an environment</h3>
+        <p>Adds the environment to the Biome Browser. Open ScatterFlow in Blender's <a href="getting-started.html#open-preferences">preferences</a>, click <code>Install biome packs</code> and choose the <code>.gscatter</code> file. If you got a <code>.zip</code> file instead, choose that. Do not unpack it.</p>
+        <p>The bottom of the window tells you when it is done.</p>
+        <div class="note"><strong>Is the button grey?</strong>
+        Choose a <a href="getting-started.html#biomes-folder">Biomes folder</a> first.</div>
+        <div class="note"><strong>Does it still say &ldquo;No biome (.flow) files in this folder yet&rdquo;?</strong>
+        That is normal if you have no other biomes. Your environment works anyway.</div>
       </div>
     </article>
   </div>
@@ -143,26 +135,31 @@
 
 <section id="find">
   <div class="wrap">
-    <h2>Finding and importing</h2>
+    <h2>Import</h2>
+    <p class="lead">Choose an environment and put it on your surface.</p>
 
     <article class="card" id="importing-a-gscatter-environment">
-      <div class="clip win"><video src="videos/gscatter-import.mp4" poster="videos/gscatter-import.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/gscatter-import.mp4?v=07989783" poster="videos/gscatter-import.jpg?v=1b3621c8" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Importing a GScatter environment</h3>
-        <p>Installed environments are listed under <code>GScatter</code> in the Biome Browser's categories. Import them like any other biome: click the name for the whole environment, or add single layers from its <code>Individual Layers</code> list.</p>
-        <p>Each GScatter scatter system becomes one ScatterFlow layer. Large environments get the same prompt as <a href="biomes.html#large">other large biomes</a>.</p>
+        <h3>In the Biome Browser</h3>
+        <p>Choose your surface as the <a href="layers.html#emitter">Emitter</a>. Open the <a href="biomes.html#opening-the-browser">Biome Browser</a> and click <code>GScatter</code>, then the name of an environment to <a href="biomes.html#import">import</a> it. It becomes a folder of layers, which you can change like any others.</p>
+        <p>It can look a little different from the picture, because ScatterFlow does not use every effect of GScatter. The ground is not included, so give your surface a material of your own.</p>
+        <div class="note"><strong>Do you see names without a picture, such as &ldquo;Ground Elder Big&rdquo;?</strong>
+        They are parts of an environment and do nothing. Click <code>GScatter</code> to see only the environments.</div>
+        <div class="note"><strong>Does a window say &ldquo;Large GScatter Environment Import&rdquo;?</strong>
+        Environments are very dense, so this can happen on a surface of only 10 by 10 m. See <a href="biomes.html#large">Large Biomes</a> for what to choose.</div>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

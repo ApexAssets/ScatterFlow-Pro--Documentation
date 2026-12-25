@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scale and Rotation | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Scale and Rotation in ScatterFlow Pro: Change how big the instances are and which way they face">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group" open>
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html" class="active" aria-current="page">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,13 +93,12 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Scatter</div>
     <h1>Scale and Rotation</h1>
-    <p>Adjust instance size, orientation, and variation</p>
+    <p>Change how big the instances are and which way they face</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
     <a href="#scale">Scale</a>
     <a href="#rotation">Rotation</a>
@@ -108,45 +108,54 @@
 <section id="scale">
   <div class="wrap">
     <h2>Scale</h2>
-    <p class="lead">Scale has three controls that you turn on separately: overall size, size per axis, and random variation. Their values multiply, so you can use them together.</p>
+    <p class="lead">Make the instances bigger, smaller, or different sizes.</p>
 
     <article class="card" id="uniform-scale">
-      <div class="clip"><video src="videos/scale-uniform.mp4" poster="videos/scale-uniform.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/scale-uniform.mp4?v=caef102c" poster="videos/scale-uniform.jpg?v=e55e7112" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Uniform Scale</h3>
-        <ul class="facts"><li><b>Default</b> on, 1.0</li></ul>
-        <p>Scales every instance by the same amount. 1 keeps the object's original size, 2 doubles it, and 0.5 halves it.</p>
-        <p>Turn it off to remove its effect without losing the value.</p>
-        <p>The starting value for new layers is set in the add-on preferences.</p>
+        <p>Makes every instance bigger or smaller without changing its shape. Use it when your object is the wrong size for the scene.</p>
+        <p>1 is normal size, 2 is twice as big, and 0.5 is half as big.</p>
+        <div class="note"><strong>Are the instances a different size from your object?</strong>
+        They ignore any scale or rotation you gave the object in Object Mode. To fix this, select the object, press <code>Ctrl+A</code> and choose <code>Rotation &amp; Scale</code>. If the instances also differ from each other, turn off <code>Random Scale</code>.</div>
       </div>
     </article>
 
     <article class="card" id="non-uniform-scale">
-      <div class="clip"><video src="videos/scale-non-uniform.mp4" poster="videos/scale-non-uniform.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/scale-non-uniform.mp4?v=056cca55" poster="videos/scale-non-uniform.jpg?v=bc16e861" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Non-Uniform Scale</h3>
-        <ul class="facts"><li><b>Default</b> off, 1 / 1 / 1</li></ul>
-        <p>Scales instances separately along X, Y, and Z. Raise Z to make objects taller, or change X and Y to change their width.</p>
-        <p>Use it for taller grass or flatter rocks without editing the original mesh.</p>
+        <p>Stretches or flattens every instance. Use it for taller grass or flatter rocks.</p>
+        <p>The three fields are X, Y and Z, from top to bottom. Z changes the height. X and Y change the width and depth.</p>
       </div>
     </article>
 
     <article class="card" id="random-scale">
-      <div class="clip"><video src="videos/scale-random.mp4" poster="videos/scale-random.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/scale-random.mp4?v=06c666aa" poster="videos/scale-random.jpg?v=48dde0e0" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Random Scale</h3>
-        <ul class="facts"><li><b>New layers</b> on</li><li><b>Min</b> 0.6</li><li><b>Max</b> 1</li><li><b>Seed</b> 0</li></ul>
-        <p>Gives each instance a random size between <code>Min</code> and <code>Max</code>, as a multiple of the original size.</p>
-        <p>Lower Min for more variation; values near 0 give many very small instances. Set Max above 1 to allow instances larger than the original.</p>
-        <p>The <code>Random Scale</code> checkbox in the preferences sets whether new layers start with it on; see <a href="getting-started.html#defaults">Defaults</a>.</p>
-        <p><code>Seed</code> changes which instances get which size, without changing the range.</p>
+        <p>Gives each instance a different size, so the layer looks more natural.</p>
+        <p><code>Min</code> is the smallest size and <code>Max</code> is the largest. To make every instance bigger or smaller, change <code>Uniform Scale</code>.</p>
       </div>
     </article>
 
-    <article class="card text" id="group-scale">
+    <article class="card" id="random-scale-seed">
+      <div class="clip wide"><video src="videos/scale-random-seed.mp4?v=4f599d13" poster="videos/scale-random-seed.jpg?v=777ffe19" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Random Scale: Seed</h3>
+        <p>Changes which instances are large and which are small. They stay where they are.</p>
+        <p>Try different numbers until you like the result.</p>
+      </div>
+    </article>
+
+    <article class="card" id="group-scale">
+      <div class="clip wide"><video src="videos/scale-group.mp4?v=1f4dc6f4" poster="videos/scale-group.jpg?v=0cc656b8" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Group Scale</h3>
-        <p>When you select a folder in the layer list, Group Scale takes the place of the Scale section. Its <code>Uniform Scale</code> applies to every layer in the folder.</p>
+        <p>Changes the size of several layers at once. Select a <a href="layers.html#groups">folder</a> in the layer list, open <code>Group Scale</code>, then change <code>Uniform Scale</code>.</p>
+        <p>Each layer in the folder changes by the same amount. For example, raising the folder from 1 to 1.5 adds 0.5 to every layer's own Uniform Scale. Layers with Uniform Scale turned off do not change.</p>
+        <div class="note"><strong>Did a layer disappear or turn upside down?</strong>
+        Its own Uniform Scale went to 0 or below. Raise the folder's value again.</div>
       </div>
     </article>
   </div>
@@ -155,58 +164,64 @@
 <section id="rotation">
   <div class="wrap">
     <h2>Rotation</h2>
-    <p class="lead">Rotation combines a fixed rotation, alignment to the surface, and random variation. These controls work on single layers, not folders.</p>
+    <p class="lead">Choose which way the instances face and how much they lean. Folders do not have this section, so set it for each layer.</p>
 
     <article class="card" id="rotate">
-      <div class="clip"><video src="videos/rotation-rotate.mp4" poster="videos/rotation-rotate.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/rotation-rotate.mp4?v=4751a51d" poster="videos/rotation-rotate.jpg?v=87d0f66a" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Rotate</h3>
-        <ul class="facts"><li><b>Default</b> off, 0&deg; / 0&deg; / 0&deg;</li></ul>
-        <p>Rotates every instance by the same amount around X, Y, and Z. Z turns its heading; X and Y tilt it.</p>
-        <p>Use it to fix an object that faces the wrong way, or to lean a whole layer in one direction.</p>
-      </div>
-    </article>
-
-    <article class="card" id="random-rotation">
-      <div class="clip"><video src="videos/rotation-random.mp4" poster="videos/rotation-random.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Random Rotation</h3>
-        <ul class="facts"><li><b>Default</b> Amount 0 / 0 / 1</li><li><b>Seed</b> 0</li></ul>
-        <p>Gives each instance a different random rotation. The three <code>Amount</code> values set how much it varies around X, Y, and Z.</p>
-        <p>The default spins instances freely around Z and keeps them upright, which suits most plants. Add X and Y for rocks or debris that should tilt in any direction.</p>
-        <p><code>Seed</code> gives a different set of rotations. The add-on preferences set whether new layers start with Random Rotation on.</p>
-      </div>
-    </article>
-
-    <article class="card" id="snap">
-      <div class="clip"><video src="videos/rotation-snap.mp4" poster="videos/rotation-snap.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Snap</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Max Angle</b> 90&deg;</li></ul>
-        <p>Limits Random Rotation to steps of <code>Max Angle</code>. Which step each instance gets is still random.</p>
-        <p>At 90° instances face one of four directions, at 45° one of eight, and at 180° one of two. Use it for objects that should stay neatly lined up, such as crates, paving, or planks.</p>
+        <p>Turns every instance by the same amount. Use it when your object faces the wrong way.</p>
+        <p>Z turns the instances left or right. X and Y make them lean.</p>
       </div>
     </article>
 
     <article class="card" id="align-to-surface">
-      <div class="clip"><video src="videos/rotation-align.mp4" poster="videos/rotation-align.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/rotation-align.mp4?v=e5b8983a" poster="videos/rotation-align.jpg?v=e63669d1" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Align to Surface</h3>
-        <ul class="facts"><li><b>Default</b> set in preferences</li><li><b>Alignment Strength</b> 1.0</li></ul>
-        <p>Tilts each instance to match the surface under it, so on a slope it leans with the ground.</p>
-        <p><code>Alignment Strength</code> blends from upright at 0 to fully aligned at 1. Around 0–0.3 suits trees that should stay mostly upright. 1 suits grass, rocks, and anything that should follow the ground closely.</p>
+        <p>Makes the instances lean with the ground on slopes. Use it for grass, rocks, and anything else that should follow the ground.</p>
+        <p>With <code>Alignment Strength</code> at 1 they follow the slope fully, and at 0 they stand straight up. Trees usually look best between 0 and 0.3.</p>
+      </div>
+    </article>
+
+    <article class="card" id="random-rotation">
+      <div class="clip wide"><video src="videos/rotation-random.mp4?v=6a8b3afe" poster="videos/rotation-random.jpg?v=6e90eb1b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Random Rotation</h3>
+        <p>Turns each instance by a different amount, so they do not all look the same.</p>
+        <p>The three <code>Amount</code> fields are X, Y and Z, from top to bottom. Z turns the instances left or right. X and Y make them lean, which suits rocks. For trees and plants, keep X and Y near 0.</p>
+        <p>Each number is the furthest an instance can turn either way. 1 is about 57&deg;. Set Z to 3.14 to let the instances face any direction.</p>
+      </div>
+    </article>
+
+    <article class="card" id="random-rotation-seed">
+      <div class="clip wide"><video src="videos/rotation-random-seed.mp4?v=cebc5313" poster="videos/rotation-random-seed.jpg?v=1cb1e35a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Random Rotation: Seed</h3>
+        <p>Changes which way each instance turns. They stay where they are.</p>
+        <p>Try different numbers until you like the result.</p>
+      </div>
+    </article>
+
+    <article class="card" id="snap">
+      <div class="clip wide"><video src="videos/rotation-snap.mp4?v=81afd5dd" poster="videos/rotation-snap.jpg?v=902a5438" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Random Rotation: Snap</h3>
+        <p>Turns the instances in fixed steps. Use it for things that should face only a few directions, such as crates or buildings.</p>
+        <p>Turn on the <code>Snap</code> checkbox at the bottom of Random Rotation, then set the size of each step in <code>Max Angle</code>. At 180&deg; the instances face one of two directions, at 90&deg; one of four, and at 45&deg; one of eight.</p>
+        <p>Set Z under <code>Amount</code> to 3.14 so that every direction is used.</p>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

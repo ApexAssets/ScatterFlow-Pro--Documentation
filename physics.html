@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Physics | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Physics in ScatterFlow Pro: Drop objects that fall, roll and pile up, then keep them where they land">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,49 +93,60 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Physics layers</div>
     <h1>Physics</h1>
-    <p>Drop objects onto a surface, let them fall and collide, then keep them where they land</p>
+    <p>Drop objects that fall, roll and pile up, then keep them where they land</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#layer">Physics layer</a>
-    <a href="#sources">Objects to drop</a>
+    <a href="#layer">Start</a>
+    <a href="#sources">Drop List</a>
     <a href="#collide">Collide With</a>
-    <a href="#modes">The modes</a>
     <a href="#area">Area</a>
     <a href="#precision">Precision</a>
-    <a href="#push">Push, Grab and Move</a>
+    <a href="#push">Push</a>
+    <a href="#grab">Grab</a>
+    <a href="#move">Move</a>
     <a href="#array">Array</a>
-    <a href="#convert">Convert to Scatter</a>
-    <a href="#advanced">Advanced Settings</a>
+    <a href="#convert">Convert</a>
+    <a href="#collision">Collision Settings</a>
+    <a href="#solver">Solver</a>
+    <a href="#origin">Origin Tools</a>
   </div>
 </nav>
 
-<section id="intro">
-  <div class="wrap">
-    <p class="lead">A physics layer places objects by letting them fall and collide. Use it for things like rolling barrels, stacked tyres, or rocks settled into corners, which would be slow to place by hand.</p>
-    <p class="lead">Physics is a kind of layer in the <a href="layers.html">layer list</a>, next to scatter and ivy layers. Its tools open full screen, with the objects to drop in a small asset browser in the viewport.</p>
-  </div>
-</section>
-
 <section id="layer">
   <div class="wrap">
-    <h2>Physics layer</h2>
+    <h2>Physics Mode</h2>
+    <p class="lead">Fill a crate with apples, tip out a pile of rubble or let stones roll down a slope.</p>
 
     <article class="card" id="making-a-physics-layer">
-      <div class="clip"><video src="videos/ph-layer.mp4" poster="videos/ph-layer.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/ph-layer.mp4?v=a7091693" poster="videos/ph-layer.jpg?v=6eecb188" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Making a physics layer</h3>
-        <p>Add a layer to the surface, then choose <code>Physics</code> from the layer's <code>Mode</code> menu. The objects you drop land on that surface.</p>
-        <p>Click the <code>Enter Physics Mode</code> button to start dropping objects. Physics always opens full screen. Press <code>Esc</code>, or click the leave button at the right of the bar at the top, to go back.</p>
-        <p>In the list, the layer shows how many objects it has placed. Its <code>Eye</code> icon shows or hides them.</p>
-        <div class="note"><strong>Objects only move while Physics Mode is on.</strong>
-        When you leave it, anything still falling lands first, then every object stays where it is. Playing the timeline does not move them.</div>
-        <div class="note"><strong>Deleting the layer deletes its objects.</strong>
-        Picking another mode in the <code>Mode</code> menu deletes them too, after asking first.</div>
+        <h3>Enter Physics Mode</h3>
+        <p>Select a layer and choose <code>Physics</code> in the <code>Mode</code> menu. Then click <code>Enter Physics Mode</code>. The scene fills the window, with the physics tools on the left.</p>
+        <p><code>Esc</code> takes you from a tool back to the list of tools. Press it there to leave. What is still falling lands first, and then everything stays where it is.</p>
+        <div class="note"><strong>Changing the mode of a physics layer?</strong>
+        The other modes cannot use its objects, so they are deleted. Blender asks you first.</div>
+      </div>
+    </article>
+
+    <article class="card" id="the-dials">
+      <div class="clip wide"><video src="videos/physics-start.mp4?v=5d4abb8c" poster="videos/physics-start.jpg?v=b659527a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Tools and dials</h3>
+        <p>Click a tool, or press its number from <code>1</code> to <code>6</code>. Its dials appear below it. Right-click in the scene to go back to the list of tools.</p>
+        <p>Drag a dial sideways, or roll the mouse wheel over it. Hold <code>Shift</code> for small steps, and double-click to reset it.</p>
+      </div>
+    </article>
+
+    <article class="card" id="keys">
+      <div class="clip wide"><video src="videos/physics-keys.mp4?v=b8dbc158" poster="videos/physics-keys.jpg?v=92985e9a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Keys button</h3>
+        <p>Shows the keys of the tool you are using along the bottom. Click the <code>?</code> button in the bar at the top.</p>
+        <p><code>Ctrl+Z</code> takes back the last drop. In Area, Push and Grab, hold <code>F</code> and move the mouse to change the size of the brush. The rest of the bar works as in <a href="manual.html#full-screen">Manual Mode</a>.</p>
       </div>
     </article>
   </div>
@@ -142,16 +154,24 @@
 
 <section id="sources">
   <div class="wrap">
-    <h2>Objects to drop</h2>
-    <p class="lead">Each physics layer has its own list of objects to drop, called the Drop List.</p>
+    <h2>Drop List</h2>
+    <p class="lead">Choose which objects fall. The list is on the left, and the first button in the bar opens and closes it.</p>
 
     <article class="card" id="drop-list">
-      <div class="clip"><video src="videos/ph-objects.mp4" poster="videos/ph-objects.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/ph-objects.mp4?v=a55ea3e0" poster="videos/ph-objects.jpg?v=88e9a2a7" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Choosing what to drop</h3>
-        <p>Assets selected in Blender's Asset Browser when you click <code>Enter Physics Mode</code> are added to the layer. Inside Physics Mode, click a picture in the viewport's asset browser to choose an asset. It is added the next time you drop objects.</p>
-        <p>The asset browser opens on the <code>Drop List</code>, which shows the objects of this layer. Click a picture to switch that object on or off, or <code>Ctrl</code> + click it to drop only that object. The trash button on a picture takes it off the list.</p>
-        <p>To drop objects that are already in your scene, hold <code>Alt</code> and click them in the viewport to select them, then click the <code>+</code> button of the Drop List.</p>
+        <h3>Add objects</h3>
+        <p>Hold <code>Alt</code> and click an object in the scene to select it. Then click <code>+</code> at the top of the Drop List. Add <code>Shift</code> to select several.</p>
+        <p>To use assets from your libraries, open the menu under the search field and pick a catalog. The assets you click there join the list when you next drop something.</p>
+      </div>
+    </article>
+
+    <article class="card" id="ticks">
+      <div class="clip wide"><video src="videos/physics-ticks.mp4?v=600efa00" poster="videos/physics-ticks.jpg?v=dcb97352" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Turn objects on and off</h3>
+        <p>Only the objects with a tick fall. Click a picture to turn it on or off, or hold <code>Ctrl</code> and click to use only that one. <code>All</code> and <code>None</code> at the bottom change every picture at once.</p>
+        <p>The trash button on a picture takes the object out of the list. It stays in your scene.</p>
       </div>
     </article>
   </div>
@@ -160,35 +180,25 @@
 <section id="collide">
   <div class="wrap">
     <h2>Collide With</h2>
+    <p class="lead">Choose what the objects land on. The surface of the layer is in this list from the start.</p>
 
     <article class="card" id="what-objects-land-on">
-      <div class="clip"><video src="videos/ph-collide.mp4" poster="videos/ph-collide.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/ph-collide.mp4?v=0ac44146" poster="videos/ph-collide.jpg?v=0f6f940f" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>What the objects land on</h3>
-        <p>Dropped objects only bump into the objects in the layer's <code>Collide With</code> list. The surface is in it from the start. Click the <code>Objects</code> button in the bar at the top to open the list.</p>
-        <p>To add walls, ramps, or anything else the objects should hit, hold <code>Alt</code> and click them in the viewport, then click the list's <code>+</code> button. Use a row's tick box to switch it off for a while, and its trash button to remove it.</p>
-        <p>Turn on <code>Everything</code> to collide with every visible object in the scene, except the ones switched off in the list.</p>
-        <div class="note"><strong>Objects falling through something?</strong>
-        Add it to the Collide With list.</div>
+        <h3>Add an object</h3>
+        <p>Makes the falling objects land on something else too, such as a table. Click the <code>OBJECTS</code> button in the bar, hold <code>Alt</code> and click the object in the scene, then click <code>+</code>.</p>
+        <div class="note"><strong>Do things fall through?</strong>
+        The object is missing from this list, or its tick is off.</div>
       </div>
     </article>
-  </div>
-</section>
 
-<section id="modes">
-  <div class="wrap">
-    <h2>The modes</h2>
-    <p class="lead">Physics Mode has six modes for placing and arranging objects. Objects are simulated live while you work.</p>
-
-    <article class="card" id="the-dials">
-      <div class="clip win"><video src="videos/physics-start.mp4" poster="videos/physics-start.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="everything">
+      <div class="clip wide"><video src="videos/physics-everything.mp4?v=c965e7b4" poster="videos/physics-everything.jpg?v=052bfefc" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>The dials</h3>
-        <p>The modes are dials on the left of the viewport. Pick one by clicking it or pressing its number, <code>1</code>–<code>6</code>. The dials below it hold the mode's settings.</p>
-        <p>Drag a setting dial sideways to change it. Click an On/Off dial to toggle it.</p>
-        <p>Press <code>Esc</code> or right-click to go back to the list of modes. Press <code>Esc</code> again to leave Physics Mode.</p>
-        <p>The <code>?</code> button in the bar shows the keys of the mode in use. <code>Ctrl</code> + <code>Z</code> undoes the last stroke.</p>
-        <p>The modes are <a href="#area">Area</a>, <a href="#precision">Precision</a>, <a href="#push">Push</a>, <a href="#array">Array</a>, <a href="#grab">Grab</a>, and <a href="#move">Move</a>.</p>
+        <h3>Everything</h3>
+        <p>Makes the objects land on every visible object, so you do not have to add them one by one. In a large scene, add only what you need, so Physics Mode stays fast.</p>
+        <div class="note"><strong>Does something still fall through?</strong>
+        Everything skips scatter layers, the objects in the Drop List, and objects in this list whose tick is off.</div>
       </div>
     </article>
   </div>
@@ -196,66 +206,82 @@
 
 <section id="area">
   <div class="wrap">
-    <h2>1 Area</h2>
-    <p class="lead">Hold the left mouse button to drop objects inside the brush circle. Objects keep coming for as long as you hold it.</p>
+    <h2>Area</h2>
+    <p class="lead">Drop many objects at once inside a round brush. Click for one load, or hold and drag to keep pouring.</p>
 
     <article class="card" id="pouring-objects-in">
-      <div class="clip win"><video src="videos/physics-area.mp4" poster="videos/physics-area.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/physics-area.mp4?v=4a3973da" poster="videos/physics-area.jpg?v=555ca58e" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Pouring objects in</h3>
-        <p>Hold still to build a pile, or drag to spread objects along a path. They fall and settle as they are added.</p>
-        <div class="note"><strong>Use short presses for controlled placement.</strong>
-        A long press can add a lot of objects quickly.</div>
+        <h3>Pour</h3>
+        <p>Drops objects for as long as you hold the left mouse button. Move the mouse to spread them, or stay in one place to build a pile.</p>
+        <p>Raise <code>Height Offset</code> first, so there is room to fall. At 0 the objects start on the ground.</p>
       </div>
     </article>
 
     <article class="card" id="count">
-      <div class="clip win"><video src="videos/physics-area-count.mp4" poster="videos/physics-area-count.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/physics-area-count.mp4?v=1de89ed7" poster="videos/physics-area-count.jpg?v=5fab959f" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Count</h3>
-        <p>Sets how many objects each brush step adds. Higher values give a denser result in the same time.</p>
+        <p>Sets how many objects each click drops. Keep it low when you pour, and raise it to make a pile with one click.</p>
       </div>
     </article>
 
     <article class="card" id="radius">
-      <div class="clip win"><video src="videos/physics-area-radius.mp4" poster="videos/physics-area-radius.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/physics-area-radius.mp4?v=b70a57f4" poster="videos/physics-area-radius.jpg?v=afbb440f" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Radius</h3>
-        <p>Sets the size of the area objects appear in. A small radius makes a tight pile; a large one spreads the same objects wider. Hold <code>F</code> and move the mouse to change it.</p>
+        <p>Sets how wide the brush is. A small brush makes a high pile. A large one spreads the same number of objects over the ground.</p>
       </div>
     </article>
 
     <article class="card" id="scale-min-and-scale-max">
-      <div class="clip win"><video src="videos/physics-area-scale.mp4" poster="videos/physics-area-scale.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/physics-area-scale.mp4?v=f4f30e26" poster="videos/physics-area-scale.jpg?v=ce5cef1e" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Scale Min and Scale Max</h3>
-        <p>Set the range of random sizes. Set both to 1 to keep every object at its original size.</p>
+        <p>Give every object a random size between these two values. Set them apart for stones or fruit, so no two look the same. Set both to the same value to make all objects equally large.</p>
+        <p>The dials also change the objects that are already lying there. The pile then settles again.</p>
       </div>
     </article>
 
     <article class="card" id="height-offset">
-      <div class="clip win"><video src="videos/physics-area-height.mp4" poster="videos/physics-area-height.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/physics-area-height.mp4?v=5550424b" poster="videos/physics-area-height.jpg?v=8d737d1b" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Height Offset</h3>
-        <p>Sets how high above the surface objects appear. At 0 they start on the ground. Higher values drop them from above, so they fall, bounce, and roll more before settling.</p>
-        <p>Turn on <code>Align to Surface</code> to tilt the brush circle to match the surface under it.</p>
+        <p>Sets how far above the ground the objects start. From low down they stay close together. From high up they hit harder and scatter.</p>
+      </div>
+    </article>
+
+    <article class="card" id="align-to-surface">
+      <div class="clip wide"><video src="videos/physics-area-align.mp4?v=3dae6956" poster="videos/physics-area-align.jpg?v=150d1924" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Align to Surface</h3>
+        <p>Tilts the circle of the brush to match the slope under the mouse, so you can see what it covers on a hill. The objects fall the same way with it on or off.</p>
       </div>
     </article>
 
     <article class="card" id="random-rotation">
-      <div class="clip win"><video src="videos/physics-area-rotation.mp4" poster="videos/physics-area-rotation.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/physics-area-rotation.mp4?v=6d3084e9" poster="videos/physics-area-rotation.jpg?v=0a305631" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Random Rotation</h3>
-        <p>When it is off, objects appear upright. Turn it on to start each one at a random angle, so they settle on different sides.</p>
+        <p>Turns every object a different way before it falls. Use it for a messy heap of planks. Leave it off when the objects should lie the same way round, like stacked books.</p>
+      </div>
+    </article>
+
+    <article class="card" id="randomize">
+      <div class="clip wide"><video src="videos/physics-randomize.mp4?v=c3484c61" poster="videos/physics-randomize.jpg?v=97b6680b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Randomize</h3>
+        <p>Swaps the objects on the layer for others from the Drop List, and gives them new sizes. They stay where they are, so you can try several looks for one pile. If <code>Random Rotation</code> is on, they turn too.</p>
       </div>
     </article>
 
     <article class="card" id="erasing-and-randomize">
-      <div class="clip win"><video src="videos/physics-area-erase.mp4" poster="videos/physics-area-erase.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/physics-area-erase.mp4?v=2bb39bfc" poster="videos/physics-area-erase.jpg?v=595756c6" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Erasing and Randomize</h3>
-        <p>Hold <code>Ctrl</code> and move the mouse over objects to remove them.</p>
-        <p>Click the <code>Randomize</code> dial to give the placed objects a new variation: another object from the Drop List and a new size, and a new angle when Random Rotation is on. They stay where they are.</p>
+        <h3>Erase</h3>
+        <p>Hold <code>Ctrl</code> and move the mouse to delete the objects inside the brush. You do not need to click. This also works in Precision, where <code>F</code> sets the size of the brush.</p>
+        <div class="note"><strong>Does it miss the objects on the ground?</strong>
+        The brush erases at the height it drops from. Lower <code>Height Offset</code>.</div>
       </div>
     </article>
   </div>
@@ -263,16 +289,42 @@
 
 <section id="precision">
   <div class="wrap">
-    <h2>2 Precision</h2>
+    <h2>Precision</h2>
+    <p class="lead">Drop one object at a time, exactly where you want it. The dials it shares with Area work the same way.</p>
 
     <article class="card" id="one-object-at-a-time">
-      <div class="clip win"><video src="videos/physics-precision.mp4" poster="videos/physics-precision.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/physics-precision.mp4?v=184754f7" poster="videos/physics-precision.jpg?v=eb510f4f" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>One object at a time</h3>
-        <p>Click to drop one object at the cursor. Press <code>Q</code>, or click the <code>Next Asset</code> dial, to switch to the next object in the Drop List. <code>Shift</code> + click drops another copy of the same object.</p>
-        <p><code>Scale Min</code>, <code>Scale Max</code>, <code>Height Offset</code>, <code>Align to Surface</code>, <code>Random Rotation</code>, and <code>Randomize</code> work as in Area mode.</p>
-        <p>Turn on <code>Skip Rigid Body</code> to place objects without physics, so they stay exactly where you put them, even above the ground with Height Offset.</p>
-        <p>Hold <code>Ctrl</code> and move the mouse to erase. Hold <code>F</code> and move the mouse to resize the eraser.</p>
+        <h3>Place one object</h3>
+        <p>Shows a green preview of the next object. Click to let it fall from there. <code>Height Offset</code> sets how high the preview floats.</p>
+        <p>The preview ignores what you have already dropped. Raise Height Offset to put something on a pile.</p>
+        <div class="note"><strong>Does the object get stuck in the ground?</strong>
+        The preview starts partly inside it. Raise Height Offset until all of it is above the ground.</div>
+      </div>
+    </article>
+
+    <article class="card" id="next-asset">
+      <div class="clip wide"><video src="videos/physics-next-asset.mp4?v=4e1b50d5" poster="videos/physics-next-asset.jpg?v=39487133" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Next Asset</h3>
+        <p>Changes the preview to the next object in the Drop List. Click the dial, or press <code>Q</code> to keep the mouse where it is.</p>
+      </div>
+    </article>
+
+    <article class="card" id="duplicate">
+      <div class="clip wide"><video src="videos/physics-duplicate.mp4?v=596852dd" poster="videos/physics-duplicate.jpg?v=67eb4ff0" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Duplicate</h3>
+        <p>Hold <code>Shift</code> and click an object you dropped to put another one like it on top. Do it again to build a stack of boxes or planks. Balls and cones roll off.</p>
+      </div>
+    </article>
+
+    <article class="card" id="skip-rigid-body">
+      <div class="clip wide"><video src="videos/physics-skip.mp4?v=dd23f400" poster="videos/physics-skip.jpg?v=8779eb05" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Skip Rigid Body</h3>
+        <p>Leaves the object where the preview is, without letting it fall. It stays there, also when you leave Physics Mode and enter it again.</p>
+        <p>Other objects pass through it. Use it for things that hang or float, such as lanterns.</p>
       </div>
     </article>
   </div>
@@ -280,32 +332,71 @@
 
 <section id="push">
   <div class="wrap">
-    <h2>3 Push, 5 Grab and 6 Move</h2>
-    <p class="lead">Use these modes to rearrange objects the layer has already placed.</p>
+    <h2>Push</h2>
+    <p class="lead">Sweep objects over the ground, like a broom. Hold the left mouse button and drag through them.</p>
 
     <article class="card" id="push-2">
-      <div class="clip win"><video src="videos/ph-push.mp4" poster="videos/ph-push.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/ph-push.mp4?v=023b1f14" poster="videos/ph-push.jpg?v=f7a40b8a" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Push</h3>
-        <p>Drag with the left mouse button to sweep objects along the surface, like a broom.</p>
-        <p><code>Size</code> sets how wide the brush is. Hold <code>F</code> and move the mouse to change it. <code>Strength</code> sets how strongly the brush carries objects along; low values nudge them, high values sweep them firmly.</p>
+        <h3>Size</h3>
+        <p>Sets how wide the broom is. Use it to clear a path, or to gather loose stones in a corner. Objects in the middle of the brush move most.</p>
       </div>
     </article>
 
-    <article class="card" id="grab">
-      <div class="clip win"><video src="videos/ph-grab.mp4" poster="videos/ph-grab.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="push-strength">
+      <div class="clip wide"><video src="videos/physics-push-strength.mp4?v=09056a02" poster="videos/physics-push-strength.jpg?v=adca3d3e" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Grab</h3>
-        <p>Hold the left mouse button to pick up the objects inside the brush, move the mouse to carry them, and let go to drop them. Use it to gather objects into a pile or move a group somewhere else.</p>
-        <p><code>Radius</code> sets the size of the brush. Hold <code>F</code> and move the mouse to change it. <code>Lift</code> sets how high the objects rise when picked up.</p>
+        <h3>Strength</h3>
+        <p>Sets how much of your movement the objects follow. A low value only nudges them, so you can loosen a row that looks too tidy. A high value carries them along.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="grab">
+  <div class="wrap">
+    <h2>Grab</h2>
+    <p class="lead">Pick up a handful of objects, carry them and drop them somewhere else.</p>
+
+    <article class="card" id="carry">
+      <div class="clip wide"><video src="videos/ph-grab.mp4?v=7e3ba4b3" poster="videos/ph-grab.jpg?v=767d6c9b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Carry</h3>
+        <p>Hold the left mouse button to pick up what touches the brush, move the mouse, and let go to drop it. The objects bump into everything on the way.</p>
+        <p>Moving the mouse up lifts them. Look from above to carry them over the ground instead.</p>
       </div>
     </article>
 
-    <article class="card" id="move">
-      <div class="clip win"><video src="videos/physics-move.mp4" poster="videos/physics-move.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="grab-radius">
+      <div class="clip wide"><video src="videos/physics-grab-radius.mp4?v=4845e7ff" poster="videos/physics-grab-radius.jpg?v=7afca9d8" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Move</h3>
-        <p>Drag one object to move it. When you let go, it rejoins the simulation at its new spot.</p>
+        <h3>Radius</h3>
+        <p>Sets how many objects you pick up. Use a small brush to take a few out of a pile, and a large one to move all of it.</p>
+      </div>
+    </article>
+
+    <article class="card" id="lift">
+      <div class="clip wide"><video src="videos/physics-grab-lift.mp4?v=81a50a3d" poster="videos/physics-grab-lift.jpg?v=96c6945d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Lift</h3>
+        <p>Sets how high the objects rise when you pick them up. Raise it to get over the edge of a crate or a wall.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="move">
+  <div class="wrap">
+    <h2>Move</h2>
+    <p class="lead">Take one object and put it somewhere else, without its neighbours. This tool has no dials.</p>
+
+    <article class="card" id="move-one">
+      <div class="clip wide"><video src="videos/physics-move.mp4?v=239f87fa" poster="videos/physics-move.jpg?v=e43312f5" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Move one object</h3>
+        <p>Drag an object you dropped, and let go to let it fall. It stays as far from you as it was, so turn the view to move it nearer or further away.</p>
+        <div class="note"><strong>Does the object jump when you click it?</strong>
+        Set <code>Height Offset</code> to 0 in Area first. Move uses that value too.</div>
       </div>
     </article>
   </div>
@@ -313,19 +404,52 @@
 
 <section id="array">
   <div class="wrap">
-    <h2>4 Array</h2>
+    <h2>Array</h2>
+    <p class="lead">Repeat one object in rows, stacks or rings. Its settings are in the sidebar, so press N to show it.</p>
 
     <article class="card" id="rows-stacks-and-rings">
-      <div class="clip win"><video src="videos/physics-array.mp4" poster="videos/physics-array.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/physics-array.mp4?v=97460600" poster="videos/physics-array.jpg?v=a02998d6" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Rows, stacks and rings</h3>
-        <p>Array repeats one object in a regular pattern, such as stacked crates or a ring of tyres. It has no dials: its settings are in the sidebar, under <code>Array Settings</code>. Press <code>N</code> to show the sidebar in Physics Mode.</p>
-        <p>Select the object to repeat, choose the <code>Array</code> mode, and click the <code>Add Array</code> button.</p>
-        <p>Set the <code>Array Type</code> menu to <code>Grid</code> for rows and stacks, or <code>Radial</code> for rings.</p>
-        <p>In the <code>Count</code> panel, Grid uses <code>X Count</code>, <code>Y Count</code>, and <code>Z Count</code>. Radial uses <code>Radial Count</code> for objects per ring, <code>Radial Rings</code> for the number of rings, and <code>Z Count</code> for layers.</p>
-        <p>The <code>Spacing</code> panel sets the gaps along each grid axis. Radial uses <code>Ring Spacing</code> and <code>Start Radius</code> instead.</p>
-        <p>In the <code>Scale</code> and <code>Rotation</code> panels, <code>Base Scale</code> and <code>Base Rotation</code> set the starting size and angle. <code>Random Scale Min</code>, <code>Max</code>, and <code>Random Rotation</code> add variation.</p>
-        <p>In the <code>Advanced</code> panel, <code>Realize Instances</code> turns the instances into real geometry.</p>
+        <h3>Add Array and Count</h3>
+        <p>Select an object, choose <code>Array</code> and click <code>Add Array</code>. In the <code>Count</code> panel, <code>X Count</code>, <code>Y Count</code> and <code>Z Count</code> set how many there are in each direction.</p>
+      </div>
+    </article>
+
+    <article class="card" id="array-spacing">
+      <div class="clip wide"><video src="videos/physics-array-spacing.mp4?v=bb429fd5" poster="videos/physics-array-spacing.jpg?v=4a37fc49" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Spacing</h3>
+        <p>Sets how far apart the objects are. There is an <code>Offset</code> for each direction. Set it to the size of the object to put them side by side, like bricks in a wall.</p>
+      </div>
+    </article>
+
+    <article class="card" id="array-radial">
+      <div class="clip wide"><video src="videos/physics-array-radial.mp4?v=2ed63796" poster="videos/physics-array-radial.jpg?v=0b827912" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Array Type: Radial</h3>
+        <p>Puts the objects in a ring instead of a <code>Grid</code>. <code>Radial Count</code> sets how many are in a ring, and <code>Z Count</code> how many rings lie on top of each other. The <code>Z</code> panel sets the height between them.</p>
+        <p><code>Start Radius</code> sets the size of the ring. <code>Radial Rings</code> adds more rings around it, <code>Ring Spacing</code> apart.</p>
+      </div>
+    </article>
+
+    <article class="card" id="array-random">
+      <div class="clip wide"><video src="videos/physics-array-random.mp4?v=8a2e2f49" poster="videos/physics-array-random.jpg?v=9bb454a7" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Scale and Rotation</h3>
+        <p><code>Base Scale</code> and <code>Base Rotation</code> change every object in the array. <code>Random Scale Min</code>, <code>Random Scale Max</code> and <code>Random Rotation</code> make them differ, so a row of plants looks less stiff.</p>
+        <div class="note"><strong>Do the objects turn much further than you typed?</strong>
+        These rotations are in radians, not degrees. 1.57 is a quarter turn, and 3.14 is half a turn.</div>
+      </div>
+    </article>
+
+    <article class="card" id="array-realize">
+      <div class="clip wide"><video src="videos/physics-array-drop.mp4?v=b4732762" poster="videos/physics-array-drop.jpg?v=365b6795" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Realize Instances</h3>
+        <p>Makes the whole array fall as one solid object. You find it in the <code>Advanced</code> panel. Without it, only the object in the middle lands on things, and the rest passes through them.</p>
+        <p>Add the array to the Drop List and drop it like any other object. You can keep changing the array: what you drop next has the new shape.</p>
+        <div class="note"><strong>Did rows you dropped earlier fall down?</strong>
+        They collide with the shape the array has now. Leave the array as it is and make a second one for the other shape.</div>
       </div>
     </article>
   </div>
@@ -334,57 +458,154 @@
 <section id="convert">
   <div class="wrap">
     <h2>Convert to Scatter</h2>
+    <p class="lead">Turn the finished pile into a normal scatter layer, which is much lighter than many separate objects.</p>
 
     <article class="card" id="to-a-scatter-layer">
-      <div class="clip win"><video src="videos/physics-convert.mp4" poster="videos/physics-convert.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/physics-convert.mp4?v=9c5ede16" poster="videos/physics-convert.jpg?v=fce2fbc5" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>From a physics layer to a scatter layer</h3>
-        <p>The <code>Convert to Scatter</code> button, in the sidebar under a physics layer's settings, replaces the layer with a scatter layer. Every object it placed becomes an instance that keeps its position, rotation, and size, so your scene is lighter than with many separate objects.</p>
-        <p>Select the physics layer in the list, click <code>Convert to Scatter</code> and confirm. The new layer takes the physics layer's place in the list. It shows only the settings that adjust the instances, such as Scale, Rotation, and Culling.</p>
-        <p>It is a <a href="manual.html">Manual</a> layer, so you can keep refining it with the Manual Mode brushes.</p>
-        <div class="note"><strong>Conversion ends the simulation.</strong>
-        Finish settling and arranging the objects before you convert the layer.</div>
+        <h3>Convert to Scatter</h3>
+        <p>Replaces the physics layer with a Manual layer that has an instance at the place of every object. The pile looks the same as before.</p>
+        <p>Click the button in the sidebar and confirm. Do this when the pile is finished, because the objects can no longer fall.</p>
+        <div class="note"><strong>Did a row from the Array tool turn into one object?</strong>
+        Converting leaves out modifiers. Apply the array in Blender's Modifiers tab before you drop it.</div>
       </div>
     </article>
   </div>
 </section>
 
-<section id="advanced">
+<section id="collision">
   <div class="wrap">
-    <h2>Advanced Settings</h2>
-    <p class="lead">The <code>Advanced Settings</code> section is in the sidebar under the selected physics layer.</p>
+    <h2>Advanced: Collision Settings</h2>
+    <p class="lead">How slippery, bouncy and round the objects are. The settings only act after you click one of the two buttons at the bottom.</p>
 
     <article class="card" id="collision-settings">
-      <div class="clip"><video src="videos/physics-advanced.mp4" poster="videos/physics-advanced.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/physics-default.mp4?v=c5c642a9" poster="videos/physics-default.jpg?v=aaf5025a" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Collision Settings</h3>
-        <p>These settings control how objects behave when they touch.</p>
-        <p>The <code>Collision Type</code> menu sets the shape used for collisions. <code>Convex Hull</code> follows the outer shape and suits many objects. <code>Box</code>, <code>Sphere</code>, <code>Capsule</code>, and <code>Cylinder</code> are simpler and lighter. <code>Mesh</code> follows the surface closely; use it for hollow objects that other objects need to fall into.</p>
-        <p><code>Friction</code> is resistance to sliding; lower values let objects slide more. <code>Bounce</code> sets how much objects rebound when they hit something.</p>
-        <p><code>Collision Margin</code> adds an extra collision boundary around each object.</p>
-        <p><code>Rolling</code> and <code>Spinning</code> resist those motions. Raise Rolling to help barrels settle instead of rolling on. <code>Friction Anchor</code> helps steady stacks that slowly slide apart.</p>
-        <p>The <code>Set as Default</code> button uses the current values for objects you drop from now on. The <code>Apply to Selected</code> button applies them to the selected objects while Physics Mode is on.</p>
+        <h3>Set as Default and Apply to Selected</h3>
+        <p><code>Set as Default</code> uses the values above it for everything you drop from now on. <code>Apply to Selected</code> gives them to the objects you have selected. Those can be objects you dropped, or the ground and other things they land on.</p>
+        <p>To select something, hold <code>Alt</code> and click it.</p>
       </div>
     </article>
 
-    <article class="card text" id="split-impulse-pybullet-solver-and-origin-tools">
+    <article class="card" id="collision-type">
+      <div class="clip wide"><video src="videos/physics-types.mp4?v=100aa59b" poster="videos/physics-types.jpg?v=83a3870d" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Split Impulse, PyBullet Solver and Origin Tools</h3>
-        <p><code>Split Impulse</code> stops objects that start out overlapping from being thrown violently apart. Leave the <code>Enable Split Impulse</code> checkbox on.</p>
-        <p>The settings in the <code>PyBullet Solver</code> section trade accuracy against speed. Raise <code>Iterations</code> and <code>Substeps</code> if small or fast objects pass through surfaces, or if stacks will not stay still. The other solver controls fine-tune difficult contacts.</p>
-        <p>In the <code>Origin Tools</code> section, the <code>Center of Mass (Vol)</code> button moves the origin of each selected object to its centre of mass, so it tumbles more naturally. The <code>Bottom Center</code> button puts origins at the centre of each object's base, which makes placing them on surfaces easier.</p>
+        <h3>Collision Type</h3>
+        <p>Sets the shape that the physics uses instead of the real one. <code>Convex Hull</code> fits most objects, as if they were wrapped in foil. Choose <code>Sphere</code> for balls. With Convex Hull, they can stop on a gentle slope.</p>
+        <p><code>Box</code>, <code>Cylinder</code> and <code>Capsule</code> suit objects with those shapes.</p>
+        <div class="note"><strong>Do objects lie on top of a dropped crate, not inside it?</strong>
+        Even with <code>Mesh</code>, a dropped object has no hollow. Place the crate yourself and add it to <a href="#collide">Collide With</a>.</div>
+      </div>
+    </article>
+
+    <article class="card" id="friction">
+      <div class="clip wide"><video src="videos/physics-friction.mp4?v=c36fbaeb" poster="videos/physics-friction.jpg?v=8f738030" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Friction</h3>
+        <p>Sets how well objects grip what they lie on. At 0 they slide like ice cubes. At 1 they stay where they land, even on a fairly steep slope. To make the ground itself slippery, select it and click <code>Apply to Selected</code>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="bounce">
+      <div class="clip wide"><video src="videos/physics-bounce.mp4?v=6ef9b062" poster="videos/physics-bounce.jpg?v=dd9ba64f" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Bounce</h3>
+        <p>Sets how high objects jump back when they hit something. Click <code>Set as Default</code> to use it for what you drop next.</p>
+        <div class="note"><strong>Does nothing bounce?</strong>
+        The ground needs some bounce too. Hold <code>Alt</code> and click the ground, then click <code>Apply to Selected</code>.</div>
+      </div>
+    </article>
+
+    <article class="card" id="collision-margin">
+      <div class="clip wide"><video src="videos/physics-margin.mp4?v=da31cd55" poster="videos/physics-margin.jpg?v=d32de76e" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Collision Margin</h3>
+        <p>Adds an invisible layer of air around each object. Keep it very small. If you can see gaps in a pile, lower it. It works with the Convex Hull and Mesh types.</p>
+      </div>
+    </article>
+
+    <article class="card" id="rolling">
+      <div class="clip wide"><video src="videos/physics-rolling.mp4?v=3f1b2989" poster="videos/physics-rolling.jpg?v=e2eb883f" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Rolling</h3>
+        <p>Makes round objects stop rolling sooner. Raise it when apples or barrels keep rolling away. It works best with the <code>Sphere</code> type.</p>
+        <div class="note"><strong>Do round objects not roll at all?</strong>
+        Their origin is at the bottom. Put it in the middle with the <a href="#origin">Origin Tools</a>.</div>
+      </div>
+    </article>
+
+    <article class="card text" id="friction-anchor">
+      <div>
+        <h3>Friction Anchor</h3>
+        <p>Makes objects creep much less on a slope that is almost too steep for them. <code>Friction ERP</code>, in the PyBullet Solver panel, sets how firmly it holds, and does nothing while Friction Anchor is off.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="solver">
+  <div class="wrap">
+    <h2>Advanced: Split Impulse and PyBullet Solver</h2>
+    <p class="lead">How exactly the falling is worked out. You only need this when a pile bursts apart or a stack wobbles.</p>
+
+    <article class="card" id="split-impulse-pybullet-solver-and-origin-tools">
+      <div class="clip wide"><video src="videos/physics-split-impulse.mp4?v=43ca11fc" poster="videos/physics-split-impulse.jpg?v=817a5b82" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Enable Split Impulse</h3>
+        <p>Pushes objects that start inside each other apart gently. Leave it on. Without it, they shoot away in all directions.</p>
+      </div>
+    </article>
+
+    <article class="card" id="iterations">
+      <div class="clip wide"><video src="videos/physics-iterations.mp4?v=0654ee40" poster="videos/physics-iterations.jpg?v=d32a46eb" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Iterations</h3>
+        <p>Sets how carefully each moment is worked out. Raise it when a high stack wobbles or falls over by itself. Higher values take more computing time.</p>
+      </div>
+    </article>
+
+    <article class="card" id="contact-erp">
+      <div class="clip wide"><video src="videos/physics-contact.mp4?v=62cb98f6" poster="videos/physics-contact.jpg?v=0b6d3952" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Contact ERP</h3>
+        <p>Sets how fast objects that overlap are pushed out of each other. At 0 they stay stuck inside each other. Near 1 they jump apart.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="other-solver-values">
+      <div>
+        <h3>The other values</h3>
+        <p>You can leave these as they are.</p>
+        <p><code>Bounce Velocity Threshold</code> is the speed below which objects stop bouncing. <code>Contact Breaking Threshold</code> is how far apart two objects can be and still count as touching. At 0, piles sink into themselves. <code>Solver Residual Threshold</code> lets the calculation stop early, which can leave objects moving.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="origin">
+  <div class="wrap">
+    <h2>Advanced: Origin Tools</h2>
+    <p class="lead">Move the origin of the selected objects. In Physics Mode, an object balances around its origin.</p>
+
+    <article class="card" id="origin-tools">
+      <div class="clip wide"><video src="videos/physics-origin.mp4?v=df17de17" poster="videos/physics-origin.jpg?v=dd98fb84" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Bottom Center and Center of Mass</h3>
+        <p><code>Bottom Center</code> puts the origin at the foot, so the object stands up by itself, like a wobbly toy. <code>Center of Mass (Vol)</code> puts it in the middle, so the object tips over and rolls naturally.</p>
+        <div class="note"><strong>Do new objects sink into the ground?</strong>
+        Use these buttons before you drop the object for the first time. If it is too late, save the file and open it again.</div>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Updated for ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

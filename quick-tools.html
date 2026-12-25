@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quick Tools | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Quick Tools in ScatterFlow Pro: Tidy up the objects you place by hand, and check their size">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group" open>
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,78 +93,115 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Scatter</div>
     <h1>Quick Tools</h1>
-    <p>Vary manually placed objects, position them on the ground, and check the scale of your scene</p>
+    <p>Tidy up the objects you place by hand, and check their size</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#randomize">Randomize Transform</a>
     <a href="#snap">Snap to Ground</a>
+    <a href="#randomize">Randomize</a>
     <a href="#scale-reference">Scale Reference</a>
   </div>
 </nav>
 
-<section id="intro">
+<section id="snap">
   <div class="wrap">
-    <p class="lead">Quick Tools are the two buttons at the top of the Scatter tab. They work on selected mesh objects, not scatter layers, and stay greyed out until you select a mesh.</p>
-    <p class="lead">After using a tool, change its options in Blender's <code>Adjust Last Operation</code> panel at the lower left of the viewport, or press F9. The result updates as you change them.</p>
+    <h2>Snap to Ground</h2>
+    <p class="lead">Put objects down on the ground. Use it for trees, rocks or houses that float above a hill or are partly sunk into it.</p>
+
+    <article class="card" id="snap-to-ground">
+      <div class="clip wide"><video src="videos/snap-to-ground.mp4?v=140c0e33" poster="videos/snap-to-ground.jpg?v=b5c32296" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Snap to Ground</h3>
+        <p>Moves each selected object straight down until it stands on the ground, or up if it is partly sunk in. Select the objects, but not the ground, then click <code>Snap to Ground</code> at the top of the <code>Scatter</code> tab.</p>
+        <p>After the click, a small panel with the options appears at the lower left of the viewport. Click its name to open it. The panel goes away when you do something else.</p>
+        <div class="note"><strong>Did an object land on top of a tree?</strong>
+        Everything you can see and have not selected counts as ground, also the instances of a layer. Hide the trees first.</div>
+        <div class="note"><strong>Did a model come apart?</strong>
+        Its parts are separate objects, and each one lands on its own. Undo, select the parts, press <code>Ctrl</code> <code>J</code> to join them, then snap again.</div>
+      </div>
+    </article>
+
+    <article class="card" id="search-distance">
+      <div class="clip wide"><video src="videos/snap-search-distance.mp4?v=b4f2b6fd" poster="videos/snap-search-distance.jpg?v=932e155d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Search Distance</h3>
+        <p>Sets how far below an object to look for ground, measured from its lowest point. Lower it if objects over a gap or a cliff should stay where they are.</p>
+        <div class="note"><strong>Did an object not move?</strong>
+        There is no ground below it within this distance. An object that is completely under the ground stays there too: move it up first. Curves, text and empties never move.</div>
+      </div>
+    </article>
+
+    <article class="card" id="ground-offset">
+      <div class="clip wide"><video src="videos/snap-ground-offset.mp4?v=c11d21b0" poster="videos/snap-ground-offset.jpg?v=e195621c" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Ground Offset</h3>
+        <p>Leaves a gap between the object and the ground, in metres. A value below 0 sinks the object into the ground instead. Use that for rocks, so they look half buried.</p>
+      </div>
+    </article>
+
+    <article class="card" id="use-footprint">
+      <div class="clip wide"><video src="videos/snap-footprint.mp4?v=1de698f7" poster="videos/snap-footprint.jpg?v=057cdd9a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Use Footprint</h3>
+        <p>Looks for ground under the middle of the object and near its four corners, then rests it on the highest point. This way, a plank lies across a ditch, and a wide box sinks less into a slope.</p>
+        <p>Turn it off to look only under the middle. Use that for trees on a steep hill, so the trunk reaches the ground.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <section id="randomize">
   <div class="wrap">
-    <h2>Randomize Transform</h2>
-    <p class="lead">Adds random variation to the size, heading, and tilt of selected objects, so repeated props look less alike.</p>
+    <h2>Randomize</h2>
+    <p class="lead">Make objects look less alike. Use it for a row of identical trees or a pile of rocks that you placed by hand.</p>
 
     <article class="card" id="randomize-transform">
-      <div class="clip"><video src="videos/randomize-transform.mp4" poster="videos/randomize-transform.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/randomize-transform.mp4?v=d08a7f99" poster="videos/randomize-transform.jpg?v=4ac5258a" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Randomize Transform</h3>
-        <p>Click the button again for a different result. Each click starts from the objects' original scale and rotation, not the last result, so repeated clicks do not keep shrinking or tilting them.</p>
-        <div class="note"><strong>Original transforms are stored for the current session.</strong>
-        If you scale or rotate an object yourself after randomizing, that becomes its new starting point.</div>
+        <h3>Randomize</h3>
+        <p>Gives every selected object its own size, lean and direction. The objects stay in the same place.</p>
+        <p>Click <code>Randomize</code>, then set the options in the small panel at the lower left of the viewport. Click its name if it is closed. For another result, change the <code>Seed</code> there.</p>
+        <div class="note"><strong>Do the objects get smaller and smaller?</strong>
+        If you click <code>Randomize</code> again and then change an option, it starts from the last result, not from the original. Press <code>Ctrl</code> <code>Z</code> until the objects have their old size, then click <code>Randomize</code> once.</div>
       </div>
     </article>
 
-    <article class="card" id="options">
-      <div class="clip"><video src="videos/randomize-options.mp4" poster="videos/randomize-options.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="scale-min-and-max">
+      <div class="clip wide"><video src="videos/randomize-scale.mp4?v=04192199" poster="videos/randomize-scale.jpg?v=8290d22c" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Options</h3>
-        <ul class="facts"><li><b>Scale Min</b> 0.5</li><li><b>Scale Max</b> 1.0</li><li><b>Max Tilt</b> 15&deg;</li><li><b>Random Yaw</b> on</li></ul>
-        <p><code>Scale Min</code> and <code>Scale Max</code> set the size range. By default, objects end up between half and full size. Set Scale Max above 1 to allow larger objects.</p>
-        <p><code>Max Tilt</code> sets how far objects can lean from upright, up to 90°. Use 0 to keep them upright.</p>
-        <p><code>Random Yaw</code> turns each object randomly around its vertical axis. Turn it off to keep the original heading.</p>
-        <p><code>Seed</code> controls the random result. Each click picks a new seed; enter one yourself to repeat a result.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="snap">
-  <div class="wrap">
-    <h2>Snap to Ground</h2>
-    <p class="lead">Moves objects straight up or down until their lowest point rests on the surface below. Objects above the ground move down, and objects sunk into it can move up.</p>
-
-    <article class="card" id="snap-to-ground">
-      <div class="clip"><video src="videos/snap-to-ground.mp4" poster="videos/snap-to-ground.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Snap to Ground</h3>
-        <p>The tool only changes height. It does not tilt objects to match the slope.</p>
-        <p>Selected objects ignore each other, so they land on the terrain instead of stacking on top of one another. Objects with no surface below them are left where they are.</p>
+        <h3>Scale Min and Scale Max</h3>
+        <p>Set the smallest and the largest size an object can get. 1 is its original size, 0.5 is half and 2 is double.</p>
+        <p>Set both to 1 to keep the size and change only the rotation.</p>
       </div>
     </article>
 
-    <article class="card" id="options-2">
-      <div class="clip"><video src="videos/snap-options.mp4" poster="videos/snap-options.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="max-tilt">
+      <div class="clip wide"><video src="videos/randomize-tilt.mp4?v=739c2894" poster="videos/randomize-tilt.jpg?v=baca7abf" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Options</h3>
-        <ul class="facts"><li><b>Search Distance</b> 250 m</li><li><b>Ground Offset</b> 0 m</li><li><b>Use Footprint</b> on</li></ul>
-        <p><code>Ground Offset</code> leaves a gap between objects and the surface. At 0 they rest on it. Negative values sink the base slightly, which suits rocks and tree trunks.</p>
-        <p><code>Use Footprint</code> checks the ground under the object's centre and four corners and uses the highest point, so objects sink less on slopes. Turn it off to check only the centre.</p>
-        <p><code>Search Distance</code> sets how far below each object the tool looks for a surface.</p>
+        <h3>Max Tilt</h3>
+        <p>Makes objects lean in random directions. Use a few degrees for trees, and many more for rocks. Set it to 0 to keep everything as upright as it was.</p>
+        <p>The angle is a guide: some objects can lean a little further.</p>
+        <div class="note"><strong>Do leaning objects float or sink?</strong>
+        Click <code>Snap to Ground</code> afterwards.</div>
+      </div>
+    </article>
+
+    <article class="card" id="random-yaw">
+      <div class="clip wide"><video src="videos/randomize-yaw.mp4?v=e61fba76" poster="videos/randomize-yaw.jpg?v=eb251185" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Random Yaw</h3>
+        <p>Turns every object to face a random direction, like turning a chair on the floor. Turn it off for objects that must keep facing the same way, such as signs or houses.</p>
+      </div>
+    </article>
+
+    <article class="card" id="seed">
+      <div class="clip wide"><video src="videos/randomize-seed.mp4?v=e1575e1c" poster="videos/randomize-seed.jpg?v=7c6bae86" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Seed</h3>
+        <p>Gives another random result with the same options. Try a few numbers until you like one. The same number gives the same result again, so you can go back to it.</p>
       </div>
     </article>
   </div>
@@ -172,42 +210,89 @@
 <section id="scale-reference">
   <div class="wrap">
     <h2>Scale Reference</h2>
-    <p class="lead">A real-size cutout at the 3D cursor, so you can check that plants, rocks, and props are the right size for your scene. It is only drawn in the viewport: nothing is added to your scene and it never renders.</p>
+    <p class="lead">Check whether your models have the right size, by showing a person, a car or an animal next to them.</p>
 
     <article class="card" id="show-a-cutout">
-      <div class="clip win"><video src="videos/scale-reference.mp4" poster="videos/scale-reference.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/scale-reference.mp4?v=7ebb38e5" poster="videos/scale-reference.jpg?v=1f1466fb" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Show a cutout</h3>
-        <p>Open the <code>Overlays</code> menu in the viewport header and turn on the <code>Scale Reference</code> checkbox. Click the arrow next to it to show its settings.</p>
-        <p>Pick a cutout from the menu: a 6 ft man, a car, a dog, or a squirrel. Each one is drawn at its real height, shown above it.</p>
-        <p>The cutout stands at the 3D cursor. Move the cursor to place it anywhere in your scene.</p>
-        <div class="note"><strong>The cutout hides with the other overlays.</strong>
-        If you do not see it, check that viewport overlays are turned on.</div>
+        <p>Shows a flat figure in its real size. Open the overlay menu, the small arrow next to the two circles at the top right of the viewport, and tick <code>Scale Reference</code>.</p>
+        <p>The figure stands at the 3D cursor. To move it, hold <code>Shift</code> and right-click where it should stand. It is never in your renders.</p>
+        <div class="note"><strong>Can you not see the figure?</strong>
+        Check that overlays are on: the button with the two circles must be blue. The figure can also be behind an object.</div>
       </div>
     </article>
 
-    <article class="card" id="cutout-options">
-      <div class="clip win"><video src="videos/scale-reference-options.mp4" poster="videos/scale-reference-options.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="cutout-menu">
+      <div class="clip wide"><video src="videos/scale-reference-cutout.mp4?v=5693df9f" poster="videos/scale-reference-cutout.jpg?v=6779883d" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Options</h3>
-        <ul class="facts"><li><b>Cutout</b> Man (6 ft)</li><li><b>Face View</b> on</li><li><b>Outline</b> on</li><li><b>Height Label</b> on</li><li><b>Ruler</b> off</li><li><b>Always in Front</b> off</li></ul>
-        <p>Click the <code>Custom Size</code> button next to the height to set your own height instead of the real one. The width follows, so the cutout keeps its shape.</p>
-        <p>The colour bar sets the cutout's colour and how see-through it is. <code>Ruler</code> adds a measuring stick beside it.</p>
-        <p>Turn on <code>Always in Front</code> to draw the cutout over everything, even when objects are in front of it.</p>
-        <p><code>Face View</code> keeps the cutout turned towards you. Turn it off to set its own <code>Rotation</code>. <code>Offset</code> moves it sideways or up from the 3D cursor.</p>
-        <p>The real sizes follow the scene's unit scale, so a 6 ft man stays 6 ft in scenes set up in centimetres.</p>
+        <h3>Cutout menu</h3>
+        <p>Chooses the figure. Click the arrow beside <code>Scale Reference</code> to see this menu and the other settings.</p>
+        <p>The man is 1.83 m tall and the car 1.45 m. The dog is 75 cm tall and the squirrel 30 cm. Use the small ones for plants, mushrooms and stones.</p>
+      </div>
+    </article>
+
+    <article class="card" id="custom-size">
+      <div class="clip wide"><video src="videos/scale-reference-size.mp4?v=403226da" poster="videos/scale-reference-size.jpg?v=70a939d4" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Custom Size</h3>
+        <p>Lets you type a height of your own, for a child or a giant for example. Click the small button in front of the height, then set <code>Height</code>. The width changes with it.</p>
+        <p>If you choose another figure, the height goes back to the real height of that figure.</p>
+      </div>
+    </article>
+
+    <article class="card" id="colour">
+      <div class="clip wide"><video src="videos/scale-reference-colour.mp4?v=339904d0" poster="videos/scale-reference-colour.jpg?v=fdc03ba0" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Colour</h3>
+        <p>Changes the colour of the figure. Click the colour bar and choose one that stands out from your scene. Lower <code>Alpha</code> to see through the figure.</p>
+      </div>
+    </article>
+
+    <article class="card" id="always-in-front">
+      <div class="clip wide"><video src="videos/scale-reference-front.mp4?v=9bffa765" poster="videos/scale-reference-front.jpg?v=e533cb66" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Always in Front</h3>
+        <p>Shows the whole figure, even when something stands in front of it. Turn it on if the figure disappears in tall grass. Turn it off to see what hides a person of this size.</p>
+      </div>
+    </article>
+
+    <article class="card" id="face-view">
+      <div class="clip wide"><video src="videos/scale-reference-face.mp4?v=5220bc6c" poster="videos/scale-reference-face.jpg?v=6263a613" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Face View and Rotation</h3>
+        <p><code>Face View</code> keeps the figure turned towards you, whichever side you look from.</p>
+        <p>Turn it off to make the figure stand still. Then use <code>Rotation</code> to turn it, for example to see whether the car fits on a road. The figure is flat, so it looks thin from the side.</p>
+      </div>
+    </article>
+
+    <article class="card" id="height-label-ruler-and-outline">
+      <div class="clip wide"><video src="videos/scale-reference-marks.mp4?v=4c155046" poster="videos/scale-reference-marks.jpg?v=66dc7e3a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Height Label, Ruler and Outline</h3>
+        <p><code>Height Label</code> shows the height above the figure, in metres and in feet.</p>
+        <p><code>Ruler</code> adds a measuring stick beside it, to compare the height of other things.</p>
+        <p><code>Outline</code> draws a dark edge around the figure, so it is easier to see.</p>
+      </div>
+    </article>
+
+    <article class="card" id="offset">
+      <div class="clip wide"><video src="videos/scale-reference-offset.mp4?v=8cc4b929" poster="videos/scale-reference-offset.jpg?v=e45f0c55" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Offset</h3>
+        <p>Moves the figure away from the 3D cursor. <code>X</code> moves it sideways and <code>Y</code> moves it up. Use it to stand the figure on a step or a wall while the cursor stays where it is.</p>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

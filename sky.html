@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sky | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Sky in ScatterFlow Pro: Give your scene a sky that lights it, at any time of day or night">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,188 +93,1081 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Sky tab</div>
     <h1>Sky</h1>
-    <p>A sky, sun, clouds and stars that light your scene</p>
+    <p>Give your scene a sky that lights it, at any time of day or night</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#add">Adding the sky</a>
-    <a href="#sky">Sky & Time</a>
+    <a href="#add">Add the Sky</a>
+    <a href="#time">Sky &amp; Time</a>
+    <a href="#clouds">Clouds</a>
+    <a href="#atmosphere">Atmosphere</a>
+    <a href="#night">Night Sky</a>
+    <a href="#sun">Sun</a>
+    <a href="#eclipse">Eclipse</a>
+    <a href="#planets">Planets</a>
+    <a href="#flare">Lens Flare</a>
+    <a href="#sky-plane">Sky Plane</a>
+    <a href="#exposure">Light &amp; Exposure</a>
+    <a href="#advanced">Advanced</a>
     <a href="#hdri">HDRI</a>
     <a href="#paint">Light Paint</a>
   </div>
 </nav>
 
-<section id="intro">
-  <div class="wrap">
-    <p class="lead">The Sky tab gives your scene a realistic sky that lights it, at any time of day: clear mornings, golden sunsets, overcast days and starry nights.</p>
-    <div class="note"><strong>Needs the ScatterFlow build of Blender.</strong> The sky comes from ScatterFlow's own build of Blender 5.3. In another Blender the tab only says that the build is needed.</div>
-  </div>
-</section>
-
 <section id="add">
   <div class="wrap">
-    <h2>Adding the sky</h2>
-    <p class="lead">One button gives your scene a sky that lights it.</p>
+    <h2>Add the Sky</h2>
+    <p class="lead">Light the whole scene with one sky: sun, clouds, moon and stars.</p>
 
     <article class="card" id="add-sky">
-      <div class="clip v53"><video src="videos/sky-add.mp4" poster="videos/sky-add.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/sky-add.mp4?v=1cea389a" poster="videos/sky-add.jpg?v=316df90b" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Add ScatterFlow Sky</h3>
-        <p>Click the <code>Add ScatterFlow Sky</code> button in the Sky tab. Your scene gets a sky with a sun, clouds and, at night, a moon and stars, and the sky lights the scene.</p>
-        <p>The <code>Remove ScatterFlow Sky</code> button at the bottom takes it out again and brings back your own world. Your sky settings are kept for the next time you add it.</p>
+        <p>Adds the sky and lights the scene with it. You find the button in the <code>Sky</code> tab.</p>
+        <p>Three buttons then appear at the top of the tab. <code>Sky</code> has the settings of the sky, <code>HDRI</code> <a href="#hdri">lights the scene with a picture</a>, and <code>Light Paint</code> lets you <a href="#paint">paint light and shade</a>.</p>
+        <div class="note"><strong>Is there no sky in the viewport?</strong>
+        Turn on the rendered view, with the last of the round buttons at the top right of the viewport.</div>
+        <div class="note"><strong>Does the tab ask for the ScatterFlow build?</strong>
+        Open your scene in the Blender that comes with ScatterFlow. The sky does not work in other versions.</div>
       </div>
     </article>
 
-    <article class="card text" id="modes">
+    <article class="card" id="modes">
+      <div class="clip wide"><video src="videos/sky-advanced.mp4?v=7fd95b38" poster="videos/sky-advanced.jpg?v=5de94e6b" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Sky, HDRI and Light Paint</h3>
-        <p>The three buttons at the top switch what the tab shows: the <code>Sky</code> settings, an <code>HDRI</code> as the scene's light, or <code>Light Paint</code> for painting light and shade.</p>
-        <p>The Advanced switch at the top right of the ScatterFlow panel shows more settings in every section.</p>
+        <h3>Advanced Settings</h3>
+        <p>Shows more settings in most sections. Click the small switch at the top right of the ScatterFlow panel, and click it again to hide them.</p>
+        <p>On this page, the cards that need it have <b>(Advanced)</b> in their name. Most scenes do well without them.</p>
       </div>
     </article>
 
+    <article class="card" id="remove-sky">
+      <div class="clip wide"><video src="videos/sky-remove.mp4?v=1069c337" poster="videos/sky-remove.jpg?v=f68e1aeb" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Remove ScatterFlow Sky</h3>
+        <p>Takes the sky out of the scene and brings back the world you had before. The button is at the bottom of the tab. Click <code>Remove</code> in the question that appears.</p>
+        <p>Your settings are kept, so the sky looks the same when you add it again.</p>
+      </div>
+    </article>
   </div>
 </section>
 
-<section id="sky">
+<section id="time">
   <div class="wrap">
-    <h2>Sky & Time</h2>
-    <p class="lead">The time of day and the look of the sky.</p>
-
-    <article class="card" id="time">
-      <div class="clip v53"><video src="videos/sky-time.mp4" poster="videos/sky-time.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Time of Day</h3>
-        <p>The <code>Time of Day</code> slider moves the sun across the sky, from dawn to night. The <code>Sunrise</code>, <code>Noon</code>, <code>Sunset</code> and <code>Night</code> buttons under it jump straight there.</p>
-        <p>With <code>Drag in Viewport</code> on, you can also grab the sun or the moon in the viewport and move it. Turn on <code>Manual Mode</code> to place the sun yourself instead of by the time.</p>
-      </div>
-    </article>
+    <h2>Sky &amp; Time</h2>
+    <p class="lead">Choose a ready-made sky, or set the time of day and the place of the sun.</p>
 
     <article class="card" id="presets">
-      <div class="clip v53"><video src="videos/sky-presets.mp4" poster="videos/sky-presets.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/sky-presets.mp4?v=79ff5fbf" poster="videos/sky-presets.jpg?v=32d4fd85" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Presets</h3>
-        <p>The preset button in the header of <code>Sky &amp; Time</code> sets the whole sky in one go. There are day skies such as Golden Hour, Overcast and Foggy Morning, night skies such as Milky Way and Northern Lights, events such as a total solar eclipse, and skies of other worlds.</p>
+        <p>Sets up the whole sky at once. Click the button with the sliders at the right end of the section's title, then pick a sky such as <code>Golden Hour</code>, <code>Foggy Morning</code> or <code>Northern Lights</code>.</p>
+        <p>A preset replaces most of your sky settings. Planets that you added stay.</p>
+        <div class="note"><strong>Did the sun move to another side?</strong>
+        Many presets turn the sky, so that the sun or the moon is in front of the scene's camera.</div>
       </div>
     </article>
 
-    <article class="card" id="clouds">
-      <div class="clip v53"><video src="videos/sky-clouds.mp4" poster="videos/sky-clouds.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="my-presets">
+      <div class="clip wide"><video src="videos/sky-preset-save.mp4?v=c662e3a9" poster="videos/sky-preset-save.jpg?v=7f3188db" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Clouds</h3>
-        <p><code>Cloud Coverage</code> is how much of the sky is cloudy, from clear to overcast. <code>Thickness</code> and <code>Density</code> set how deep and solid the clouds are.</p>
-        <p>With <code>Cloud Shadows</code> on, the clouds cast shadows on your scene. High Clouds adds thin clouds far above.</p>
+        <h3>My Presets</h3>
+        <p>Keeps your own sky for later. Choose <code>Save Current Sky</code> in the same menu and type a name. You then find it under <code>My Presets</code>, in all your files. An HDRI or a picture in the Sky Plane is not saved with it.</p>
+        <p>To delete one, choose <code>Remove a Preset</code> and click its name.</p>
       </div>
     </article>
 
-    <article class="card" id="atmosphere">
-      <div class="clip v53"><video src="videos/sky-atmosphere.mp4" poster="videos/sky-atmosphere.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="time-of-day">
+      <div class="clip wide"><video src="videos/sky-time.mp4?v=dc13d422" poster="videos/sky-time.jpg?v=9c08136a" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Atmosphere</h3>
-        <p><code>Haze</code> makes the air thicker, so the sky turns paler and distant hills fade. The <code>Planet</code> menu switches to the sky of Mars or the Moon.</p>
-        <p>Fog &amp; Dust, under it, fills the air with fog, and Ground Fog lays mist low over the land.</p>
+        <h3>Time of Day</h3>
+        <p>Moves the sun from morning to night. The light, the shadows and the colours of the sky change with it.</p>
+        <p>A low sun gives warm light and long shadows. After sunset, the stars come out.</p>
+        <div class="note"><strong>Does it say &ldquo;This sky uses the older Artistic look&rdquo;?</strong>
+        The file is from an older version of ScatterFlow. Click <code>Update</code> to get the new sky.</div>
       </div>
     </article>
 
-    <article class="card" id="night">
-      <div class="clip v53"><video src="videos/sky-night.mp4" poster="videos/sky-night.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="time-buttons">
+      <div class="clip wide"><video src="videos/sky-time-buttons.mp4?v=ed2daed9" poster="videos/sky-time-buttons.jpg?v=2f021d47" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Night Sky</h3>
-        <p>After sunset the stars come out, with the Milky Way, and the moon rises. The Night Sky section sets how bright they are, and can add constellations and northern lights.</p>
+        <h3>Sunrise, Noon, Sunset and Night</h3>
+        <p>Jump to 6 in the morning, noon, 6 in the evening or midnight.</p>
+        <p>At sunrise and sunset, the sun is right on the horizon and the land is dark. For golden light, move the time a little so the sun stands above the hills.</p>
       </div>
     </article>
 
-    <article class="card text" id="sun-moon">
+    <article class="card" id="manual-mode">
+      <div class="clip wide"><video src="videos/sky-manual.mp4?v=4a689f12" poster="videos/sky-manual.jpg?v=e0e722a4" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Sun, Moon, Eclipse and Planets</h3>
-        <p>These sections set the size and brightness of the sun and moon, an eclipse, and planets in the sky. Most scenes can leave them as they are.</p>
+        <h3>Manual Mode</h3>
+        <p>Lets you place the sun yourself, for light from exactly the side you want. It starts where the sun is now.</p>
+        <p><code>Horizontal</code> moves the sun around the scene. <code>Vertical</code> sets how high it stands: 0&deg; is the horizon, 90&deg; is straight above you. <code>Time of Day</code> is greyed out until you turn Manual Mode off.</p>
       </div>
     </article>
 
-    <article class="card text" id="flare">
+    <article class="card" id="drag-in-viewport">
+      <div class="clip wide"><video src="videos/sky-drag.mp4?v=552c003c" poster="videos/sky-drag.jpg?v=932ec93b" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Lens Flare</h3>
-        <p>Turn on the checkbox in the <code>Lens Flare</code> header to add the glow and streaks a camera shows when it looks toward the sun.</p>
+        <h3>Drag in Viewport</h3>
+        <p>Lets you grab the sun or the moon in the viewport. Drag the ring around it to move it. If it is out of view, drag the marker at the edge of the view. This turns on Manual Mode.</p>
+        <p>Hold <code>Shift</code> to move it slowly, or <code>Ctrl</code> to move it in steps of 5&deg;.</p>
+        <div class="note"><strong>Is there no ring?</strong>
+        Turn on Blender's gizmos, with the button that shows a curved arrow at the top right of the viewport.</div>
       </div>
     </article>
+  </div>
+</section>
 
-    <article class="card text" id="exposure">
+<section id="clouds">
+  <div class="wrap">
+    <h2>Clouds</h2>
+    <p class="lead">Fill the sky with clouds, from a few small ones to a grey day.</p>
+
+    <article class="card" id="cloud-coverage">
+      <div class="clip wide"><video src="videos/sky-clouds.mp4?v=413d84be" poster="videos/sky-clouds.jpg?v=a118fdd7" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Light & Exposure</h3>
-        <p>With <code>Auto Exposure</code> on, the picture keeps a good brightness from noon to night, like a camera on auto. The <code>Exposure</code> slider makes the whole picture brighter or darker.</p>
+        <h3>Cloud Coverage</h3>
+        <p>Sets how much of the sky is cloudy. At 0 the sky is clear, and at 10 it is completely overcast.</p>
       </div>
     </article>
 
-    <article class="card text" id="sky-plane">
+    <article class="card" id="thickness-and-density">
+      <div class="clip wide"><video src="videos/sky-cloud-body.mp4?v=8694290a" poster="videos/sky-cloud-body.jpg?v=ccf7749f" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Sky Plane</h3>
-        <p>Puts a photo of a sky far behind your scene, in place of the sky, while the ScatterFlow sky still lights everything. Turn it on with the checkbox in its header, then click a button to add a sky from the Asset Browser or browse for a picture.</p>
-        <p>It follows the camera, so it never comes closer as the camera moves.</p>
+        <h3>Thickness and Density</h3>
+        <p><code>Thickness</code> sets how tall the clouds are. Low values make them flat, high values make tall towers.</p>
+        <p><code>Density</code> sets how solid they are. Lower it for thin clouds that you can see through.</p>
+        <p>With the Advanced settings on, both are under <code>Volumetric Clouds</code>.</p>
       </div>
     </article>
 
+    <article class="card" id="cloud-shadows">
+      <div class="clip wide"><video src="videos/sky-cloud-shadows.mp4?v=3223b0a1" poster="videos/sky-cloud-shadows.jpg?v=903dc06e" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Cloud Shadows</h3>
+        <p>Lets the clouds throw shadows on the land. Use it for hills with patches of sun and shade. Under a cloudy sky, most of the land gets darker.</p>
+      </div>
+    </article>
+
+    <article class="card" id="altitude-and-scale">
+      <div class="clip wide"><video src="videos/sky-cloud-altitude.mp4?v=7aa88bbe" poster="videos/sky-cloud-altitude.jpg?v=84ce57c3" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Altitude (Advanced)</h3>
+        <p>Sets how high the clouds are, in kilometres. High clouds look smaller and farther away. Very low clouds look large and blurry.</p>
+      </div>
+    </article>
+
+    <article class="card" id="cloud-scale">
+      <div class="clip wide"><video src="videos/sky-cloud-scale.mp4?v=b0a751ff" poster="videos/sky-cloud-scale.jpg?v=bcab4b8e" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Scale (Advanced)</h3>
+        <p>Makes the whole cloud layer bigger or smaller, together with its height. From the ground the clouds look the same, but their shadows on the land change.</p>
+        <p>Use a low value when one big shadow covers your whole scene. You then get patches of sun and shade. <a href="#cloud-shadows">Cloud Shadows</a> must be on.</p>
+        <div class="note"><strong>Is everything white, or are the clouds gone?</strong>
+        With a low value the clouds hang low, and a camera high up is inside or above them. Use a higher value or a lower camera.</div>
+      </div>
+    </article>
+
+    <article class="card" id="cloud-colour">
+      <div class="clip wide"><video src="videos/sky-cloud-color.mp4?v=fa7b8cde" poster="videos/sky-cloud-color.jpg?v=7a4823e9" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Color (Advanced)</h3>
+        <p>Gives the clouds a tint. A pale colour looks natural, a strong one is for a fantasy sky.</p>
+      </div>
+    </article>
+
+    <article class="card" id="formation-and-variation">
+      <div class="clip wide"><video src="videos/sky-cloud-shape.mp4?v=3a8af263" poster="videos/sky-cloud-shape.jpg?v=ef647b2a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Formation Size and Variation (Advanced)</h3>
+        <p><code>Formation Size</code> sets how big the clouds are. Low values give many small clouds, high values a few wide sheets.</p>
+        <p><code>Variation</code> makes the sky uneven, with clouds in one part and clear sky in another. <code>Variation Size</code> sets how big these parts are.</p>
+      </div>
+    </article>
+
+    <article class="card" id="cloud-edges">
+      <div class="clip wide"><video src="videos/sky-cloud-edges.mp4?v=84114374" poster="videos/sky-cloud-edges.jpg?v=994a962e" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Edge Detail and Minimum Detail (Advanced)</h3>
+        <p><code>Edge Detail</code> sets how ragged the clouds are. At 0 they are soft and round. High values break up the edges into small wisps.</p>
+        <p><code>Minimum Detail</code> also breaks up the inside of the clouds, until only small flakes are left.</p>
+      </div>
+    </article>
+
+    <article class="card" id="shape-change">
+      <div class="clip wide"><video src="videos/sky-cloud-change.mp4?v=722c2abb" poster="videos/sky-cloud-change.jpg?v=6df1b67e" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Shape Change (Advanced)</h3>
+        <p>Makes the clouds slowly change their shape while the animation plays.</p>
+        <div class="note"><strong>Do the clouds keep their shape?</strong>
+        Turn on <a href="#cloud-motion">Cloud Motion</a>, and set its <code>Speed</code> above 0.</div>
+      </div>
+    </article>
+
+    <article class="card" id="cloud-lighting">
+      <div class="clip wide"><video src="videos/sky-cloud-light.mp4?v=449e94ed" poster="videos/sky-cloud-light.jpg?v=5e264e0a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Lighting (Advanced)</h3>
+        <p><code>Inner Light</code> makes the clouds brighter, as if they glow from inside. <code>Inner Shadowing</code> darkens their thick parts.</p>
+        <p><code>Sky Light</code> brightens the sides that are in shade. <code>Self Shadow Distance</code> gives the clouds dark undersides. At low values they look flat.</p>
+      </div>
+    </article>
+
+    <article class="card" id="cloud-steps">
+      <div class="clip wide"><video src="videos/sky-cloud-quality.mp4?v=344aad0b" poster="videos/sky-cloud-quality.jpg?v=95699f95" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Cloud Steps (Advanced)</h3>
+        <p>Sets how smoothly the clouds are drawn. High values make them softer, but take many times longer.</p>
+        <p>Work with a low value, and raise it only for the final render.</p>
+      </div>
+    </article>
+
+    <article class="card" id="high-clouds">
+      <div class="clip wide"><video src="videos/sky-high-clouds.mp4?v=d12d2805" poster="videos/sky-high-clouds.jpg?v=020d738b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>High Clouds</h3>
+        <p>Adds thin clouds far above the others. They also work alone, for a sky that is nearly clear.</p>
+        <p><code>Texture</code> chooses between small ripples and small puffs. <code>Coverage</code> sets how much of the sky they fill, and <code>Thickness</code> how clearly you see them.</p>
+      </div>
+    </article>
+
+    <article class="card" id="high-clouds-speed">
+      <div class="clip wide"><video src="videos/sky-high-speed.mp4?v=b3da9c2d" poster="videos/sky-high-speed.jpg?v=e0cb4610" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>High Clouds: Speed and Offset (Advanced)</h3>
+        <p><code>Speed</code> moves the high clouds while the animation plays. They are far away, so they drift slowly. For a time-lapse, type a number above 100. <a href="#cloud-motion">Cloud Motion</a> must be on, and its <code>Direction</code> sets which way they go.</p>
+        <p><code>Offset</code> slides them the same way without playing the animation. Use it to put a nice part of them behind your scene.</p>
+      </div>
+    </article>
+
+    <article class="card" id="high-clouds-more">
+      <div class="clip wide"><video src="videos/sky-high-more.mp4?v=c973227b" poster="videos/sky-high-more.jpg?v=5316ad57" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>High Clouds: Glow (Advanced)</h3>
+        <p>Makes the high clouds brighter. At 0 they are thin and dark, high values make them white. You find it under <code>Shape</code>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="cloud-motion">
+      <div class="clip wide"><video src="videos/sky-cloud-motion.mp4?v=7bc8623f" poster="videos/sky-cloud-motion.jpg?v=089f195a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Cloud Motion</h3>
+        <p>Moves the clouds while the animation plays. <code>Speed</code> sets how fast they go, and <code>Direction</code> which way, in degrees.</p>
+        <p>The high clouds, the ground fog and the northern lights also need this switch to move.</p>
+      </div>
+    </article>
+
+    <article class="card" id="cloud-phase">
+      <div class="clip wide"><video src="videos/sky-cloud-phase.mp4?v=dac2de29" poster="videos/sky-cloud-phase.jpg?v=a2f7d7d5" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Phase (Advanced)</h3>
+        <p>Rearranges the clouds without playing the animation. Change it when a cloud covers the sun, or when you want a nicer sky behind your scene.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="atmosphere">
+  <div class="wrap">
+    <h2>Atmosphere</h2>
+    <p class="lead">Change the air: how hazy it is, its colours, and the fog.</p>
+
+    <article class="card" id="planet">
+      <div class="clip wide"><video src="videos/sky-planet.mp4?v=4c33f06f" poster="videos/sky-planet.jpg?v=fe56129e" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Planet</h3>
+        <p>Changes the sky to that of another world. <code>Mars</code> has a brown, dusty sky. <code>Moon</code> has no air, so the sky is black even by day and the shadows are hard.</p>
+      </div>
+    </article>
+
+    <article class="card" id="haze">
+      <div class="clip wide"><video src="videos/sky-atmosphere.mp4?v=ecc5392a" poster="videos/sky-atmosphere.jpg?v=cc0ad0b5" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Haze</h3>
+        <p>Fills the air with haze. The sky turns pale, and hills fade the farther away they are.</p>
+        <p>A little of it makes a scene look bigger. On Mars, this setting is called <code>Dust</code>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="ozone">
+      <div class="clip wide"><video src="videos/sky-ozone.mp4?v=07d4af54" poster="videos/sky-ozone.jpg?v=09c9220d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Ozone (Advanced)</h3>
+        <p>Changes the colour of the sky at dusk and dawn. High values make it deep blue. Without ozone, it turns grey and yellow.</p>
+        <p>By day, you hardly see a difference.</p>
+      </div>
+    </article>
+
+    <article class="card" id="white-balance-and-saturation">
+      <div class="clip wide"><video src="videos/sky-color.mp4?v=6fb840c7" poster="videos/sky-color.jpg?v=37a4eb03" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>White Balance and Saturation</h3>
+        <p><code>White Balance</code> makes the sky and its light warmer or colder. High values are more orange, low values more blue.</p>
+        <p><code>Saturation</code> sets how colourful the sky is. At 0 it is grey.</p>
+      </div>
+    </article>
+
+    <article class="card" id="sky-intensity">
+      <div class="clip wide"><video src="videos/sky-intensity.mp4?v=60839a15" poster="videos/sky-intensity.jpg?v=5c79df08" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Sky Intensity (Advanced)</h3>
+        <p>Sets how bright the sky is. The sky also lights your scene, so the places in shade get brighter or darker with it.</p>
+      </div>
+    </article>
+
+    <article class="card" id="sun-glare">
+      <div class="clip wide"><video src="videos/sky-glare.mp4?v=be588847" poster="videos/sky-glare.jpg?v=c4f5a768" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Sun Glare (Advanced)</h3>
+        <p>Adds a soft glow around the sun, like in a photo taken against the light. Set it to 0 for a clean, sharp sun.</p>
+      </div>
+    </article>
+
+    <article class="card" id="ground">
+      <div class="clip wide"><video src="videos/sky-ground.mp4?v=6a31c613" poster="videos/sky-ground.jpg?v=37ad140f" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Ground</h3>
+        <p>Sets the colour below the horizon, where your own ground ends. It also tints the sky and the light a little.</p>
+        <p>Choose a colour close to your ground, so its edge is hard to see.</p>
+      </div>
+    </article>
+
+    <article class="card" id="lower-horizon">
+      <div class="clip wide"><video src="videos/sky-horizon.mp4?v=100ad354" poster="videos/sky-horizon.jpg?v=9ff82d7d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Lower Horizon</h3>
+        <p>Moves the horizon of the sky down, in degrees. Use it when your ground ends early and you see an empty strip between its edge and the sky.</p>
+      </div>
+    </article>
+
+    <article class="card" id="fog-and-dust">
+      <div class="clip wide"><video src="videos/sky-fog.mp4?v=d6d3300e" poster="videos/sky-fog.jpg?v=897ead7f" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Fog and Dust</h3>
+        <p><code>Fog</code> hides the distance first, and more and more of the scene as you raise it. <code>Dust</code> does the same with dirty, darker air.</p>
+        <p>Both also cover the sky. For fog that stays on the ground, use <a href="#ground-fog">Ground Fog</a>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="height-fog">
+      <div class="clip wide"><video src="videos/sky-height-fog.mp4?v=a1dfd64c" poster="videos/sky-height-fog.jpg?v=83184e75" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Height Fog (Advanced)</h3>
+        <p>Keeps the fog near the ground, where it hides the distance. Turn it off to put the fog only in the sky, so far mountains stay clear.</p>
+        <p><code>Base Height</code> is the height of your ground, in metres. Set it if your scene is far above or below zero, for example on a mountain.</p>
+      </div>
+    </article>
+
+    <article class="card" id="ground-fog">
+      <div class="clip wide"><video src="videos/sky-ground-fog.mp4?v=36729f0a" poster="videos/sky-ground-fog.jpg?v=dcf10c35" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Ground Fog</h3>
+        <p>Lays a low blanket of fog over the land, like on a cold morning. Tall things stick out of it.</p>
+        <p><code>Height</code> sets how high it reaches, in metres. <code>Density</code> sets how thick it is.</p>
+      </div>
+    </article>
+
+    <article class="card" id="ground-fog-shape">
+      <div class="clip wide"><video src="videos/sky-ground-fog-shape.mp4?v=0f86cdfa" poster="videos/sky-ground-fog-shape.jpg?v=d79d0a40" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Ground Fog: Shape (Advanced)</h3>
+        <p><code>Softness</code> blurs the top of the fog. <code>Noise</code> makes the top uneven, with thick parts and gaps, and <code>Noise Size</code> sets how big these are, in metres.</p>
+        <p><code>Base Height</code> is where the fog starts. Set it to the height of your ground.</p>
+      </div>
+    </article>
+
+    <article class="card" id="ground-fog-drift">
+      <div class="clip wide"><video src="videos/sky-ground-fog-drift.mp4?v=4a19d4c6" poster="videos/sky-ground-fog-drift.jpg?v=a621deab" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Ground Fog: Drift (Advanced)</h3>
+        <p>Makes the ground fog move while the animation plays. It needs some <code>Noise</code>, because an even layer of fog looks the same everywhere.</p>
+        <p><a href="#cloud-motion">Cloud Motion</a> must be on.</p>
+      </div>
+    </article>
+
+    <article class="card" id="ground-fog-colour">
+      <div class="clip wide"><video src="videos/sky-ground-fog-color.mp4?v=d0dce99f" poster="videos/sky-ground-fog-color.jpg?v=0c8c5bb2" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Ground Fog: Color (Advanced)</h3>
+        <p>Gives the ground fog a colour. Use it for a warm mist at sunrise, or green fog over a swamp.</p>
+      </div>
+    </article>
+
+    <article class="card" id="ground-fog-weather">
+      <div class="clip wide"><video src="videos/sky-ground-fog-weather.mp4?v=464c31d0" poster="videos/sky-ground-fog-weather.jpg?v=94bcd419" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Ground Fog: Thicker in Fog and Dust (Advanced)</h3>
+        <p>Makes the ground fog thicker in bad weather, when <code>Dust</code> is above 0 or <code>Fog</code> above 3. Turn it off to set the ground fog on its own.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="night">
+  <div class="wrap">
+    <h2>Night Sky</h2>
+    <p class="lead">Light the night with the moon, stars, the Milky Way and northern lights.</p>
+
+    <article class="card" id="night-look">
+      <div class="clip wide"><video src="videos/sky-night-look.mp4?v=64247dd6" poster="videos/sky-night-look.jpg?v=872b9f20" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Night Look</h3>
+        <p>Turns the night blue, the way our eyes see it in moonlight. At 0 the land keeps its own colours, as in a photo.</p>
+      </div>
+    </article>
+
+    <article class="card" id="night-photo">
+      <div class="clip wide"><video src="videos/sky-night.mp4?v=353a53f3" poster="videos/sky-night.jpg?v=ecdc2ffe" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Night Photo</h3>
+        <p>Makes the stars and the Milky Way brighter, as in a night photo with a long exposure. The light on your scene stays the same.</p>
+        <p>At 0 you see hardly any stars.</p>
+      </div>
+    </article>
+
+    <article class="card" id="moon">
+      <div class="clip wide"><video src="videos/sky-moon.mp4?v=0bab3a68" poster="videos/sky-moon.jpg?v=e7c5ba5d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Moon</h3>
+        <p>Shows the moon and lights the night with it. <code>Size</code> makes it bigger. <code>Brightness</code> sets how much light it gives: with a weak moon, you see more stars.</p>
+        <p><code>Offset</code> moves the moon along the sky and changes its shape. At 0&deg; it is full. The closer to 180&deg;, the narrower it gets, most of all near sunset and sunrise.</p>
+        <div class="note"><strong>Do you see a <code>Sky Objects</code> checkbox?</strong>
+        It is off in some older files. Turn it on for the real moon, stars and planets.</div>
+      </div>
+    </article>
+
+    <article class="card" id="moon-manual-mode">
+      <div class="clip wide"><video src="videos/sky-moon-manual.mp4?v=ce2b0430" poster="videos/sky-moon-manual.jpg?v=b1104971" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Moon: Manual Mode</h3>
+        <p>Lets you place the moon yourself. <code>Horizontal</code> moves it around the scene, and <code>Vertical</code> sets how high it stands.</p>
+        <p>You can also drag the moon in the viewport, like the <a href="#drag-in-viewport">sun</a>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="moon-look">
+      <div class="clip wide"><video src="videos/sky-moon-look.mp4?v=a9944f69" poster="videos/sky-moon-look.jpg?v=b6a130be" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Moon: Earthshine, Tint and Face Rotation (Advanced)</h3>
+        <p><code>Earthshine</code> lights the dark part of the moon a little, so you see the whole disc of a crescent.</p>
+        <p><code>Tint</code> gives the moon a colour. <code>Face Rotation</code> turns the pattern on it, in degrees.</p>
+      </div>
+    </article>
+
+    <article class="card" id="stars">
+      <div class="clip wide"><video src="videos/sky-stars.mp4?v=091976fb" poster="videos/sky-stars.jpg?v=b769ae49" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Stars</h3>
+        <p>Shows the stars. <code>Brightness</code> makes them stand out, and lets you see more of the weak ones.</p>
+      </div>
+    </article>
+
+    <article class="card" id="lock-stars">
+      <div class="clip wide"><video src="videos/sky-stars-lock.mp4?v=ed789415" poster="videos/sky-stars-lock.jpg?v=4d9118c5" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Lock Stars</h3>
+        <p>Keeps the stars in place when you change the time. Use it when you like the sky behind your scene, but want light from another hour.</p>
+        <p><code>Lock Time</code> is the hour whose stars are kept. Change it to choose other stars.</p>
+      </div>
+    </article>
+
+    <article class="card" id="stars-look">
+      <div class="clip wide"><video src="videos/sky-stars-look.mp4?v=8f0259f5" poster="videos/sky-stars-look.jpg?v=b9de973e" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Stars: Colors, Glow and Size (Advanced)</h3>
+        <p><code>Colors</code> sets how colourful the stars are. <code>Bright Star Glow</code> adds a glow to the brightest ones, so constellations are easier to find.</p>
+        <p><code>Auto Size</code> picks a size that suits the size of your render. Turn it off to set <code>Size</code> yourself.</p>
+      </div>
+    </article>
+
+    <article class="card" id="milky-way">
+      <div class="clip wide"><video src="videos/sky-milky-way.mp4?v=ab479be6" poster="videos/sky-milky-way.jpg?v=677e660e" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Milky Way</h3>
+        <p>Shows the Milky Way. <code>Month</code> decides which part of it is up at night. From May to August, you see its bright middle.</p>
+        <p><code>Brightness</code> makes it stronger, and <code>Contrast</code> darkens the gaps in it.</p>
+      </div>
+    </article>
+
+    <article class="card" id="constellations">
+      <div class="clip wide"><video src="videos/sky-constellations.mp4?v=85111903" poster="videos/sky-constellations.jpg?v=2d1cf365" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Constellations</h3>
+        <p>Draws the lines of the constellations between the stars. Set their <code>Brightness</code>, <code>Width</code> and <code>Color</code>.</p>
+        <p><code>Stars</code> must be on.</p>
+      </div>
+    </article>
+
+    <article class="card" id="aurora">
+      <div class="clip wide"><video src="videos/sky-aurora.mp4?v=cf4f80d4" poster="videos/sky-aurora.jpg?v=9dbebce6" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Aurora</h3>
+        <p>Adds northern lights to the night. <code>Brightness</code> sets how strong they are.</p>
+        <div class="note"><strong>Do you see no northern lights?</strong>
+        They only show after dark, and thick clouds hide them.</div>
+      </div>
+    </article>
+
+    <article class="card" id="aurora-light">
+      <div class="clip wide"><video src="videos/sky-aurora-light.mp4?v=a650158a" poster="videos/sky-aurora-light.jpg?v=860e89a9" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Aurora: Light on the Scene (Advanced)</h3>
+        <p>Sets how much the northern lights light up your scene. At 0 they only glow in the sky.</p>
+      </div>
+    </article>
+
+    <article class="card" id="aurora-colours">
+      <div class="clip wide"><video src="videos/sky-aurora-color.mp4?v=29ee24fe" poster="videos/sky-aurora-color.jpg?v=3b606be1" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Aurora: Colors</h3>
+        <p>Sets the three colours that the northern lights are mixed from.</p>
+        <p><code>Colors by Height</code> replaces them with the colours of real northern lights: green at the bottom and red at the top.</p>
+      </div>
+    </article>
+
+    <article class="card" id="aurora-speed">
+      <div class="clip wide"><video src="videos/sky-aurora-motion.mp4?v=0e626952" poster="videos/sky-aurora-motion.jpg?v=a4ed7eab" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Aurora: Speed</h3>
+        <p>Makes the northern lights move while the animation plays. <a href="#cloud-motion">Cloud Motion</a> must be on.</p>
+      </div>
+    </article>
+
+    <article class="card" id="aurora-phase">
+      <div class="clip wide"><video src="videos/sky-aurora-phase.mp4?v=61de7211" poster="videos/sky-aurora-phase.jpg?v=aecc5abf" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Aurora: Phase and Shape Change (Advanced)</h3>
+        <p><code>Phase</code> shows other shapes, without playing the animation. Change it until you like the lights behind your scene.</p>
+        <p><code>Shape Change</code> sets how fast the shapes change while the animation plays. The <code>Speed</code> of the aurora must be above 0.</p>
+      </div>
+    </article>
+
+    <article class="card" id="aurora-shape">
+      <div class="clip wide"><video src="videos/sky-aurora-shape.mp4?v=70547827" poster="videos/sky-aurora-shape.jpg?v=c0e9aff3" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Aurora: Shape (Advanced)</h3>
+        <p><code>Scale</code> changes the size of the lights. Here, a higher number makes them smaller. <code>Curtain Height</code> sets how tall they are.</p>
+        <p><code>Sharpness</code> makes them thin and crisp. <code>Spread</code> sets how much of the sky they fill.</p>
+      </div>
+    </article>
+
+    <article class="card" id="position-on-the-sky">
+      <div class="clip wide"><video src="videos/sky-position.mp4?v=8ae817f0" poster="videos/sky-position.jpg?v=2df428f7" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Position on the Sky (Advanced)</h3>
+        <p><code>Latitude</code> is how far north or south on earth you are, from &minus;90&deg; to 90&deg;. It decides which stars you see and how the Milky Way stands in the sky.</p>
+        <p><code>Rotation Offset</code> turns the stars. 15&deg; shows them as they are one hour later.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="sun">
+  <div class="wrap">
+    <h2>Sun (Advanced)</h2>
+    <p class="lead">Change how the sun itself looks in the sky.</p>
+
+    <article class="card" id="sun-disc">
+      <div class="clip wide"><video src="videos/sky-sun.mp4?v=2be5c7c0" poster="videos/sky-sun.jpg?v=a4c7ef00" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Size and Brightness</h3>
+        <p><code>Size</code> makes the sun bigger. Use it for a fantasy sky, or for a sun low over the hills.</p>
+        <p><code>Brightness</code> sets how bright the disc is. It stays white until the value is nearly 0. The checkbox in the section's title hides the disc. The light on your scene stays the same with all of them.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="eclipse">
+  <div class="wrap">
+    <h2>Eclipse</h2>
+    <p class="lead">Let the moon cover the sun, or the shadow of the earth cover the moon.</p>
+
+    <article class="card" id="solar-eclipse">
+      <div class="clip wide"><video src="videos/sky-eclipse.mp4?v=32e2cabd" poster="videos/sky-eclipse.jpg?v=3fe602bc" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Solar Eclipse and Offset</h3>
+        <p>Puts the moon in front of the sun, so the day turns dark. The checkbox in the section's title turns it on.</p>
+        <p>With <code>X</code> and <code>Y</code>, you move the moon sideways and up. A part of the sun comes out, and the daylight returns.</p>
+        <div class="note"><strong>Are the settings greyed out?</strong>
+        Turn on the <a href="#moon">Moon</a> in Night Sky. An eclipse needs it.</div>
+      </div>
+    </article>
+
+    <article class="card" id="totality-light">
+      <div class="clip wide"><video src="videos/sky-eclipse-light.mp4?v=8f56b363" poster="videos/sky-eclipse-light.jpg?v=34fb6d55" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Totality Light</h3>
+        <p>Sets how much daylight is left when the sun is fully covered. At 0 it is almost night. The higher the value, the more light falls on the land.</p>
+      </div>
+    </article>
+
+    <article class="card" id="corona">
+      <div class="clip wide"><video src="videos/sky-corona.mp4?v=3026e7ed" poster="videos/sky-corona.jpg?v=2154bfcc" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Corona</h3>
+        <p>Changes the bright ring that you see around the covered sun. <code>Brightness</code> sets how strong it is, <code>Streamers</code> adds long rays, and <code>Extent</code> sets how far it reaches.</p>
+        <p>It needs the disc of the sun. If you hid it, turn it on again in the title of the <a href="#sun">Sun</a> section.</p>
+      </div>
+    </article>
+
+    <article class="card" id="lunar-eclipse">
+      <div class="clip wide"><video src="videos/sky-eclipse-lunar.mp4?v=757827f9" poster="videos/sky-eclipse-lunar.jpg?v=bec4fd2d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Lunar Eclipse</h3>
+        <p>Turns the moon dark red, wherever it stands in the night sky. <code>Eclipse Brightness</code> goes from nearly black to bright copper.</p>
+        <p>Raise <code>Offset</code> to let a part of the moon out of the shadow. <code>Ozone Fringe</code> (Advanced) adds a faint blue edge to the shadow.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="planets">
+  <div class="wrap">
+    <h2>Planets</h2>
+    <p class="lead">Put planets in the sky, for a night with Saturn or the view from another world.</p>
+
+    <article class="card" id="planet-list">
+      <div class="clip wide"><video src="videos/sky-planets.mp4?v=47fd16d4" poster="videos/sky-planets.jpg?v=8521e8e7" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Planet List and Type</h3>
+        <p>The <code>+</code> button adds a planet, and the <code>&minus;</code> button removes the selected one. Click the eye to hide a planet.</p>
+        <p>The <code>Type</code> menu turns the selected planet into another one. The settings below belong to the planet you select in the list.</p>
+        <div class="note"><strong>Can't you find the new planet?</strong>
+        Turn the view, or change its <code>Azimuth</code>. By day, planets are pale and hard to see.</div>
+      </div>
+    </article>
+
+    <article class="card" id="planet-place">
+      <div class="clip wide"><video src="videos/sky-planet-place.mp4?v=8454cb35" poster="videos/sky-planet-place.jpg?v=cdbb2d68" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Place</h3>
+        <p><code>Azimuth</code> moves the planet around the horizon, and <code>Elevation</code> up and down, both in degrees. <code>Size</code> is how big it looks, also in degrees. The real moon is about 0.5.</p>
+        <p><code>Glow</code> adds a soft light around all planets.</p>
+      </div>
+    </article>
+
+    <article class="card" id="planet-appearance">
+      <div class="clip wide"><video src="videos/sky-planet-look.mp4?v=39ffdd01" poster="videos/sky-planet-look.jpg?v=cdaa1eee" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Brightness and Night Side</h3>
+        <p><code>Brightness</code> sets how bright the planet is. <code>Night Side</code> lights its dark side a little, so you see the whole ball.</p>
+        <p>Both are under <code>Appearance</code>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="planet-tint">
+      <div class="clip wide"><video src="videos/sky-planet-color.mp4?v=44ba3d6d" poster="videos/sky-planet-color.jpg?v=347e9418" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Tint, Band Color and Bands (Advanced)</h3>
+        <p><code>Tint</code> colours the planet. A planet of the type <code>Banded</code> also has stripes: <code>Band Color</code> sets their colour, and <code>Bands</code> how many there are. Use it to make up your own planet.</p>
+      </div>
+    </article>
+
+    <article class="card" id="planet-atmosphere">
+      <div class="clip wide"><video src="videos/sky-planet-air.mp4?v=89ab8ccb" poster="videos/sky-planet-air.jpg?v=427500b6" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Atmosphere (Advanced)</h3>
+        <p>Adds a thin layer of air around the planet, brightest at its edge. Choose its colour, and set how strong it is with <code>Atmosphere Strength</code>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="planet-orientation">
+      <div class="clip wide"><video src="videos/sky-planet-turn.mp4?v=f97826ff" poster="videos/sky-planet-turn.jpg?v=575dac1c" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Orientation</h3>
+        <p><code>Tilt</code> leans the planet to the left or right. <code>Opening</code> tips it toward you, so its rings open up. <code>Spin</code> turns it to show another side.</p>
+      </div>
+    </article>
+
+    <article class="card" id="planet-rings">
+      <div class="clip wide"><video src="videos/sky-planet-rings.mp4?v=11eba0ec" poster="videos/sky-planet-rings.jpg?v=f3a6bf22" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Rings</h3>
+        <p>Gives any planet rings. <code>Inner</code> and <code>Outer</code> set where they start and end, where 1 is the edge of the planet.</p>
+        <p><code>Opacity</code> makes the rings more solid or more see-through, and <code>Color</code> tints them.</p>
+      </div>
+    </article>
+
+    <article class="card" id="ring-map">
+      <div class="clip wide"><video src="videos/sky-planet-bands.mp4?v=fb9fd37e" poster="videos/sky-planet-bands.jpg?v=1cbe28db" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Saturn's Ring Map and Ring Bands</h3>
+        <p><code>Saturn's Ring Map</code> gives the rings the pattern of the real ones. Turn it off for even stripes, and set how many there are with <code>Ring Bands</code>.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="flare">
+  <div class="wrap">
+    <h2>Lens Flare</h2>
+    <p class="lead">Add the streaks and spots of light that a camera shows when it looks at the sun.</p>
+
+    <article class="card" id="flare-style">
+      <div class="clip wide"><video src="videos/sky-flare.mp4?v=64134645" poster="videos/sky-flare.jpg?v=3b76789a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Style</h3>
+        <p>Turns on the flare with the checkbox in the section's title. The menu beside it chooses the style, such as <code>Anamorphic</code> for the long streaks of a film camera, or <code>Vintage</code> for an old lens.</p>
+        <div class="note"><strong>Is there no flare?</strong>
+        The sun must be in view. Its disc must be on too, in the title of the <a href="#sun">Sun</a> section.</div>
+      </div>
+    </article>
+
+    <article class="card" id="flare-strength">
+      <div class="clip wide"><video src="videos/sky-flare-strength.mp4?v=0b77642a" poster="videos/sky-flare-strength.jpg?v=87866c5c" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Strength and Streaks</h3>
+        <p><code>Strength</code> makes the whole flare stronger or weaker.</p>
+        <p><code>Streaks</code> (Advanced) changes only the rays around the sun, or the long line in <code>Anamorphic</code>. The styles <code>Soft Glow</code> and <code>Sun Rays</code> do not have this setting.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="sky-plane">
+  <div class="wrap">
+    <h2>Sky Plane</h2>
+    <p class="lead">Put a photo of a sky behind your scene. The ScatterFlow sky still lights it.</p>
+
+    <article class="card" id="sky-plane-add">
+      <div class="clip wide"><video src="videos/sky-plane.mp4?v=7267877d" poster="videos/sky-plane.jpg?v=c2a041be" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Add Sky and Browse</h3>
+        <p><code>Add Sky</code> uses the sky that is selected in the Asset Browser. <code>Browse</code> opens a picture from your computer. The two buttons look greyed out while the section is off, but you can click them. They turn it on.</p>
+        <p>The first picture is fitted to the camera. When you choose another one, it takes the same place and size.</p>
+      </div>
+    </article>
+
+    <article class="card" id="sky-plane-distance">
+      <div class="clip wide"><video src="videos/sky-plane-distance.mp4?v=34b1d5ce" poster="videos/sky-plane-distance.jpg?v=a749098c" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Distance</h3>
+        <p>Sets how far away the picture stands, in metres. It keeps its size in the view, but everything behind it disappears.</p>
+        <p>Keep it farther away than the last hill of your scene.</p>
+      </div>
+    </article>
+
+    <article class="card" id="sky-plane-size">
+      <div class="clip wide"><video src="videos/sky-plane-size.mp4?v=61fb53b4" poster="videos/sky-plane-size.jpg?v=370fdb9b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Size, Scale X and Scale Y</h3>
+        <p><code>Size</code> makes the picture bigger or smaller. <code>Scale X</code> stretches it sideways, and <code>Scale Y</code> upward. Its lower edge stays in place.</p>
+        <p>If you see its edges, make it bigger.</p>
+      </div>
+    </article>
+
+    <article class="card" id="sky-plane-position">
+      <div class="clip wide"><video src="videos/sky-plane-place.mp4?v=e83ed324" poster="videos/sky-plane-place.jpg?v=379d3066" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Horizontal, Height, Tilt and Roll</h3>
+        <p><code>Horizontal</code> moves the picture around you. <code>Height</code> raises its lower edge, and 0&deg; is on the horizon.</p>
+        <p><code>Tilt</code> leans the picture. Below 0&deg; its top comes toward you, so the clouds seem to pass overhead. <code>Roll</code> (Advanced) straightens a crooked horizon.</p>
+      </div>
+    </article>
+
+    <article class="card" id="fit-to-camera">
+      <div class="clip wide"><video src="videos/sky-plane-fit.mp4?v=2976eb8c" poster="videos/sky-plane-fit.jpg?v=8b63140e" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Fit to Camera</h3>
+        <p>Puts the picture in front of the scene's camera and makes it as wide as the view. Use it when you have moved the camera. <code>Height</code> stays as you set it.</p>
+      </div>
+    </article>
+
+    <article class="card" id="extend-clip-end">
+      <div class="clip wide"><video src="videos/sky-plane-clip.mp4?v=d6601718" poster="videos/sky-plane-clip.jpg?v=1dd0c5e9" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Extend Clip End</h3>
+        <p>Lets the camera see as far as the picture. The button only appears when the picture is too far away for the camera, with a warning above it.</p>
+        <p>Click it when the picture is missing in the camera view or in the render.</p>
+      </div>
+    </article>
+
+    <article class="card" id="sky-plane-look">
+      <div class="clip wide"><video src="videos/sky-plane-look.mp4?v=47099d63" poster="videos/sky-plane-look.jpg?v=5de8e430" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Brightness, Saturation and Fades</h3>
+        <p><code>Brightness</code> and <code>Saturation</code> (Advanced) match the picture to your scene.</p>
+        <p><code>Bottom Fade</code> blends its lower edge into the sky behind it, which hides houses and trees in a photo. <code>Edge Fade</code> softens the other edges.</p>
+      </div>
+    </article>
+
+    <article class="card" id="show-in-reflections">
+      <div class="clip wide"><video src="videos/sky-plane-mirror.mp4?v=c619a334" poster="videos/sky-plane-mirror.jpg?v=d90ba125" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Show in Reflections</h3>
+        <p>Shows the picture in water, glass and other shiny things. Without it, they mirror the ScatterFlow sky.</p>
+        <div class="note"><strong>Does nothing change?</strong>
+        With EEVEE, turn on <code>Raytracing</code> in Blender's Render properties. EEVEE then mirrors only the part of the picture that is in view.</div>
+        <div class="note"><strong>Does the picture turn pale?</strong>
+        The haze of the sky now lies over it. Turn off <a href="#height-fog">Height Fog</a>, or make the <code>Distance</code> smaller.</div>
+      </div>
+    </article>
+
+    <article class="card" id="follow-camera">
+      <div class="clip wide"><video src="videos/sky-plane-follow.mp4?v=adc30aac" poster="videos/sky-plane-follow.jpg?v=8cd25779" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Follow Camera (Advanced)</h3>
+        <p>Moves the picture along with the scene's camera, so it always looks equally far away. Turn it on for a camera that travels a long way.</p>
+      </div>
+    </article>
+
+    <article class="card" id="flip">
+      <div class="clip wide"><video src="videos/sky-plane-flip.mp4?v=316f709a" poster="videos/sky-plane-flip.jpg?v=eef7b3ef" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Flip (Advanced)</h3>
+        <p>Mirrors the picture from left to right. Use it to bring the bright side of the photo to the side of your sun.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="exposure">
+  <div class="wrap">
+    <h2>Light &amp; Exposure</h2>
+    <p class="lead">Make the picture brighter or darker, as you would with a camera.</p>
+
+    <article class="card" id="metering">
+      <div class="clip wide"><video src="videos/sky-metering.mp4?v=e763a9f5" poster="videos/sky-metering.jpg?v=29eb81b2" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Metering (Advanced)</h3>
+        <p>Chooses how the brightness is set. <code>Sky</code> uses only the sky, so the brightness stays the same when you turn the camera.</p>
+        <p><code>Camera</code> uses what the scene's camera sees. Sunsets and nights stay much darker.</p>
+      </div>
+    </article>
+
+    <article class="card" id="exposure-and-protect-sky">
+      <div class="clip wide"><video src="videos/sky-exposure.mp4?v=152eea87" poster="videos/sky-exposure.jpg?v=380af1b4" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Exposure and Protect Sky</h3>
+        <p><code>Exposure</code> makes the picture brighter or darker. Raise it by 1, and the land gets twice as bright.</p>
+        <p><code>Protect Sky</code> holds the sky back, so it keeps its colour while the land gets bright. Raise it when the sky turns white.</p>
+      </div>
+    </article>
+
+    <article class="card" id="auto-exposure">
+      <div class="clip wide"><video src="videos/sky-auto-exposure.mp4?v=642c7e9e" poster="videos/sky-auto-exposure.jpg?v=9a4b39be" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Auto Exposure and EV100</h3>
+        <p>Keeps the picture at a good brightness when the time or the weather changes. Turn it off to set the brightness yourself with <code>EV100</code>. Here, a higher number is darker.</p>
+        <p>About 15 suits a sunny day, 12 a cloudy one, and &minus;3 a night with moonlight. After sunset, 8 suits the sky and 5 the land.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="advanced">
+  <div class="wrap">
+    <h2>Advanced</h2>
+    <p class="lead">Choose at which moment the movement of the sky starts.</p>
+
+    <article class="card" id="animation-offset">
+      <div class="clip wide"><video src="videos/sky-offset.mp4?v=e1a59e24" poster="videos/sky-offset.jpg?v=7fa46a74" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Animation Offset (Advanced)</h3>
+        <p>Moves the clouds, the ground fog and the northern lights ahead by this many seconds, as if the animation had already played that long. Use it when the sky looks best later in the animation, but you want it like that from the first frame.</p>
+        <p>Only what has a <code>Speed</code> or <code>Drift</code> above 0 changes.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <section id="hdri">
   <div class="wrap">
     <h2>HDRI</h2>
-    <p class="lead">Light the scene with an HDRI instead of the sky.</p>
+    <p class="lead">Light the scene with a photo of a real place that shows the view all around it.</p>
 
-    <article class="card text" id="hdri-add">
+    <article class="card" id="hdri-add">
+      <div class="clip wide"><video src="videos/sky-hdri.mp4?v=24721462" poster="videos/sky-hdri.jpg?v=b9f4cb7a" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Using an HDRI</h3>
-        <p>Select an HDRI (a World asset) in the Asset Browser, then click the <code>Add HDRI</code> button in the HDRI tab. Online HDRIs are downloaded first.</p>
-        <p><code>Rotation</code>, <code>Horizon</code> and <code>Strength</code> turn and brighten its light. The <code>Background</code> buttons choose what you see behind the scene: the HDRI itself, or the ScatterFlow sky with its own clouds and time of day. The HDRI lights the scene either way.</p>
+        <h3>Add HDRI</h3>
+        <p>Uses the HDRI that is selected in the Asset Browser. Blender lists HDRIs there as worlds.</p>
+        <p>An HDRI from an online library is downloaded first. The <code>X</code> button beside the download stops the waiting.</p>
+        <div class="note"><strong>Do you want the ScatterFlow light back?</strong>
+        Click <code>Sky</code> at the top of the tab, and the HDRI is off.</div>
       </div>
     </article>
 
+    <article class="card" id="hdri-background">
+      <div class="clip wide"><video src="videos/sky-hdri-background.mp4?v=852c1269" poster="videos/sky-hdri-background.jpg?v=5c8c777d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Background</h3>
+        <p>Chooses what you see behind the scene: the picture itself, or the ScatterFlow sky. The HDRI lights the scene in both cases.</p>
+        <p>Use <code>Sky</code> when you like the light of an HDRI, but not the place it shows.</p>
+      </div>
+    </article>
+
+    <article class="card" id="hdri-light">
+      <div class="clip wide"><video src="videos/sky-hdri-light.mp4?v=1e6cf59f" poster="videos/sky-hdri-light.jpg?v=374ae4be" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Rotation and Strength</h3>
+        <p><code>Rotation</code> turns the picture around the scene, and its light and shadows turn with it. Turn it until the light comes from the side you want.</p>
+        <p><code>Strength</code> makes the picture and its light brighter or darker.</p>
+      </div>
+    </article>
+
+    <article class="card" id="hdri-lower-horizon">
+      <div class="clip wide"><video src="videos/sky-hdri-horizon.mp4?v=96028f0f" poster="videos/sky-hdri-horizon.jpg?v=d1dab393" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Lower Horizon</h3>
+        <p>Moves the picture down, in degrees. Use it to hide houses or trees of the photo behind your own ground, or to close a gap at the edge of your land.</p>
+      </div>
+    </article>
+
+    <article class="card" id="hdri-sky">
+      <div class="clip wide"><video src="videos/sky-hdri-sky.mp4?v=1bb2e77f" poster="videos/sky-hdri-sky.jpg?v=1aed1088" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Background Sky</h3>
+        <p>Sets the ScatterFlow sky behind the scene when <code>Background</code> is <code>Sky</code>. You find the most important settings here: the presets, the time, <code>Cloud Coverage</code>, <code>Fog</code> and <code>Lower Horizon</code>.</p>
+        <p>The light still comes from the HDRI, but it gets as bright or dark as the sky you set. With an evening sky, the land gets dark too.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <section id="paint">
   <div class="wrap">
     <h2>Light Paint</h2>
-    <p class="lead">Paint sunlight and shade straight onto your scene.</p>
+    <p class="lead">Paint sunlight and shade onto the scene, for example the shade of a tree that is not in the picture.</p>
 
     <article class="card" id="painting">
-      <div class="clip v53"><video src="videos/sky-paint.mp4" poster="videos/sky-paint.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/sky-paint.mp4?v=6430152b" poster="videos/sky-paint.jpg?v=0672a7df" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Painting light and shade</h3>
-        <p>Click the <code>Start Painting</code> button in the Light Paint tab, then pick a mode on the dials at the left of the viewport: <code>Light</code> paints sunbeams, <code>Shadow</code> paints shade, and <code>Pattern</code> stamps a pattern such as leaves or a window.</p>
-        <p>Drag over the ground to paint. The dials also set the brush's Radius, Strength and Softness. Hold Ctrl to erase. Press Esc or right-click to stop.</p>
-        <p>Painted shade keeps the soft light of the sky, so it looks like the shadow of something out of view. It shows in EEVEE and Cycles.</p>
+        <h3>Start Painting</h3>
+        <p>Starts painting in the viewport. Pick <code>Light</code>, <code>Shadow</code> or <code>Pattern</code> with the round buttons at the left, then drag over the scene. Click <code>Stop Painting</code> or press <code>Esc</code> to finish.</p>
+        <div class="note"><strong>Do you see no paint?</strong>
+        It changes the light of the sun and the moon, so one of them has to be above the horizon. If you used an HDRI, opening Light Paint switches it off.</div>
       </div>
     </article>
 
-    <article class="card text" id="light-shade">
+    <article class="card" id="paint-shortcuts">
+      <div class="clip wide"><video src="videos/sky-paint-keys.mp4?v=a5c4099f" poster="videos/sky-paint-keys.jpg?v=ae2c99d5" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Light & Shade</h3>
-        <p>The <code>Fill Shade</code>, <code>Fill Light</code> and <code>Clear</code> buttons fill or clear the whole painting. <code>Shadow Depth</code> and <code>Light Boost</code> set how dark the shade and how bright the light are, and can be changed after painting.</p>
+        <h3>Shortcuts</h3>
+        <p>The bar along the bottom of the viewport names the keys for the tool you picked. It fades under the mouse, so you can paint there too. If you do not see it, make the viewport larger.</p>
+        <p>Press <code>1</code>, <code>2</code> or <code>3</code> for <code>Light</code>, <code>Shadow</code> or <code>Pattern</code>. Hold <code>F</code> and move the mouse sideways to change the size of the brush, <code>Shift+F</code> for its strength, or <code>R</code> to turn a pattern.</p>
       </div>
     </article>
 
-    <article class="card text" id="pattern">
+    <article class="card" id="paint-light">
+      <div class="clip wide"><video src="videos/sky-paint-light.mp4?v=b78ef445" poster="videos/sky-paint-light.jpg?v=08e5f852" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Light</h3>
+        <p>Paints extra sunlight. In a dark place, such as painted shade, it brings the sun back. Use it for a sunbeam between trees, or to lead the eye to a house.</p>
+      </div>
+    </article>
+
+    <article class="card" id="paint-brush">
+      <div class="clip wide"><video src="videos/sky-paint-brush.mp4?v=86b29fa8" poster="videos/sky-paint-brush.jpg?v=a7110b55" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Radius, Strength and Softness</h3>
+        <p>Drag one of these round buttons left or right to change the brush. <code>Radius</code> is its size in metres, <code>Strength</code> how much one stroke paints, and <code>Softness</code> how blurry its edge is.</p>
+        <p>Double-click a button to reset it. With <code>Pen Pressure</code> on, a drawing pen paints more when you press harder.</p>
+      </div>
+    </article>
+
+    <article class="card" id="paint-erase">
+      <div class="clip wide"><video src="videos/sky-paint-erase.mp4?v=075e893a" poster="videos/sky-paint-erase.jpg?v=2b383bb7" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Erase</h3>
+        <p>Takes painted shade or light away. Where you painted light over shade, it removes only what the chosen brush paints. Pick <code>Light</code> to erase the light and keep the shade under it.</p>
+        <p>You can also hold <code>Ctrl</code> while you paint. <code>Ctrl+Z</code> takes back the last stroke.</p>
+      </div>
+    </article>
+
+    <article class="card" id="paint-pattern">
+      <div class="clip wide"><video src="videos/sky-paint-pattern.mp4?v=154a4b0d" poster="videos/sky-paint-pattern.jpg?v=3b1bd44e" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Pattern</h3>
-        <p>Choose the pattern the Pattern mode stamps, or click <code>Open Image</code> to use a picture of your own.</p>
+        <p>Stamps a pattern with every click, such as the shade of leaves or the light of a window. Choose the pattern <a href="#pattern">in the panel</a>.</p>
+        <p>Turn on <code>Auto Rotate</code> to give every stamp another direction, so the pattern does not repeat.</p>
       </div>
     </article>
 
+    <article class="card" id="paint-pattern-buttons">
+      <div class="clip wide"><video src="videos/sky-paint-pattern-dials.mp4?v=1151b393" poster="videos/sky-paint-pattern-dials.jpg?v=5dc082a3" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Rotation, Invert and Type</h3>
+        <p><code>Rotation</code> turns the pattern. <code>Invert</code> swaps the parts that are painted and the gaps between them.</p>
+        <p><code>Type</code> chooses what the pattern paints. <code>Shade</code> darkens the ground, and <code>Light</code> paints spots of sun.</p>
+      </div>
+    </article>
+
+    <article class="card" id="align-to-surface">
+      <div class="clip wide"><video src="videos/sky-paint-align.mp4?v=3d8e3bf3" poster="videos/sky-paint-align.jpg?v=2c8f0784" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Align to Surface</h3>
+        <p>Lays the brush flat on what is under it. Turn it on for walls and steep slopes, where a pattern looks stretched without it.</p>
+      </div>
+    </article>
+
+    <article class="card" id="light-shade">
+      <div class="clip wide"><video src="videos/sky-paint-fill.mp4?v=6d67f212" poster="videos/sky-paint-fill.jpg?v=01a99466" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Light &amp; Shade: Fill and Clear</h3>
+        <p><code>Fill Shade</code> puts the whole paint area in shade, and <code>Fill Light</code> puts it in extra sunlight. Fill first, then paint a few sunny spots.</p>
+        <p><code>Clear</code> removes all paint, after a question. To hide the paint for a moment, use the checkbox in the section's title.</p>
+      </div>
+    </article>
+
+    <article class="card" id="shadow-depth-and-light-boost">
+      <div class="clip wide"><video src="videos/sky-paint-depth.mp4?v=c626a216" poster="videos/sky-paint-depth.jpg?v=de0a3382" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Shadow Depth and Light Boost</h3>
+        <p><code>Shadow Depth</code> sets how dark the painted shade is. At 1 no sun reaches it, only the soft light of the sky.</p>
+        <p><code>Light Boost</code> sets how bright the painted light is. At 2 the sun is twice as strong there. Both change what you have already painted.</p>
+      </div>
+    </article>
+
+    <article class="card" id="edge-softness-and-light-color">
+      <div class="clip wide"><video src="videos/sky-paint-soft.mp4?v=439b3c42" poster="videos/sky-paint-soft.jpg?v=c7a83bd3" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Edge Softness and Light Color</h3>
+        <p><code>Edge Softness</code> blurs the edges of all your paint, in metres. Shade from something far away, like a tall tree, has soft edges.</p>
+        <p><code>Light Color</code> tints the painted light, for example warm orange for an evening.</p>
+      </div>
+    </article>
+
+    <article class="card" id="pattern">
+      <div class="clip wide"><video src="videos/sky-paint-picker.mp4?v=7a6b4055" poster="videos/sky-paint-picker.jpg?v=6a069eea" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Choose a Pattern</h3>
+        <p>The menu chooses the kind: <code>Basic</code>, <code>Foliage</code>, <code>Clouds</code> or <code>Caustics</code>, the light under moving water. Then click the picture to choose a pattern.</p>
+        <p><code>Open Image</code> uses your own picture. Its white parts paint, its black parts don't. A lower <code>Pattern Scale</code> makes the pattern finer.</p>
+      </div>
+    </article>
+
+    <article class="card" id="overlay">
+      <div class="clip wide"><video src="videos/sky-paint-overlay.mp4?v=56963bd6" poster="videos/sky-paint-overlay.jpg?v=68e707b6" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Overlay (Advanced)</h3>
+        <p><code>Show Overlay</code> colours your paint, blue for shade and yellow for light, so you find it again. The light in the scene stays the same.</p>
+        <p><code>Overlay Opacity</code> sets how strong the colours are.</p>
+      </div>
+    </article>
+
+    <article class="card" id="paint-area">
+      <div class="clip wide"><video src="videos/sky-paint-area.mp4?v=3b267b5e" poster="videos/sky-paint-area.jpg?v=219e6dea" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Paint Area (Advanced)</h3>
+        <p>Sets where you can paint. <code>Area Size</code> is its width in metres, and <code>X</code> and <code>Y</code> move it. <code>Fit Area to Scene</code> makes it as big as your scene.</p>
+        <p>In a large area, raise <code>Detail</code> to keep patterns sharp. <code>Ground Height</code> is the height of your ground. Turn <code>Paint on Surfaces</code> off if painting is slow: the brush then stays on the ground.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Recorded in ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

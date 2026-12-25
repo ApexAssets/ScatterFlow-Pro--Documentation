@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ivy | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Ivy in ScatterFlow Pro: Grow ivy and other climbing plants on walls, fences and columns">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,217 +93,680 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Ivy layers</div>
     <h1>Ivy</h1>
-    <p>Ivy that climbs walls, pillars and ruins</p>
+    <p>Grow ivy and other climbing plants on walls, fences and columns</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#add">Adding ivy</a>
-    <a href="#shape">Shape and look</a>
-    <a href="#animation">Growing over time</a>
-    <a href="#objects">Where ivy climbs</a>
-    <a href="#more">More</a>
+    <a href="#add">Add Ivy</a>
+    <a href="#tool">The Ivy Tool</a>
+    <a href="#full-screen">Full Screen</a>
+    <a href="#presets">Presets</a>
+    <a href="#growth">Growth</a>
+    <a href="#variation">Variation</a>
+    <a href="#leaves">Leaves</a>
+    <a href="#flowers">Flowers</a>
+    <a href="#climbing">Climbing</a>
+    <a href="#stems">Stems</a>
+    <a href="#animation">Animation</a>
+    <a href="#objects">Included &amp; Excluded Objects</a>
+    <a href="#more">Wind &amp; Convert</a>
   </div>
 </nav>
 
-<section id="intro">
-  <div class="wrap">
-    <p class="lead">Ivy is a kind of layer in the Scatter tab. Plant it with a click and it climbs the wall and the objects around it, hangs from edges and keeps clear of windows and doors. Presets set how it grows, and it can carry the leaves and flowers of other climbing plants.</p>
-    <div class="note"><strong>Needs the ScatterFlow build of Blender.</strong> Ivy comes from ScatterFlow's own build of Blender 5.3. In another Blender, Ivy is not in the <code>Mode</code> menu.</div>
-  </div>
-</section>
-
 <section id="add">
   <div class="wrap">
-    <h2>Adding ivy</h2>
-    <p class="lead">Ivy is a kind of layer. It grows on the object it is listed under.</p>
+    <h2>Add Ivy</h2>
+    <p class="lead">Ivy is a kind of layer in the Scatter tab. It has its own tool and its own settings.</p>
 
     <article class="card" id="ivy-layer">
-      <div class="clip v53"><video src="videos/iv-add.mp4" poster="videos/iv-add.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/iv-add.mp4?v=94dad63e" poster="videos/iv-add.jpg?v=00e0443a" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>An ivy layer</h3>
-        <p>Ivy lives in the Scatter tab, beside your scatter layers. Choose the wall or building as the <code>Emitter</code>, click the <code>+</code> button next to the list, then choose <code>Ivy</code> in the <code>Mode</code> menu of the new layer.</p>
-        <p>Select the ivy in the list to see its settings below it.</p>
+        <h3>Mode: Ivy</h3>
+        <p>Turns a layer into ivy. Choose the wall as <code>Emitter</code>, click <code>+</code> to add a layer, and pick <code>Ivy</code> in the <code>Mode</code> menu. The layer is empty until you plant something.</p>
+        <div class="note"><strong>Does it ask before it changes the mode?</strong>
+        The layer already has something in it, and changing the mode deletes that. Add a new layer for the ivy instead.</div>
+        <div class="note"><strong>Is Ivy missing from the menu?</strong>
+        Ivy needs the <a href="getting-started.html#install">ScatterFlow build of Blender</a>. In another Blender it is not in the list.</div>
       </div>
     </article>
 
-    <article class="card" id="plant">
-      <div class="clip v53"><video src="videos/iv-plant.mp4" poster="videos/iv-plant.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="advanced">
+      <div class="clip wide"><video src="videos/iv-advanced.mp4?v=0769b3de" poster="videos/iv-advanced.jpg?v=b2769593" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Planting ivy</h3>
-        <p>Click the <code>Enter Ivy Mode</code> button, then pick <code>Add</code> on the dials at the left of the viewport. Click on a wall to plant ivy there, or drag to plant a row. Each plant grows straight away and climbs the objects around it.</p>
-        <p>Click the <code>Stop</code> button when you are done.</p>
-        <p>The tool fills the whole window by default. The button next to <code>Enter Ivy Mode</code> turns that off.</p>
+        <h3>Advanced Settings</h3>
+        <p>Shows more settings in most sections. Click the small switch at the top right of the ScatterFlow panel, and click it again to hide them.</p>
+        <p>Settings with <b>(Advanced)</b> in their name on this page need it. The switch only shows or hides settings. It does not change your ivy.</p>
+        <div class="note"><strong>Does the panel say &ldquo;Ivy of an older version&rdquo;?</strong>
+        Click <code>Update</code> beside it. Your plants and settings stay as they are, and you get the new settings as well.</div>
       </div>
     </article>
-
-    <article class="card text" id="tools">
-      <div>
-        <h3>The ivy tools</h3>
-        <p><code>Add</code> plants ivy. <code>Edit</code> changes the settings of one ivy. <code>Move</code> and <code>Remove</code> move or delete plants and the areas kept free.</p>
-        <p>The two Exclude tools keep ivy off part of a wall: <code>Exclude: Cut Out</code> draws a rectangle, for a window or a sign, and the other Exclude tool paints the area by hand. New ivy also keeps away from windows and doors.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="swap">
-      <div>
-        <h3>Other climbing plants</h3>
-        <p>Ivy can carry the leaves and flowers of other climbers, such as clematis, jasmine or grape vine. Select a plant, leaves or flowers in the Asset Browser, then click the <code>Swap</code> button above the ivy's settings. Its label says what it will change: <code>Swap Preset</code>, <code>Swap Leaves</code> or <code>Swap Flowers</code>.</p>
-        <p>If a plant is selected when you enter the ivy mode, new plants grow with it. Ivy that is already planted keeps its look, so different climbers can grow side by side in one layer.</p>
-      </div>
-    </article>
-
   </div>
 </section>
 
-<section id="shape">
+<section id="tool">
   <div class="wrap">
-    <h2>Shape and look</h2>
-    <p class="lead">How the ivy grows and what it looks like.</p>
+    <h2>The Ivy Tool</h2>
+    <p class="lead">Plant ivy in the viewport, change it, and keep parts of the wall free.</p>
 
-    <article class="card" id="presets">
-      <div class="clip v53"><video src="videos/iv-presets.mp4" poster="videos/iv-presets.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="plant">
+      <div class="clip wide"><video src="videos/iv-plant.mp4?v=cd949fc2" poster="videos/iv-plant.jpg?v=e5c7e82d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Enter Ivy Mode and Add</h3>
+        <p>Starts the tool. Click <code>Add</code> on the left, then click the wall where a plant should grow. Hold <code>Ctrl</code> and click the foot of a plant to remove it.</p>
+        <p>A right click goes back to the list of tools, and <code>Esc</code> leaves. The keys <code>1</code> to <code>5</code> choose a tool too, counted from the top.</p>
+        <div class="note"><strong>Can it grow on more than one object?</strong>
+        Yes. Click any object to plant there. It joins the <a href="#included">Included Objects</a>.</div>
+      </div>
+    </article>
+
+    <article class="card" id="spacing">
+      <div class="clip wide"><video src="videos/iv-spacing.mp4?v=87e5f6bb" poster="videos/iv-spacing.jpg?v=cec02b31" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Spacing</h3>
+        <p>Sets the distance between the plants of a row. With <code>Add</code> open, drag along the foot of a wall to plant a whole row at once.</p>
+        <p>To change a round button with a number, drag it left or right, or turn the mouse wheel over it. Hold <code>Shift</code> for small steps. A double-click resets it.</p>
+      </div>
+    </article>
+
+    <article class="card" id="edit">
+      <div class="clip wide"><video src="videos/iv-edit.mp4?v=e4950992" poster="videos/iv-edit.jpg?v=9bceac93" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Edit</h3>
+        <p>Changes the ivy while you look at it, without the sidebar. The buttons are the most used settings from the sections below, such as <code>Length</code> and <code>Leaf Size</code>. <code>New Shape</code> gives every plant another shape.</p>
+        <p>If the layer has more than one ivy, click the one you want to change.</p>
+      </div>
+    </article>
+
+    <article class="card" id="move">
+      <div class="clip wide"><video src="videos/iv-move.mp4?v=d4ed1abf" poster="videos/iv-move.jpg?v=f28bda69" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Move</h3>
+        <p>Moves a plant to another place. Drag the round dot at its root, also onto another object. The plant grows again from there. <code>New Shape</code> gives the plant you moved last another shape.</p>
+        <p>You can also move <a href="#cut-out">cutouts</a> and painted areas. Press <code>X</code> over any of them to remove it.</p>
+      </div>
+    </article>
+
+    <article class="card" id="remove">
+      <div class="clip wide"><video src="videos/iv-remove.mp4?v=f7cbdd37" poster="videos/iv-remove.jpg?v=75e4e5c6" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Remove</h3>
+        <p>Removes plants with a round brush. Drag over the dots at their roots. Brushing over the leaves does nothing. The brush also removes cutouts and painted areas.</p>
+        <p><code>Radius</code> sets the size of the brush. You can also hold <code>F</code> and move the mouse.</p>
+      </div>
+    </article>
+
+    <article class="card" id="exclude">
+      <div class="clip wide"><video src="videos/iv-exclude.mp4?v=2a67caa1" poster="videos/iv-exclude.jpg?v=259dbb15" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Exclude</h3>
+        <p>Paints areas that stay free of ivy. Drag over the wall, and the ivy grows around the area. Hold <code>Ctrl</code> and drag to take an area away again.</p>
+        <p>The areas are only coloured while the tool is on. <code>Clear All</code> removes all painted areas and cutouts.</p>
+      </div>
+    </article>
+
+    <article class="card" id="cut-out">
+      <div class="clip wide"><video src="videos/iv-cutout.mp4?v=32321a3e" poster="videos/iv-cutout.jpg?v=aec69a6a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Cut Out</h3>
+        <p>Keeps a rectangle free for a window, a door or a sign. Turn it on under <code>Exclude</code>, then drag from corner to corner. Drag inside it to move it, or a white dot to resize or turn it. The red button removes it.</p>
+        <p><code>Margin</code> leaves extra space around it. Press <code>Ctrl+C</code> over it and <code>Ctrl+V</code> at the next window to use it again.</p>
+        <div class="note"><strong>What is the yellow handle for?</strong>
+        You see it from the side. It sets how far in front of the wall the space stays free.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="full-screen">
+  <div class="wrap">
+    <h2>Full Screen</h2>
+    <p class="lead">Plant with the whole window, and choose other plants while you work.</p>
+
+    <article class="card" id="other-plants">
+      <div class="clip wide"><video src="videos/iv-assets.mp4?v=07e43ff0" poster="videos/iv-assets.jpg?v=47c37208" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Assets button</h3>
+        <p>Opens the asset browser, to plant more than ivy. Click a plant, then click the wall. The plants you already have keep their look. The new one starts with the same settings, such as <code>Length</code> and <code>Size</code>.</p>
+        <p>The button is in the bar at the top, which you see while the tool fills the whole window. The small button beside <code>Enter Ivy Mode</code> turns that on and off.</p>
+        <div class="note"><strong>Do you want to change the plants you already have?</strong>
+        Click the new plant, then the <code>Swap</code> button at the bottom of the browser.</div>
+      </div>
+    </article>
+
+    <article class="card" id="objects-button">
+      <div class="clip wide"><video src="videos/iv-objects.mp4?v=b2dcbebf" poster="videos/iv-objects.jpg?v=816cd4f3" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Objects button</h3>
+        <p>Chooses what the ivy climbs on and what it keeps away from. Open it in the bar at the top, hold <code>Alt</code> and click an object, then click the <code>+</code> of <code>Grow On</code> or <code>Keep Away From</code>.</p>
+        <p>These are the same lists as <a href="#included">Included Objects</a> and <a href="#excluded">Excluded Objects</a> in the sidebar. The rest of the bar is explained under <a href="manual.html#full-screen">The Painting Screen</a>.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="presets">
+  <div class="wrap">
+    <h2>Look and Presets</h2>
+    <p class="lead">Start from a ready-made look, then change it in the sections below.</p>
+
+    <article class="card" id="swap">
+      <div class="clip wide"><video src="videos/iv-swap.mp4?v=df63a582" poster="videos/iv-swap.jpg?v=6d71417b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Swap</h3>
+        <p>Gives the ivy the leaves or flowers of another plant. Select them in Blender's Asset Browser, then click the button. Its name tells you what will change: <code>Swap Preset</code>, <code>Swap Leaves</code> or <code>Swap Flowers</code>.</p>
+        <div class="note"><strong>Is the button grey?</strong>
+        Nothing is selected in the Asset Browser. Click a plant, leaves or flowers there first.</div>
+      </div>
+    </article>
+
+    <article class="card" id="preset-buttons">
+      <div class="clip wide"><video src="videos/iv-presets.mp4?v=24a10c84" poster="videos/iv-presets.jpg?v=0a935aa0" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Presets</h3>
-        <ul class="facts"><li><b>Presets</b> Natural, Dense Wall, Hanging, Sparse, Wild, Overgrown, Lattice, Weathered</li></ul>
-        <p>The buttons in the <code>Presets</code> section set how the ivy grows in one click. Start with one, then adjust the sections below.</p>
-        <p>A preset keeps the leaves and flowers you chose.</p>
+        <p>Sets how the ivy grows with one click, from a neat <code>Dense Wall</code> to a <code>Weathered</code> plant with bare stems. Use <code>Hanging</code> for ledges and roofs, and <code>Lattice</code> for fences and wires.</p>
+        <p>A preset replaces most settings of the sections below. The <code>Length</code>, the <code>Size</code> and the plant you chose stay.</p>
       </div>
     </article>
+  </div>
+</section>
 
-    <article class="card" id="growth">
-      <div class="clip v53"><video src="videos/iv-growth.mp4" poster="videos/iv-growth.jpg" muted loop playsinline preload="none"></video></div>
+<section id="growth">
+  <div class="wrap">
+    <h2>Growth</h2>
+    <p class="lead">How far the plants grow and how bushy they are.</p>
+
+    <article class="card" id="length">
+      <div class="clip wide"><video src="videos/iv-growth.mp4?v=6bc75c4c" poster="videos/iv-growth.jpg?v=0ffb61c1" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Growth</h3>
-        <p>The <code>Length</code> slider sets how far the shoots grow, and so how much of the wall the ivy covers. <code>Size</code> scales the whole ivy, with its leaves and stems.</p>
-        <p><code>Branching</code> is how often new shoots split off. <code>Thickness</code> lets old ivy build up a thick layer on the wall. <code>Seed</code> gives the plants a new random shape.</p>
+        <h3>Length</h3>
+        <p>Sets how far the shoots grow, and so how much of the wall the ivy covers. This is the first setting to change when a plant is too small or too large.</p>
+        <p>Long shoots take longer to update. Keep the value low while you try other settings.</p>
       </div>
     </article>
 
-    <article class="card text" id="variation">
+    <article class="card" id="size">
+      <div class="clip wide"><video src="videos/iv-size.mp4?v=7e6b268c" poster="videos/iv-size.jpg?v=d0d37db4" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Variation</h3>
-        <p><code>Patches</code> leaves parts of the wall thin or bare. <code>Bare Stems</code> strips the leaves from the old stems near the ground, and <code>Dry Leaves</code> turns some leaves brown. Together they make ivy look old and neglected.</p>
+        <h3>Size</h3>
+        <p>Scales the whole ivy: stems, leaves and the distance the shoots grow. Use it to fit the plant to your building.</p>
+        <p>For larger leaves on the same plant, use <a href="#leaf-size">Size</a> in the Leaves section.</p>
       </div>
     </article>
 
-    <article class="card" id="leaves">
-      <div class="clip v53"><video src="videos/iv-leaves.mp4" poster="videos/iv-leaves.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="branching">
+      <div class="clip wide"><video src="videos/iv-branching.mp4?v=31c53618" poster="videos/iv-branching.jpg?v=0eeddbd1" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Leaves</h3>
-        <p><code>Size</code> and <code>Density</code> set how big the leaves are and how many grow. <code>Size Random</code> makes them differ in size, and <code>Angle</code> sets how far they hang down.</p>
-        <p>The <code>Autumn</code> slider turns the leaves red and yellow. It works on the ivy's own leaves, not on leaves from other plants.</p>
-        <p>Turn on the <code>Simple Leaves</code> checkbox if the viewport gets slow. It draws flat leaves in the viewport only; renders keep the full leaves.</p>
+        <h3>Branching</h3>
+        <p>Sets how often a shoot starts a new one. Low values give a few long stems. High values fill the wall with leaves.</p>
+        <p>A small change makes a big difference, so go up slowly.</p>
       </div>
     </article>
 
-    <article class="card" id="flowers">
-      <div class="clip v53"><video src="videos/iv-flowers.mp4" poster="videos/iv-flowers.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="thickness">
+      <div class="clip wide"><video src="videos/iv-thickness.mp4?v=a7fd61c6" poster="videos/iv-thickness.jpg?v=f5e249e4" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Flowers</h3>
-        <p>Flowers need a plant that has them, from the Asset Browser with the <code>Swap</code> button. Until then this section shows "No flowers".</p>
-        <p><code>Density</code> sets how many flowers grow, <code>Size</code> how big they are and <code>Angle</code> which way they face.</p>
+        <h3>Thickness</h3>
+        <p>Lets the ivy grow out from the wall, up to this distance. Raise it for old ivy with many layers of stems and leaves, which looks full from the side too.</p>
+        <p>At 0, the ivy stays flat on the surface.</p>
       </div>
     </article>
 
-    <article class="card" id="climbing">
-      <div class="clip v53"><video src="videos/iv-climbing.mp4" poster="videos/iv-climbing.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="lumps">
+      <div class="clip wide"><video src="videos/iv-lumps.mp4?v=3248343a" poster="videos/iv-lumps.jpg?v=ebe7b6ea" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Climbing</h3>
-        <p><code>Cling</code> is how tightly the shoots hold on to the wall. <code>Upward</code> is how straight they climb: low values spread the ivy sideways, high values send it up.</p>
-        <p><code>Hang</code> is how far shoots grow out into the air before they stop. Raise it for long curtains that hang from the top of a wall. <code>Reach</code> is how far away a shoot notices another surface and grows toward it.</p>
+        <h3>Lumps and Lump Size (Advanced)</h3>
+        <p><code>Lumps</code> makes thick ivy uneven. At 0 it is equally thick everywhere. Higher values form mounds, with thin places in between.</p>
+        <p><code>Lump Size</code> sets the distance from one mound to the next. Both only work when <a href="#thickness">Thickness</a> is above 0.</p>
       </div>
     </article>
 
-    <article class="card text" id="stems">
+    <article class="card" id="shoots">
+      <div class="clip wide"><video src="videos/iv-shoots.mp4?v=2b095443" poster="videos/iv-shoots.jpg?v=5ee83c9a" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Stems</h3>
-        <p>The <code>Thickness</code> of the stems. With Advanced on, you can also give them a material of your own.</p>
+        <h3>Shoots / Step (Advanced)</h3>
+        <p>Limits how many new shoots a plant can start at the same time. Raise it when the ivy stays thin although <a href="#branching">Branching</a> is high.</p>
       </div>
     </article>
 
+    <article class="card" id="plants-per-root">
+      <div class="clip wide"><video src="videos/iv-plants.mp4?v=57afa7b6" poster="videos/iv-plants.jpg?v=c188e665" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Plants / Root (Advanced)</h3>
+        <p>Grows several plants from every place you clicked. Use it for a full bush from one spot, without planting more.</p>
+      </div>
+    </article>
+
+    <article class="card" id="seed">
+      <div class="clip wide"><video src="videos/iv-seed.mp4?v=2710cb24" poster="videos/iv-seed.jpg?v=d1e17d2e" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Seed</h3>
+        <p>Gives every plant another shape with the same settings. Try a few numbers until you like the way the stems run.</p>
+        <p>For one plant only, use <code>New Shape</code> in the <a href="#move">Move</a> tool.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="variation">
+  <div class="wrap">
+    <h2>Variation</h2>
+    <p class="lead">Make the ivy less even, as if it had grown there for years.</p>
+
+    <article class="card" id="patches">
+      <div class="clip wide"><video src="videos/iv-patches.mp4?v=c0311e33" poster="videos/iv-patches.jpg?v=a181d5a8" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Patches</h3>
+        <p>Leaves parts of the wall thin or bare. Higher values open more gaps.</p>
+        <p><code>Patch Size</code> sets how large the gaps are. You find it with the <a href="#advanced">Advanced settings</a> on.</p>
+      </div>
+    </article>
+
+    <article class="card" id="bare-stems">
+      <div class="clip wide"><video src="videos/iv-bare.mp4?v=48079741" poster="videos/iv-bare.jpg?v=f59217e8" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Bare Stems</h3>
+        <p>Takes the leaves off the old stems, from the ground up. The young shoots at the top keep theirs. Use it for old ivy with thick stems at the foot of the wall.</p>
+      </div>
+    </article>
+
+    <article class="card" id="dry-leaves">
+      <div class="clip wide"><video src="videos/iv-dry.mp4?v=097eb822" poster="videos/iv-dry.jpg?v=3fa2f3d1" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Dry Leaves</h3>
+        <p>Turns some of the leaves brown and curled. A little makes the plant look natural, a lot makes it look old and neglected.</p>
+        <p>It works with every plant. The dry leaves are made from the ones you use.</p>
+      </div>
+    </article>
+
+    <article class="card" id="dry-leaf-models">
+      <div class="clip wide"><video src="videos/iv-own-dry.mp4?v=00fa06b3" poster="videos/iv-own-dry.jpg?v=c8256878" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Dry Leaf Models (Advanced)</h3>
+        <p>Uses your own models for the dry leaves. Put them in a collection and choose it in the field. Click the <code>×</code> in the field to go back to the leaves that are made for you.</p>
+        <p>Raise <a href="#dry-leaves">Dry Leaves</a> to see them.</p>
+      </div>
+    </article>
+
+    <article class="card" id="length-variation">
+      <div class="clip wide"><video src="videos/iv-length-random.mp4?v=a9265743" poster="videos/iv-length-random.jpg?v=a2b7cb8d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Length (Advanced)</h3>
+        <p>Keeps some of the plants shorter than others. Use it for a long row, so that the top does not end in a straight line.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="leaves">
+  <div class="wrap">
+    <h2>Leaves</h2>
+    <p class="lead">The number, the size and the angle of the leaves.</p>
+
+    <article class="card" id="own-leaves">
+      <div class="clip wide"><video src="videos/iv-own-leaves.mp4?v=9e3f170e" poster="videos/iv-own-leaves.jpg?v=b0dd9878" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Leaves (Advanced)</h3>
+        <p>Grows the ivy with your own leaves. Put one or more leaf models in a collection and choose it in the field. Click the <code>×</code> to get the ivy leaves back.</p>
+        <div class="note"><strong>Do your leaves point the wrong way?</strong>
+        The stalk has to be at the origin of the model, with the leaf along the Y axis and its upper side towards Z. Apply the rotation with <code>Ctrl+A</code>.</div>
+      </div>
+    </article>
+
+    <article class="card" id="leaf-size">
+      <div class="clip wide"><video src="videos/iv-leaves.mp4?v=3982f2c1" poster="videos/iv-leaves.jpg?v=3222b9ba" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Size</h3>
+        <p>Makes the leaves larger or smaller. The stems stay where they are, so large leaves are a quick way to cover more of the wall.</p>
+      </div>
+    </article>
+
+    <article class="card" id="size-random">
+      <div class="clip wide"><video src="videos/iv-leaf-size-random.mp4?v=14a287c2" poster="videos/iv-leaf-size-random.jpg?v=fdde6390" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Size Random</h3>
+        <p>Mixes small and large leaves, so the plant looks less even. Raise it when the leaves next to each other are all the same size.</p>
+      </div>
+    </article>
+
+    <article class="card" id="leaf-density">
+      <div class="clip wide"><video src="videos/iv-leaf-density.mp4?v=a64e19cb" poster="videos/iv-leaf-density.jpg?v=71e7ad5d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Density</h3>
+        <p>Sets how many leaves the stems carry, from bare stems to a closed cover.</p>
+        <p>Fewer leaves also make a large ivy easier to work with.</p>
+      </div>
+    </article>
+
+    <article class="card" id="leaves-per-step">
+      <div class="clip wide"><video src="videos/iv-leaf-step.mp4?v=8d359ea1" poster="videos/iv-leaf-step.jpg?v=783015e4" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Leaves / Step (Advanced)</h3>
+        <p>Puts more leaves in one place on the stem. Raise it for tufts of leaves, or when the ivy is still too thin with <a href="#leaf-density">Density</a> at its highest value.</p>
+      </div>
+    </article>
+
+    <article class="card" id="leaf-offset">
+      <div class="clip wide"><video src="videos/iv-leaf-offset.mp4?v=5e6f868b" poster="videos/iv-leaf-offset.jpg?v=b7f4c60f" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Offset (Advanced)</h3>
+        <p>Sets the length of the leaf stalks. Low values keep the leaves close to the stem. High values hold them away from it, and the ivy looks loose.</p>
+      </div>
+    </article>
+
+    <article class="card" id="leaf-angle">
+      <div class="clip wide"><video src="videos/iv-leaf-angle.mp4?v=700e72a4" poster="videos/iv-leaf-angle.jpg?v=42902acc" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Angle</h3>
+        <p>Sets how far the leaves hang down. At 0 they stick out from the wall, at 90 they hang flat in front of it and hide more of the stems.</p>
+      </div>
+    </article>
+
+    <article class="card" id="leaf-random">
+      <div class="clip wide"><video src="videos/iv-leaf-random.mp4?v=54721d09" poster="videos/iv-leaf-random.jpg?v=242ee716" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Angle Random and Roll Random (Advanced)</h3>
+        <p><code>Angle Random</code> tilts every leaf a little differently. <code>Roll Random</code> turns the leaves around their stalks.</p>
+        <p>Raise them when the leaves look too neat, as if they were combed.</p>
+      </div>
+    </article>
+
+    <article class="card" id="simple-leaves">
+      <div class="clip wide"><video src="videos/iv-simple.mp4?v=3878f959" poster="videos/iv-simple.jpg?v=40630575" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Simple Leaves</h3>
+        <p>Shows flat leaves with only a few faces in the viewport, which makes a large ivy faster to work with. You mostly notice the difference up close.</p>
+        <p>Renders and <a href="#convert">Convert Ivy</a> always use the full leaves.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="flowers">
+  <div class="wrap">
+    <h2>Flowers</h2>
+    <p class="lead">The flowers of the plant you chose, or your own. Without flowers, these settings are grey.</p>
+
+    <article class="card" id="own-flowers">
+      <div class="clip wide"><video src="videos/iv-own-flowers.mp4?v=12a10730" poster="videos/iv-own-flowers.jpg?v=933385d1" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Flowers (Advanced)</h3>
+        <p>Adds flowers, berries or fruit. Put the models in a collection and choose it in the field. Click the <code>×</code> to remove the flowers.</p>
+        <div class="note"><strong>Do the flowers lie on their side?</strong>
+        A flower model has to look up along the Z axis, with the end of its stem at the origin.</div>
+      </div>
+    </article>
+
+    <article class="card" id="flower-density">
+      <div class="clip wide"><video src="videos/iv-flowers.mp4?v=480387b9" poster="videos/iv-flowers.jpg?v=d6de5991" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Density</h3>
+        <p>Sets how many flowers there are, from a few to a wall in full bloom. Plants from the asset browser bring their own flowers, if they have any.</p>
+      </div>
+    </article>
+
+    <article class="card" id="flower-size">
+      <div class="clip wide"><video src="videos/iv-flower-size.mp4?v=113a837d" poster="videos/iv-flower-size.jpg?v=92e84948" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Size</h3>
+        <p>Makes the flowers larger or smaller, without changing the leaves. Raise it when the flowers are hard to see from where your camera stands.</p>
+      </div>
+    </article>
+
+    <article class="card" id="flower-angle">
+      <div class="clip wide"><video src="videos/iv-flower-angle.mp4?v=83136c47" poster="videos/iv-flower-angle.jpg?v=1ac6b76e" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Angle</h3>
+        <p>Sets where the flowers look. At 90&deg; they look straight out of the wall, at 0&deg; up to the sky.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="climbing">
+  <div class="wrap">
+    <h2>Climbing</h2>
+    <p class="lead">How the shoots find their way over the wall, and what happens where it ends.</p>
+
+    <article class="card" id="cling">
+      <div class="clip wide"><video src="videos/iv-climbing.mp4?v=2f6c204c" poster="videos/iv-climbing.jpg?v=165cecbe" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Cling</h3>
+        <p>Sets how tightly the shoots hold on to the surface. With a low value they come loose, fall and stop early. With a high value they stay flat on the wall.</p>
+        <p>Raise it when the ivy does not get far up.</p>
+      </div>
+    </article>
+
+    <article class="card" id="upward">
+      <div class="clip wide"><video src="videos/iv-upward.mp4?v=ff6125cd" poster="videos/iv-upward.jpg?v=ee6285c7" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Upward</h3>
+        <p>Pulls the shoots up. With a low value the ivy spreads along the ground, with a high value it climbs straight to the top.</p>
+      </div>
+    </article>
+
+    <article class="card" id="hang">
+      <div class="clip wide"><video src="videos/iv-hang.mp4?v=bf3e8a0f" poster="videos/iv-hang.jpg?v=854ba0db" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Hang</h3>
+        <p>Sets how far the shoots grow through the air when they leave a surface. High values make long curtains under a roof, a balcony or a bridge.</p>
+        <p>At 0, nothing hangs over an edge.</p>
+      </div>
+    </article>
+
+    <article class="card" id="wildness">
+      <div class="clip wide"><video src="videos/iv-wildness.mp4?v=43efe138" poster="videos/iv-wildness.jpg?v=7361c16c" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Wildness (Advanced)</h3>
+        <p>Sets how much the shoots change direction. Low values give straight, tidy stems. High values make them wander, and the ivy does not get as high.</p>
+      </div>
+    </article>
+
+    <article class="card" id="gravity">
+      <div class="clip wide"><video src="videos/iv-gravity.mp4?v=74d219e2" poster="videos/iv-gravity.jpg?v=5da72a9a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Gravity (Advanced)</h3>
+        <p>Pulls down what grows in the air. With a low value the shoots stick out, with a high value they hang straight down.</p>
+        <p>A high value also keeps the ivy from getting far up a wall. Lower it when your plants stay too short.</p>
+      </div>
+    </article>
+
+    <article class="card" id="reach">
+      <div class="clip wide"><video src="videos/iv-reach.mp4?v=875f9b41" poster="videos/iv-reach.jpg?v=9195f740" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Reach</h3>
+        <p>Sets how far away a shoot notices a surface it can climb. Raise it to let the ivy cross a gap, for example from one post to the next.</p>
+        <p>With a very low value the shoots lose the wall and stay short.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="stems">
+  <div class="wrap">
+    <h2>Stems</h2>
+    <p class="lead">The wood under the leaves.</p>
+
+    <article class="card" id="stem-thickness">
+      <div class="clip wide"><video src="videos/iv-stems.mp4?v=4a7d861b" poster="videos/iv-stems.jpg?v=e5cd4674" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Thickness</h3>
+        <p>Makes the stems thicker or thinner. The oldest part of the plant is always the thickest, and the tips stay thin.</p>
+      </div>
+    </article>
+
+    <article class="card" id="stem-material">
+      <div class="clip wide"><video src="videos/iv-material.mp4?v=232014ce" poster="videos/iv-material.jpg?v=47e7d588" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Material (Advanced)</h3>
+        <p>Gives the stems another material, for example a lighter or a darker bark. Click the field and choose one from your file.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <section id="animation">
   <div class="wrap">
-    <h2>Growing over time</h2>
-    <p class="lead">Let the ivy grow in front of the camera.</p>
+    <h2>Animation</h2>
+    <p class="lead">Let the ivy grow, in the viewport while you plant or in your video.</p>
 
-    <article class="card" id="progress">
-      <div class="clip v53"><video src="videos/iv-animation.mp4" poster="videos/iv-animation.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="watch">
+      <div class="clip wide"><video src="videos/iv-watch.mp4?v=ec8bd0f8" poster="videos/iv-watch.jpg?v=59a88bc9" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Animation</h3>
-        <p>The <code>Progress</code> slider sets how far the ivy has grown, from nothing at 0 to fully grown at 1. Keyframe it to render the ivy growing over the wall.</p>
-        <p>The <code>Style</code> menu sets how the leaves open as the ivy grows.</p>
-        <p>Turn on the checkbox in the <code>Animation</code> header to watch new plants grow while you plant them. <code>Speed</code> sets how fast they grow.</p>
+        <h3>Animation checkbox</h3>
+        <p>Lets you watch new plants grow after you click. The checkbox is in the title of the section. Turn it off to see the finished plant at once.</p>
+        <div class="note"><strong>Do you want to see the growth in a render?</strong>
+        The checkbox only works in the viewport. Animate <a href="#progress">Progress</a> instead.</div>
       </div>
     </article>
 
+    <article class="card" id="style">
+      <div class="clip wide"><video src="videos/iv-style.mp4?v=8a5f2d1c" poster="videos/iv-style.jpg?v=e8dce5e7" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Style</h3>
+        <p>Chooses how the leaves open. With <code>Fern</code> they roll out, and with <code>Spring</code> they pop open and swing.</p>
+        <p>You see it while the ivy grows. The finished plant is the same in every style.</p>
+      </div>
+    </article>
+
+    <article class="card" id="progress">
+      <div class="clip wide"><video src="videos/iv-animation.mp4?v=4ee33e1b" poster="videos/iv-animation.jpg?v=cf90226b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Progress</h3>
+        <p>Shows the ivy at any moment between the seed and the finished plant. This is the setting to animate for a video.</p>
+        <p>Go to the first frame, set it to 0 and press <code>I</code> with the mouse over the field. Go to the last frame, set it to 1 and press <code>I</code> again.</p>
+      </div>
+    </article>
+
+    <article class="card" id="speed">
+      <div class="clip wide"><video src="videos/iv-speed.mp4?v=62633b13" poster="videos/iv-speed.jpg?v=bee4d1aa" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Speed</h3>
+        <p>Sets how fast new plants grow in the viewport while the <a href="#watch">Animation checkbox</a> is on. It does not change the finished plant, and it does not change a video.</p>
+        <p>In a video, the distance between your two keyframes of <a href="#progress">Progress</a> sets the speed.</p>
+      </div>
+    </article>
+
+    <article class="card" id="unfold">
+      <div class="clip wide"><video src="videos/iv-unfold.mp4?v=07a3e955" poster="videos/iv-unfold.jpg?v=9ee53289" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Unfold (Advanced)</h3>
+        <p>Sets how long a leaf takes to open. With a low value the leaves pop open right behind the tip. With a high value they open slowly, and many are half open at the same time.</p>
+      </div>
+    </article>
+
+    <article class="card" id="bounce">
+      <div class="clip wide"><video src="videos/iv-bounce.mp4?v=8d1f6838" poster="videos/iv-bounce.jpg?v=c24cf242" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Bounce (Advanced)</h3>
+        <p>Makes the leaves swing before they come to rest. You see it best with the <code>Spring</code> <a href="#style">Style</a>. High values suit a playful look, low values a natural one.</p>
+      </div>
+    </article>
+
+    <article class="card" id="leaf-delay">
+      <div class="clip wide"><video src="videos/iv-leaf-delay.mp4?v=4990b08d" poster="videos/iv-leaf-delay.jpg?v=84aca07f" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Leaf Delay (Advanced)</h3>
+        <p>Lets the leaves come later than the stems. With a high value, bare shoots climb the wall first and turn green afterwards.</p>
+      </div>
+    </article>
+
+    <article class="card" id="flower-delay">
+      <div class="clip wide"><video src="videos/iv-flower-delay.mp4?v=9a7d9c9e" poster="videos/iv-flower-delay.jpg?v=dae650fd" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Flower Delay (Advanced)</h3>
+        <p>Lets the flowers open later than the shoots they grow on. Raise it, and the ivy turns green first and blooms at the end.</p>
+      </div>
+    </article>
+
+    <article class="card" id="stem-thicken">
+      <div class="clip wide"><video src="videos/iv-thicken.mp4?v=e62f812f" poster="videos/iv-thicken.jpg?v=6f25416b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Stem Thicken (Advanced)</h3>
+        <p>Sets how long a stem takes to reach its full thickness. With a high value, thin shoots cover the wall first and turn into wood later.</p>
+      </div>
+    </article>
+
+    <article class="card" id="tip-curl">
+      <div class="clip wide"><video src="videos/iv-curl.mp4?v=1161c685" poster="videos/iv-curl.jpg?v=4d2a4bcd" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Tip Curl (Advanced)</h3>
+        <p>Bends the growing tips away from the wall, as if they were looking for something to hold. Finished shoots lie flat again.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <section id="objects">
   <div class="wrap">
-    <h2>Where ivy climbs</h2>
-    <p class="lead">Choose which objects the ivy grows on and which it avoids.</p>
+    <h2>Included and Excluded Objects</h2>
+    <p class="lead">What the ivy climbs on, and what it leaves alone.</p>
 
-    <article class="card text" id="included">
+    <article class="card" id="included">
+      <div class="clip wide"><video src="videos/iv-included.mp4?v=1c9250b5" poster="videos/iv-included.jpg?v=9e9be534" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Included Objects</h3>
-        <p>The objects the ivy climbs on. Objects close to a new plant are added for you.</p>
-        <p>To add more, select them in the viewport, or collections in the Outliner, and click the button under the list. Its label says what it adds, such as <code>Add Object</code> or <code>Add Collection</code>. The X on a row takes it out again.</p>
+        <p>Lists the objects the ivy can climb on. Select objects in the viewport, or a collection in the Outliner, and click the button under the list. The <code>×</code> in a row takes an object out again, and the small triangle shows what is in a collection.</p>
+        <p>Objects near a new plant join the list by themselves.</p>
       </div>
     </article>
 
-    <article class="card text" id="excluded">
+    <article class="card" id="auto-include">
+      <div class="clip wide"><video src="videos/iv-include-radius.mp4?v=6d4aa2df" poster="videos/iv-include-radius.jpg?v=d0dcc758" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Auto Include (Advanced)</h3>
+        <p>Sets how close an object must be to a new plant to join the list by itself. Lower it when the ivy climbs on things it should leave alone.</p>
+        <p>It works at the moment you plant. Plants and lists you already have do not change.</p>
+      </div>
+    </article>
+
+    <article class="card" id="excluded">
+      <div class="clip wide"><video src="videos/iv-excluded.mp4?v=3faead82" poster="videos/iv-excluded.jpg?v=41fd0e6f" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Excluded Objects</h3>
-        <p>Objects the ivy keeps away from, such as a lamp, a sign or a window. Add them the same way as Included Objects.</p>
+        <p>Keeps the ivy away from objects, such as a sign or a lamp. Add them in the same way as Included Objects.</p>
+        <p>When you add an ivy layer, objects near the wall with &ldquo;window&rdquo;, &ldquo;door&rdquo; or &ldquo;glass&rdquo; in their name go on this list by themselves. Parts of the wall whose material has such a name stay free too.</p>
+        <div class="note"><strong>Does a click with the Add tool plant nothing?</strong>
+        The object you clicked is in this list. Take it out with the <code>×</code>.</div>
       </div>
     </article>
-
   </div>
 </section>
 
 <section id="more">
   <div class="wrap">
-    <h2>More</h2>
+    <h2>Wind and Convert Ivy</h2>
+    <p class="lead">Move the ivy in the wind, or turn it into normal objects.</p>
 
-    <article class="card text" id="advanced">
-      <div>
-        <h3>More settings</h3>
-        <p>The Advanced switch at the top right of the ScatterFlow panel shows more settings in every section, such as the gravity on hanging shoots, the shape of thick ivy and the timing of the growth animation.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="wind">
+    <article class="card" id="wind">
+      <div class="clip wide"><video src="videos/iv-wind.mp4?v=546e3faa" poster="videos/iv-wind.jpg?v=2ac82a20" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Ivy in the wind</h3>
-        <p>Ivy has a row in the <a href="wind.html">Wind tab</a>. Vines on a wall stay on it while their leaves flutter, and what hangs free sways.</p>
+        <p>Click the <code>+</code> beside the ivy in the <code>Scatter Layers</code> list of the <a href="wind.html">Wind</a> tab. Leaves flutter and hanging shoots sway. Stems on a wall stay where they are.</p>
+        <p>The row then has the amount of wind and the <code>Stiffness</code> of the plant. The gear opens <code>Branch Sway</code> and <code>Leaf Flutter</code>. See <a href="wind.html#layers">Scatter Layers</a> on the Wind page.</p>
       </div>
     </article>
 
-    <article class="card text" id="convert">
+    <article class="card" id="convert">
+      <div class="clip wide"><video src="videos/iv-convert.mp4?v=99dce02b" poster="videos/iv-convert.jpg?v=7795c359" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Convert Ivy</h3>
-        <p>The <code>Convert Ivy</code> button in the Export section turns the ivy into one mesh or into separate objects. The ivy then leaves the list.</p>
+        <p>Turns the ivy into normal Blender objects, to edit or export it. The button is in the <code>Export</code> section, at the bottom of the Scatter tab. Choose <code>One Mesh</code> or <code>Objects</code>, then click <code>Convert</code>.</p>
+        <p>The ivy is then no longer a layer, so you cannot change its settings. <code>Ctrl+Z</code> brings it back.</p>
       </div>
     </article>
-
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Recorded in ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

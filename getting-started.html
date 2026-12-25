@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Installation and preferences | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Installation and preferences in ScatterFlow Pro: Install ScatterFlow and its plants, and set up the add-on">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,86 +93,122 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Getting started</div>
     <h1>Installation and preferences</h1>
-    <p>Install ScatterFlow, add its content library, and configure the defaults for new layers</p>
+    <p>Install ScatterFlow and its plants, and set up the add-on</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#install">Install the add-on</a>
-    <a href="#content">Install the content pack</a>
-    <a href="#biomes">Install the biomes</a>
-    <a href="#preferences">Preferences</a>
+    <a href="#install">Install</a>
+    <a href="#asset-libraries">Asset Libraries</a>
+    <a href="#biomes">Biomes</a>
+    <a href="#defaults">New layers</a>
+    <a href="#settings">Settings</a>
+    <a href="#update">Update</a>
   </div>
 </nav>
 
-<section id="intro">
-  <div class="wrap">
-    <p class="lead">Install the add-on first, then the content pack, then the biomes. Everything is set up in Blender's Preferences.</p>
-  </div>
-</section>
-
 <section id="install">
   <div class="wrap">
-    <h2>Install the add-on</h2>
+    <h2>Install ScatterFlow</h2>
+    <p class="lead">Install the parts one after another. After that, ScatterFlow is ready to use.</p>
+
+    <article class="card text" id="what-to-install">
+      <div>
+        <h3>What to install, and in which order</h3>
+        <ol>
+        <li><a href="#blender-build">ScatterFlow's Blender</a>: <code>ScatterFlow-Blender-5.3.0-windows-x64.zip</code></li>
+        <li><a href="#install-from-disk">The add-on</a>: <code>ScatterFlow_Pro Addon 5.3_V3.0.2.zip</code></li>
+        <li><a href="#install-asset-libraries">The content pack</a> with the plants and textures: <code>ScatterFlow_Pro_ContentPack.part1.rar</code> and <code>ScatterFlow_Pro_ContentPack.part2.rar</code></li>
+        <li>Partner packs, if you own them: <a href="partner-botaniq.html">botaniq</a>, <a href="partner-dynamic-pine.html">Dynamic Pine</a> or <a href="partner-gscatter.html">GScatter</a></li>
+        <li><a href="#install-biome-packs">The biomes</a>: <code>ScatterFlow_ProBiomes_V3.flow</code></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="card text" id="blender-build">
+      <div>
+        <h3>ScatterFlow's Blender</h3>
+        <p>Unpack <code>ScatterFlow-Blender-5.3.0-windows-x64.zip</code> into any folder and start <code>blender.exe</code> in it. It does not replace the Blender you already have.</p>
+        <p>Wind, sky, water, ivy and Nano need this Blender, which is made for Windows. So does dropping plants straight onto a layer. Everything else also works in Blender 5.2 or newer.</p>
+        <div class="note"><strong>Does it say &ldquo;Windows protected your PC&rdquo;?</strong>
+        Click <code>More info</code>, then <code>Run anyway</code>. Windows asks this only the first time.</div>
+      </div>
+    </article>
 
     <article class="card" id="install-from-disk">
-      <div class="clip win"><video src="videos/install-addon.mp4" poster="videos/install-addon.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/install-addon.mp4?v=7bac2e8d" poster="videos/install-addon.jpg?v=135e6579" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Install from Disk</h3>
-        <p>In Preferences, open the <code>Get Extensions</code> page and choose <code>Install from Disk</code> from the arrow menu in its top-right corner. Pick the .zip file you downloaded.</p>
-        <p>Once it is installed, ScatterFlow is in the 3D viewport's sidebar. Press <code>N</code> to open it.</p>
-        <p>Installing a new version replaces the old one. Your settings and scenes are kept.</p>
-        <div class="note"><strong>Requires Blender 5.2 or newer.</strong>
-        Wind, Sky, Water, Ivy and ScatterFlow Nano need the ScatterFlow build of Blender: extract it anywhere and start blender.exe. It is in beta, so keep backups of your files. If Windows blocks it the first time, choose More info, then Run anyway.</div>
+        <h3>The add-on</h3>
+        <p>Adds ScatterFlow to Blender. Open <code>Edit &gt; Preferences</code> and click <code>Get Extensions</code>. Click the arrow at the top right, then <code>Install from Disk</code>.</p>
+        <p>Choose <code>ScatterFlow_Pro Addon 5.3_V3.0.2.zip</code>. Leave it as a zip, do not unpack it.</p>
+      </div>
+    </article>
+
+    <article class="card" id="open-scatterflow">
+      <div class="clip wide"><video src="videos/open-scatterflow.mp4?v=7f86a2fa" poster="videos/open-scatterflow.jpg?v=b4ab0b06" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Open ScatterFlow</h3>
+        <p>Move the mouse over the scene and press <code>N</code>, or click the small arrow at the right edge. Then click the <code>ScatterFlow Professional</code> tab. All tools are in here.</p>
+      </div>
+    </article>
+
+    <article class="card" id="open-preferences">
+      <div class="clip wide"><video src="videos/open-preferences.mp4?v=8b0b7c32" poster="videos/open-preferences.jpg?v=1f874f89" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Open the preferences</h3>
+        <p>Go to <code>Edit &gt; Preferences &gt; Add-ons</code> and search for ScatterFlow. Click the arrow in front of its name.</p>
+        <p>This is where you install plants and biomes, and where you change the settings on the rest of this page.</p>
       </div>
     </article>
   </div>
 </section>
 
-<section id="content">
+<section id="asset-libraries">
   <div class="wrap">
-    <h2>Install the content pack</h2>
-    <p class="lead">The content pack contains the models and textures that ScatterFlow uses.</p>
+    <h2>Asset Libraries</h2>
+    <p class="lead">Tell ScatterFlow where your plants, models and textures are. Biomes are made from them.</p>
 
-    <article class="card" id="asset-libraries">
-      <div class="clip win"><video src="videos/install-assets.mp4" poster="videos/install-assets.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="add-asset-library">
+      <div class="clip wide"><video src="videos/library-add.mp4?v=5a12ae91" poster="videos/library-add.jpg?v=a2e3435c" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Asset Libraries</h3>
-        <p>Asset libraries are the folders ScatterFlow loads its models from.</p>
-        <p>Click the <code>Add asset library</code> button and pick a folder for the content pack. Then click the <code>Install asset libraries</code> button and choose the content pack.</p>
-        <div class="note"><strong>Needs 7-Zip or WinRAR.</strong>
-        The content pack is a .rar archive, which Blender cannot open on its own. If you have neither program, install 7-Zip (free) first.</div>
+        <h3>Add asset library</h3>
+        <p>Adds a folder for your models and textures. Click <code>Add asset library</code>, open the folder with a double click, then click the blue button.</p>
+        <p>For the content pack, use an empty folder on a drive with at least 6 GB of free space.</p>
+        <div class="note"><strong>Is the content pack already on your computer?</strong>
+        Add the folder that has <code>ScatterFlow_ProAssets</code> in it. You do not need to install it again.</div>
       </div>
     </article>
 
-    <article class="card text" id="managing-asset-libraries">
+    <article class="card" id="install-asset-libraries">
+      <div class="clip wide"><video src="videos/install-assets.mp4?v=34c45320" poster="videos/install-assets.jpg?v=193252dd" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Managing asset libraries</h3>
-        <p>Other asset libraries are added the same way. If a library is already installed on your computer, just add its folder.</p>
-        <p>Removing a library from the list does not delete its files.</p>
-        <p>Each asset library also shows up in Blender's Asset Browser automatically; see <a href="content-pack.html#library">The library in the Asset Browser</a>.</p>
+        <h3>Install asset libraries</h3>
+        <p>Puts the content pack into one of your libraries. Choose the library in <code>Install into</code>, click <code>Install asset libraries</code>, and choose <code>ScatterFlow_Pro_ContentPack.part1.rar</code>. Keep both parts in the same folder.</p>
+        <p>This can take a while. The bottom of the window tells you when it is done. See what is in it on the <a href="content-pack.html">content pack</a> page.</p>
+        <div class="note"><strong>Does it say &ldquo;Extracting multi-part .rar archives needs 7-Zip&rdquo;?</strong>
+        Install 7-Zip or WinRAR, then try again. 7-Zip is free.</div>
+        <div class="note"><strong>Does it say &ldquo;A part may be missing or damaged&rdquo;?</strong>
+        Check that both parts are in the same folder. If they are, download them again.</div>
       </div>
     </article>
 
-    <article class="card text" id="content-install-problems">
+    <article class="card" id="name-and-folder">
+      <div class="clip wide"><video src="videos/library-name.mp4?v=71a215a8" poster="videos/library-name.jpg?v=39f73f77" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>When the content does not install</h3>
-        <p><b>A part of the archive is missing.</b> Keep both parts of the content pack in the same folder.</p>
-        <p><b>The archive could not be extracted.</b> A download is probably incomplete. Download it again.</p>
-        <p><b>Not enough disk space.</b> The installed content pack needs about 6 GB.</p>
-        <p><b>“This is a biome pack.”</b> Install it from the <a href="#biomes">Biomes</a> section instead.</p>
-        <p>Running the install again repairs an incomplete install.</p>
+        <h3>Name and Folder</h3>
+        <p>Changes the name of a library, or where it is. Blender's Asset Browser uses the same name.</p>
+        <p>If you move the files to another place on your computer, choose the new place in <code>Folder</code>.</p>
       </div>
     </article>
 
-    <article class="card text" id="update-content">
+    <article class="card" id="remove-a-library">
+      <div class="clip wide"><video src="videos/library-remove.mp4?v=23a9bef1" poster="videos/library-remove.jpg?v=ba42d995" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Updating the content pack</h3>
-        <p>The installer does not overwrite files that are already there. Delete the installed <code>ScatterFlow_ProAssets</code> folder first, then install the new content pack. Move any files of your own out of it before you delete it.</p>
-        <p>Update the ScatterFlow biome pack at the same time. With only one of the two updated, some biomes get the wrong plant sizes.</p>
+        <h3>Remove a library</h3>
+        <p>Takes a library out of this list and out of Blender's Asset Browser. Click the bin at the end of its row.</p>
+        <p>The files stay on your computer, so you can add the folder again later.</p>
       </div>
     </article>
   </div>
@@ -179,72 +216,157 @@
 
 <section id="biomes">
   <div class="wrap">
-    <h2>Install the biomes</h2>
-    <p class="lead">Biomes are ready-made scatter setups. They use the models from the content pack, so install that first.</p>
+    <h2>Biomes</h2>
+    <p class="lead">Install landscapes that are ready to use, such as forests and meadows.</p>
 
-    <article class="card" id="biome-install-location">
-      <div class="clip win"><video src="videos/install-biomes.mp4" poster="videos/install-biomes.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="biomes-folder">
+      <div class="clip wide"><video src="videos/biome-folder.mp4?v=8aecc843" poster="videos/biome-folder.jpg?v=f1495728" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Biomes</h3>
-        <p>Choose a folder for your biomes with the folder button in the Biomes section. Then click the <code>Install biome packs</code> button and choose the biome pack. The biomes then appear in the <a href="biomes.html">Biome Browser</a>.</p>
-        <p>The icon next to the folder shows whether your biomes have everything they need. If it shows a warning, hover over it to see what is missing.</p>
-        <div class="note"><strong>Updating a biome pack.</strong>
-        The installer does not overwrite existing files. To update a pack, delete its folder first, then install the new version.</div>
+        <h3>Biomes folder</h3>
+        <p>Sets where your biomes are kept. You have to choose it before you can install any. Click the folder button in the <code>Biomes</code> box, open a folder with a double click, then click the blue button.</p>
+        <p>The red warning beside it is normal. It stays until you install biomes in this folder.</p>
       </div>
     </article>
 
-    <article class="card text" id="biome-install-problems">
+    <article class="card" id="install-biome-packs">
+      <div class="clip wide"><video src="videos/install-biomes.mp4?v=0ab1b36f" poster="videos/install-biomes.jpg?v=dcde5ccb" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>When the biomes do not appear</h3>
-        <p><b>The icon shows a warning.</b> Hover over it to see which asset library is missing, then add it under <a href="#content">Asset Libraries</a>.</p>
-        <p><b>“This is an asset library.”</b> Install it from the Asset Libraries section instead.</p>
-        <p><b>The Biome Browser is empty.</b> Make sure the biome folder is the one you installed into, then refresh the browser.</p>
-        <p>For GScatter environments and your own biomes, see <a href="biomes.html#install">Installing biome packs</a>.</p>
+        <h3>Install biome packs</h3>
+        <p>Adds a pack to the <a href="biomes.html">Biome Browser</a>. Click <code>Install biome packs</code> and choose <code>ScatterFlow_ProBiomes_V3.flow</code>. Its 31 biomes use the plants of the content pack, so install that too.</p>
+        <p>The biomes for botaniq and Dynamic Pine are installed the same way. Install the <a href="partners.html">partner's own pack</a> first.</p>
+      </div>
+    </article>
+
+    <article class="card" id="biome-status">
+      <div class="clip wide"><video src="videos/biome-status.mp4?v=f9571452" poster="videos/biome-status.jpg?v=8a91d9cf" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Check mark or warning</h3>
+        <p>Shows if your biomes have all the plants they need. Hold the mouse over the icon to read what is missing. After you have fixed it, click the icon to check again.</p>
+        <div class="note"><strong>Does it say &ldquo;Missing asset libraries&rdquo;?</strong>
+        Add or install the library it names under <a href="#asset-libraries">Asset Libraries</a>. <code>ScatterFlow assets</code> means the content pack. If the library is already in the list, choose its main folder and not one inside it.</div>
       </div>
     </article>
   </div>
 </section>
 
-<section id="preferences">
+<section id="defaults">
   <div class="wrap">
-    <h2>Preferences</h2>
-    <p class="lead">The rest of the preferences are in the <code>Settings</code> panel. Click its header to expand it.</p>
+    <h2>Defaults for new layers</h2>
+    <p class="lead">Set how every new layer starts, so you do not have to change each one yourself.</p>
 
-    <article class="card" id="defaults">
-      <div class="clip win"><video src="videos/preferences.mp4" poster="videos/preferences.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="density-and-scale">
+      <div class="clip wide"><video src="videos/default-values.mp4?v=6fd96622" poster="videos/default-values.jpg?v=42b1a980" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Defaults</h3>
-        <ul class="facts"><li><b>Density</b> 1</li><li><b>Scale</b> 1</li><li><b>Random Scale</b> on</li><li><b>Random Rotation</b> on</li><li><b>Align to Surface</b> off</li><li><b>Bounding Box</b> off</li></ul>
-        <p>These set how new scatter layers start: their <a href="scatter-setup.html#scattering">Density</a> and <a href="scale-rotation.html#scale">Scale</a>, and which features are turned on. Existing layers are not affected.</p>
-        <p>Turn on <code>Bounding Box</code> to show new layers as boxes in the viewport, which keeps heavy scenes fast. See <a href="optimization.html#mesh">Optimized Mesh</a>.</p>
-        <p>If Blender does not save preferences automatically, click the <code>Save Preferences</code> button in the lower-left corner.</p>
+        <h3>Density and Scale</h3>
+        <p>Sets how many instances a new layer has, and how big they are. Lower <code>Density</code> if you mostly scatter trees. Raise it if you mostly scatter grass.</p>
+        <p>These settings are under <code>Settings &gt; Defaults</code>. They do not change the layers you already have.</p>
       </div>
     </article>
 
-    <article class="card text" id="scene-detection-experimental">
+    <article class="card" id="random-and-align">
+      <div class="clip wide"><video src="videos/default-toggles.mp4?v=0fce2c8c" poster="videos/default-toggles.jpg?v=1171ccd4" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Random Scale, Random Rotation and Align to Surface</h3>
+        <p>Turns these settings on in every new layer. Random Scale gives instances different sizes. Random Rotation turns each one in a different direction. Align to Surface tilts them with the ground.</p>
+        <p>You can change them later for each layer, under <a href="scale-rotation.html">Scale and Rotation</a>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="bounding-box">
+      <div class="clip wide"><video src="videos/default-box.mp4?v=6dc96936" poster="videos/default-box.jpg?v=010217ba" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Bounding Box</h3>
+        <p>Shows the instances of every new layer as boxes, so Blender stays fast with detailed plants. Renders still show the real plants.</p>
+        <p>To see the real plants of a layer again, turn off its <a href="optimization.html#optimized-mesh">Optimized Mesh</a>.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="settings">
+  <div class="wrap">
+    <h2>Settings</h2>
+    <p class="lead">Connect a game engine, choose a place for Megascans, and find errors.</p>
+
+    <article class="card" id="export-megascans-and-debug-logging">
+      <div class="clip wide"><video src="videos/settings-export.mp4?v=7eec6d2d" poster="videos/settings-export.jpg?v=54049095" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Export</h3>
+        <p>Sets up the <a href="export.html">Export</a> to a game engine. Click <code>Settings &gt; Export</code>, then <code>Unreal</code> or <code>Godot</code>. Each has its own address and folders.</p>
+        <ul>
+        <li><code>Link URL</code>: the address shown by the plugin in your engine.</li>
+        <li><code>Content Folder</code>: where everything arrives in your engine project. It must start with <code>/Game/ScatterFlow/</code>.</li>
+        <li><code>Sync Folder</code>: where Blender saves the files for the engine.</li>
+        <li><code>Keep Transfer Packages</code>: keeps files that were already sent. Only for finding errors.</li>
+        <li><code>Device</code>: makes the textures with the graphics card (GPU) or the processor (CPU). For GPU, also choose your card in <code>Preferences &gt; System</code>.</li>
+        </ul>
+        <div class="note"><strong>Is Sync Folder red?</strong>
+        That is normal. Save your Blender file before you export, so the folder is made next to it.</div>
+        <div class="note"><strong>Are your changes gone in another file?</strong>
+        These settings belong to the scene, not to the add-on. Set them again in a new scene or file.</div>
+      </div>
+    </article>
+
+    <article class="card" id="megascans">
+      <div class="clip wide"><video src="videos/settings-megascans.mp4?v=f099b9a9" poster="videos/settings-megascans.jpg?v=42d8c419" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Megascans</h3>
+        <p>Sets the folder where your <a href="megascans.html">Megascans</a> models and textures are kept. Choose it before you install the first one.</p>
+        <p><code>Register / Refresh Asset Library</code> adds this folder to Blender's Asset Browser. <code>Install LOD Versions</code> also installs simpler versions of a model, if the download has them. Use those for things far away.</p>
+      </div>
+    </article>
+
+    <article class="card" id="scene-detection">
+      <div class="clip wide"><video src="videos/scene-detection.mp4?v=e4f6254b" poster="videos/scene-detection.jpg?v=b4ac0e84" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Scene Detection (Experimental)</h3>
-        <p>Refreshes the layer list when you switch scenes. It is experimental, so only turn it on if you work across several scenes.</p>
+        <p>Shows only the layers of the scene you are in. Without it, the trees of one scene can also stand in another. Leave it off if your file has only one scene.</p>
+        <p>Turn on <code>Automatic Scene Switch Detection</code>. It starts to work the next time you switch scenes. <a href="layers.html#refresh-list-and-auto-refresh">Auto Refresh</a> in the layer list is the same setting.</p>
       </div>
     </article>
 
-    <article class="card text" id="export-megascans-and-debug-logging">
+    <article class="card" id="debug-logging">
+      <div class="clip wide"><video src="videos/debug-logging.mp4?v=b7e927a4" poster="videos/debug-logging.jpg?v=0614b5ca" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Export, Megascans and Debug Logging</h3>
-        <p>The <code>Export</code> and <code>Megascans</code> panels hold the settings for <a href="export.html">game engine export</a> and <a href="megascans.html">Megascans</a>.</p>
-        <p>Leave the <code>Debug Logging</code> checkbox off unless support asks you to turn it on.</p>
+        <h3>Debug Logging</h3>
+        <p>Helps support find out what went wrong. The button is at the bottom of the preferences. Turn it on and repeat what caused the problem. Then open <code>Window &gt; Toggle System Console</code> and send a picture of the text.</p>
+        <p>Turn it off again afterwards.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="update">
+  <div class="wrap">
+    <h2>Update</h2>
+    <p class="lead">Install new versions in the same way as the first time.</p>
+
+    <article class="card text" id="update-content">
+      <div>
+        <h3>What to do for each part</h3>
+        <ul>
+        <li><b>ScatterFlow's Blender:</b> unpack the new zip into a new folder and start <code>blender.exe</code> there. Then you can delete the old folder.</li>
+        <li><b>Add-on:</b> install the new zip. Your settings and scenes stay.</li>
+        <li><b>Content pack:</b> delete the folder <code>ScatterFlow_ProAssets</code> in your library, then install the new pack. Move your own files out of it first.</li>
+        <li><b>Biomes:</b> delete the folder <code>ScatterFlow Biomes</code> in your Biomes folder, then install the new pack.</li>
+        </ul>
+        <p>Files that are already there are never replaced. That is why the old folders have to go.</p>
+        <div class="note"><strong>Do some plants have the wrong size?</strong>
+        Update the content pack and the biomes together. They belong to each other.</div>
+        <div class="note"><strong>What do you need for V3.0.2?</strong>
+        The new add-on and the new Blender. Its zip has the same name as before, so download it again. The content pack and biomes of V1.33, V3.0 and V3.0.1 still work, so you can keep those.</div>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Updated for ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decals | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Decals in ScatterFlow Pro: Put pictures on your objects like stickers: signs, road markings, stains">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,65 +93,59 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Decals tab</div>
     <h1>Decals</h1>
-    <p>Place logos, markings, stains, and other images on surfaces without changing their materials</p>
+    <p>Put pictures on your objects like stickers: signs, road markings, stains</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#add">Adding a decal</a>
-    <a href="#pbr">PBR maps</a>
-    <a href="#list">Decal Objects list</a>
+    <a href="#add">Add a Decal</a>
+    <a href="#list">Decal Objects</a>
     <a href="#snap">Surface Snap</a>
     <a href="#properties">Decal Properties</a>
+    <a href="#color">Color Adjustment</a>
+    <a href="#damage">Damage</a>
+    <a href="#dirt">Dirt</a>
+    <a href="#blur">Blur</a>
   </div>
 </nav>
 
-<section id="intro">
-  <div class="wrap">
-    <p class="lead">The <code>Decals</code> tab places an image on a surface as its own object. Use decals for road markings, signs, cracks, dirt, and other small details.</p>
-    <p class="lead">Decals stay editable, and they never change the surface's own material.</p>
-  </div>
-</section>
-
 <section id="add">
   <div class="wrap">
-    <h2>Adding a decal</h2>
+    <h2>Add a Decal</h2>
+    <p class="lead">Put a sign on a crate, an arrow on a road or a stain on a wall, without changing the object itself.</p>
 
     <article class="card" id="choose-an-image-then-place-it">
-      <div class="clip win"><video src="videos/decal-add.mp4" poster="videos/decal-add.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/decal-add.mp4?v=ca5dfc76" poster="videos/decal-add.jpg?v=425f5319" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Choose an image, then place it</h3>
-        <p>Click the <code>+</code> button beside the <code>Decal Objects</code> list, choose an image, and click the <code>Add New Decal</code> button. Supported formats are PNG, JPG, TIFF, EXR, TGA, and WebP. Images with a transparent background give clean edges.</p>
-        <p>You then place the decal in three clicks: its position on the surface, its size (move the mouse up or down), and its rotation (move it left or right). An arrow shows where it will go and which way it will face.</p>
-        <p>The current step is shown in the lower-left corner of the viewport. Press <code>Esc</code> or right-click to cancel.</p>
-        <div class="note"><strong>Decals preserve the image's proportions.</strong>
-        A wide image makes a wide decal. Decals face outward from whatever surface you place them on, including walls, floors, and rocks.</div>
+        <h3>Add New Decal</h3>
+        <p>Puts a picture on a surface. Click the <code>+</code> button beside the list, choose an image and click <code>Add New Decal</code>. Then click the place where you want it.</p>
+        <p>PNG images with a transparent background work best: only the drawing itself appears on the surface, without a square around it.</p>
+        <div class="note"><strong>Is the decal a grey box, or missing?</strong>
+        The first one can take a minute or two to appear. If it stays grey, the viewport is in Solid view. Switch to Material Preview or Rendered, with the round buttons at the top right of the viewport.</div>
       </div>
     </article>
-  </div>
-</section>
 
-<section id="pbr">
-  <div class="wrap">
-    <h2>PBR maps</h2>
-
-    <article class="card" id="a-decal-with-normal-and-roughness-maps">
-      <div class="clip win"><video src="videos/decal-pbr.mp4" poster="videos/decal-pbr.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="place-the-decal">
+      <div class="clip wide"><video src="videos/decal-place.mp4?v=e204bd53" poster="videos/decal-place.jpg?v=0a5bea95" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>A decal with normal and roughness maps</h3>
-        <p>To give a decal normal, roughness, or other maps, <code>Ctrl</code>-click all the maps for that material in the file browser. ScatterFlow connects them for you, so a rust stain can have colour, bumps, and shine.</p>
-        <p>Each map is recognised by the end of its filename:</p>
-        <p><code>_color</code>, <code>_albedo</code>, <code>_diffuse</code>, or <code>_basecolor</code>: colour.<br>
-        <code>_n</code>, <code>_nrm</code>, or <code>_normal</code>: normal.<br>
-        <code>_rough</code> or <code>_roughness</code>: roughness.<br>
-        <code>_metal</code> or <code>_metallic</code>: metallic.<br>
-        <code>_alpha</code>, <code>_opacity</code>, or <code>_mask</code>: transparency.<br>
-        <code>_emit</code> or <code>_emissive</code>: emission.</p>
-        <div class="note"><strong>Map not recognized?</strong>
-        Rename it using one of the supported endings above.</div>
+        <h3>Place, size and turn</h3>
+        <p>Sets the place, the size and the angle with three clicks. Click the spot. Move the mouse up for a larger decal or down for a smaller one, and click. Then move the mouse around the decal to turn it, and click again.</p>
+        <p>On some sides of an object the picture arrives lying down or upside down. Turn it upright in the last step. <code>Esc</code> cancels.</p>
+        <div class="note"><strong>Does the decal stay behind when you move the object?</strong>
+        Click the decal, then <code>Shift</code>-click the object. Press <code>Ctrl</code>+<code>P</code> and choose <code>Object</code>. From then on they move together.</div>
+      </div>
+    </article>
+
+    <article class="card" id="transparency-map">
+      <div class="clip wide"><video src="videos/decal-transparency.mp4?v=80091bfa" poster="videos/decal-transparency.jpg?v=3c24f52c" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Images with a transparency map</h3>
+        <p>Cuts out a picture that has no transparent background. Many texture downloads come with a second image in black and white for this. White parts stay, black parts disappear.</p>
+        <p>Click the picture, <code>Ctrl</code>-click the black and white image, and add both together. Their names tell ScatterFlow which is which: <code>_color</code> at the end for the picture, <code>_opacity</code>, <code>_alpha</code> or <code>_mask</code> for the other.</p>
+        <div class="note"><strong>Is an ordinary picture partly see-through?</strong>
+        ScatterFlow takes it for a transparency map if its name contains <code>mask</code>, <code>alpha</code> or <code>trans</code>, as in <code>Transport.png</code>, or ends in a separate A, as in <code>Poster A.png</code>. Rename the file and add it again.</div>
       </div>
     </article>
   </div>
@@ -158,14 +153,19 @@
 
 <section id="list">
   <div class="wrap">
-    <h2>Decal Objects list</h2>
+    <h2>Decal Objects</h2>
+    <p class="lead">See all your decals in one place, to select, hide or remove them.</p>
 
     <article class="card" id="select-and-hide">
-      <div class="clip win"><video src="videos/decal-list.mp4" poster="videos/decal-list.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/decal-list.mp4?v=3e1a2400" poster="videos/decal-list.jpg?v=43f8a5e7" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Select and hide</h3>
-        <p>The list shows every decal in the scene, named after its image. Select one to edit it in <a href="#properties">Decal Properties</a>.</p>
-        <p>The <code>Arrow</code> icon selects the decal in the viewport so you can move it with <code>G</code>. The <code>Eye</code> icon hides or shows it in both the viewport and renders.</p>
+        <p>Lists every decal in the scene. The arrow button selects a decal in the viewport, so you can move, turn or resize it like any other object.</p>
+        <p>The eye button hides a decal, in the viewport and in renders. To remove one, select it with the arrow, then press <code>X</code> with the mouse over the viewport.</p>
+        <div class="note"><strong>Do two decals change together?</strong>
+        A decal made with <code>Shift</code>+<code>D</code> shares its settings with the first one. For separate settings, add the image again with the <code>+</code> button.</div>
+        <div class="note"><strong>Is a decal missing in the render?</strong>
+        This happens when you hide a decal and then click its arrow button. Click its eye button twice.</div>
       </div>
     </article>
   </div>
@@ -174,15 +174,16 @@
 <section id="snap">
   <div class="wrap">
     <h2>Surface Snap</h2>
+    <p class="lead">Move a decal to another place and keep it flat on the surface.</p>
 
     <article class="card" id="slide-decals-over-surfaces">
-      <div class="clip win"><video src="videos/decal-snap.mp4" poster="videos/decal-snap.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/decal-snap.mp4?v=4198703b" poster="videos/decal-snap.jpg?v=5cf4f94a" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Slide decals over surfaces</h3>
-        <p>The magnet button below the <code>+</code> button turns on Surface Snap. While it is on, a decal you move with <code>G</code> slides over the surface under your cursor and turns to face outward.</p>
-        <p>This lets you move a decal from the ground onto a wall without fixing its rotation by hand.</p>
-        <div class="note"><strong>Surface Snap also affects other objects.</strong>
-        It turns on Blender's face snapping. Turn the magnet off when you are done, or other objects will snap too.</div>
+        <h3>Surface Snap</h3>
+        <p>Makes a decal follow the surfaces under the mouse. Click the magnet button, select the decal and press <code>G</code>. Move the mouse to the new place and click. The decal turns by itself, for example from a crate to the floor and up a wall.</p>
+        <p>Without it, a decal soon leaves the surface when you move it, and then it disappears.</p>
+        <div class="note"><strong>Do other objects stick to surfaces too?</strong>
+        The magnet turns on Blender's own snapping, for everything you move. Click it again when you are done.</div>
       </div>
     </article>
   </div>
@@ -191,39 +192,254 @@
 <section id="properties">
   <div class="wrap">
     <h2>Decal Properties</h2>
-    <p class="lead">Select a decal and open the <code>Decal Properties</code> panel. The surface it sits on is shown at the top.</p>
+    <p class="lead">Make a decal shiny, metallic, glowing or faint.</p>
 
-    <article class="card" id="surface-settings">
-      <div class="clip win"><video src="videos/decal-properties.mp4" poster="videos/decal-properties.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="decal-settings">
+      <div class="clip wide"><video src="videos/decal-properties.mp4?v=081a07cd" poster="videos/decal-properties.jpg?v=7c3a0cca" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Surface settings</h3>
-        <p><code>Opacity</code> sets how visible the decal is. Lower it for faded or worn markings.</p>
-        <p><code>Emission</code> makes the decal glow, for lit signs or screens.</p>
-        <p><code>Metallic</code> and <code>Roughness</code> set how the decal reflects light. Low Roughness gives sharp reflections, like a sticker or wet paint.</p>
-        <p><code>Alpha</code> is the transparency taken from the image.</p>
+        <h3>Decal Properties</h3>
+        <p>Shows the settings of one decal. Click its name in the list, or the decal itself in the viewport.</p>
+        <p>Every decal you add has its own values. <code>Surface</code> is the object you first placed it on.</p>
+        <div class="note"><strong>Does the decal turn into a white box?</strong>
+        This can happen for a few seconds when a value reaches 0 or 1. Wait, and the picture comes back.</div>
       </div>
     </article>
 
-    <article class="card" id="color-adjustment-damage-dirt-and-blur">
-      <div class="clip win"><video src="videos/decal-adjust.mp4" poster="videos/decal-adjust.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="metallic">
+      <div class="clip wide"><video src="videos/decal-metallic.mp4?v=ab4e2c7c" poster="videos/decal-metallic.jpg?v=ec0e7d21" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Color Adjustment, Damage, Dirt and Blur</h3>
-        <p><code>Color Adjustment</code> recolours the decal without editing the image. <code>Hue</code> shifts the colours, and 0.5 leaves them unchanged. <code>Saturation</code> sets how strong they are, and <code>Value</code> sets the brightness.</p>
-        <p><code>Damage</code> removes parts of the decal so it looks chipped or peeling. <code>Damage Amount</code> is very sensitive: values from 0.01 to 0.04 go from small chips to heavy damage. <code>Scale</code> sets the chip size, <code>Detail</code>, <code>Roughness</code>, and <code>Lacunarity</code> shape their edges, and <code>Damage Position</code> moves the pattern.</p>
-        <p><code>Dirt</code> adds grime. <code>Dirt Amount</code> and <code>Dirt Color</code> set its strength and colour, and <code>Wetness</code> and <code>Bump</code> add gloss and depth. It can be hard to see on small decals.</p>
-        <p><code>Blur</code> softens the image. At 1 it becomes a soft patch, useful for faint stains or shadows.</p>
+        <h3>Metallic</h3>
+        <p>Makes the picture look like metal, such as a gold star or a brass name plate. 0 is paint or paper, 1 is metal.</p>
+        <p>Metal shows best when it is smooth, so lower <code>Roughness</code> as well.</p>
+      </div>
+    </article>
+
+    <article class="card" id="roughness">
+      <div class="clip wide"><video src="videos/decal-roughness.mp4?v=e15777ef" poster="videos/decal-roughness.jpg?v=b8a1a334" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Roughness</h3>
+        <p>Sets how shiny the decal is. Low values give a smooth, glossy sticker that catches the light. High values are dull, like chalk or old paint.</p>
+      </div>
+    </article>
+
+    <article class="card" id="alpha">
+      <div class="clip wide"><video src="videos/decal-alpha.mp4?v=1deaeddf" poster="videos/decal-alpha.jpg?v=cecf4133" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Alpha</h3>
+        <p>Fades the picture and leaves its <a href="#dirt">dirt</a> on the surface. Use it for a sign that is almost gone, while the grime around it is still there.</p>
+        <p>To fade everything together, use <code>Opacity</code>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="emission">
+      <div class="clip wide"><video src="videos/decal-emission.mp4?v=6191d2c3" poster="videos/decal-emission.jpg?v=adb8e880" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Emission</h3>
+        <p>Makes the picture glow in its own colours. Use it for a lit sign at night or the lights of a control panel.</p>
+        <p>Raise it slowly: high values wash the colours out to white.</p>
+      </div>
+    </article>
+
+    <article class="card" id="opacity">
+      <div class="clip wide"><video src="videos/decal-opacity.mp4?v=23e37931" poster="videos/decal-opacity.jpg?v=294fd0db" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Opacity</h3>
+        <p>Fades the whole decal, so the surface shows through. 1 is solid, 0 is invisible. Use it for old road markings, or to make a stain fainter.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="color">
+  <div class="wrap">
+    <h2>Color Adjustment</h2>
+    <p class="lead">Change the colours of a decal without opening the image in another program.</p>
+
+    <article class="card" id="hue">
+      <div class="clip wide"><video src="videos/decal-hue.mp4?v=b01d2d48" poster="videos/decal-hue.jpg?v=264146ce" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Hue</h3>
+        <p>Changes the colours into others, for example red into blue. At 0.5 the picture has its own colours.</p>
+        <p>White, grey and black stay as they are.</p>
+      </div>
+    </article>
+
+    <article class="card" id="saturation">
+      <div class="clip wide"><video src="videos/decal-saturation.mp4?v=d39d7131" poster="videos/decal-saturation.jpg?v=8bfa3fcc" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Saturation</h3>
+        <p>Makes the colours stronger or paler. At 0 the picture is black and white, and above 1 the colours are stronger than in the image.</p>
+        <p>Lower it a little for a poster that has been in the sun for years.</p>
+      </div>
+    </article>
+
+    <article class="card" id="value">
+      <div class="clip wide"><video src="videos/decal-value.mp4?v=2dc407c6" poster="videos/decal-value.jpg?v=e7367a04" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Value</h3>
+        <p>Makes the picture darker or brighter. Lower it when a decal looks too bright and new next to the things around it.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="damage">
+  <div class="wrap">
+    <h2>Damage</h2>
+    <p class="lead">Let parts of the picture flake off, like old paint or a torn sticker.</p>
+
+    <article class="card" id="damage-amount">
+      <div class="clip wide"><video src="videos/decal-damage-amount.mp4?v=b536bfdc" poster="videos/decal-damage-amount.jpg?v=777e44e4" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Damage Amount</h3>
+        <p>Sets how much of the picture is gone. The surface shows through the holes.</p>
+        <p>Use small steps, because it works fast: 0.02 gives a few chips, 0.06 heavy wear. Hold <code>Shift</code> while you drag the value to change it slowly.</p>
+        <div class="note"><strong>Did the picture disappear?</strong>
+        The value is too high. Double-click it and type a small number, such as 0.03.</div>
+      </div>
+    </article>
+
+    <article class="card" id="damage-position">
+      <div class="clip wide"><video src="videos/decal-damage-position.mp4?v=3fe847c6" poster="videos/decal-damage-position.jpg?v=ffafc2cb" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Damage Position</h3>
+        <p>Moves the holes to other places. Change it when a hole is in an important part of the picture, such as a word on a sign.</p>
+        <div class="note"><strong>Do the holes change when you move the decal?</strong>
+        They belong to the place in the scene, not to the picture. Put the decal in its final place first, then set the damage. The same goes for <a href="#dirt">dirt</a>.</div>
+      </div>
+    </article>
+
+    <article class="card" id="damage-scale">
+      <div class="clip wide"><video src="videos/decal-damage-scale.mp4?v=a0e4726a" poster="videos/decal-damage-scale.jpg?v=cb960ffd" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Scale</h3>
+        <p>Sets the size of the holes. Low values give a few large ones, like a torn poster. High values give many small chips.</p>
+      </div>
+    </article>
+
+    <article class="card" id="damage-detail">
+      <div class="clip wide"><video src="videos/decal-damage-detail.mp4?v=60316293" poster="videos/decal-damage-detail.jpg?v=505b3e02" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Detail</h3>
+        <p>Sets how ragged the edges of the holes are. At 0 they are smooth and round. Higher values make them jagged, like flaking paint.</p>
+      </div>
+    </article>
+
+    <article class="card" id="damage-roughness">
+      <div class="clip wide"><video src="videos/decal-damage-roughness.mp4?v=4aacd3ab" poster="videos/decal-damage-roughness.jpg?v=1e37e5de" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Roughness</h3>
+        <p>Breaks the holes up into specks. Low values keep them whole, with smooth edges. High values scatter them into fine, sandy wear.</p>
+        <p>It has no effect when <code>Detail</code> is 0.</p>
+      </div>
+    </article>
+
+    <article class="card" id="damage-lacunarity">
+      <div class="clip wide"><video src="videos/decal-damage-lacunarity.mp4?v=408f17e4" poster="videos/decal-damage-lacunarity.jpg?v=21d66a60" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Lacunarity</h3>
+        <p>Sets how fine the small chips around the holes are. At 1 there are none and the edges are smooth. Higher values give smaller and finer chips.</p>
+        <p>It has no effect when <code>Detail</code> is 0.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="dirt">
+  <div class="wrap">
+    <h2>Dirt</h2>
+    <p class="lead">Cover the picture with mud, dust or rust, so it looks as if it has been outside for years.</p>
+
+    <article class="card" id="dirt-amount">
+      <div class="clip wide"><video src="videos/decal-dirt-amount.mp4?v=ebd2e979" poster="videos/decal-dirt-amount.jpg?v=ed0dfa00" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Dirt Amount</h3>
+        <p>Sets how much dirt is on the picture. 1 is a light film, 3 is clearly dirty.</p>
+      </div>
+    </article>
+
+    <article class="card" id="dirt-color">
+      <div class="clip wide"><video src="videos/decal-dirt-color.mp4?v=c744fc46" poster="videos/decal-dirt-color.jpg?v=e503cd32" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Dirt Color</h3>
+        <p>Sets the colour of the dirt. Click the colour field to choose one: dark brown for mud, orange for rust, black for soot.</p>
+      </div>
+    </article>
+
+    <article class="card" id="dirt-wetness">
+      <div class="clip wide"><video src="videos/decal-wetness.mp4?v=4110df31" poster="videos/decal-wetness.jpg?v=3397c19a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Wetness</h3>
+        <p>Makes the dirt wet or dry. The value works backwards: at 1 the dirt is dry and dull, and low values give wet mud that shines in the light.</p>
+      </div>
+    </article>
+
+    <article class="card" id="dirt-bump">
+      <div class="clip wide"><video src="videos/decal-bump.mp4?v=355a2bd7" poster="videos/decal-bump.jpg?v=6605ddf7" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Bump</h3>
+        <p>Makes the dirt look raised, as if it lay on the picture in lumps. You see it best on wet dirt, where the light catches the edges.</p>
+      </div>
+    </article>
+
+    <article class="card" id="dirt-position">
+      <div class="clip wide"><video src="videos/decal-dirt-position.mp4?v=48f7b79a" poster="videos/decal-dirt-position.jpg?v=34a403e9" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Dirt Position</h3>
+        <p>Moves the dirt to other places, for example away from the words on a sign. Put the decal in its final place first, because the dirt also changes when you move the decal.</p>
+      </div>
+    </article>
+
+    <article class="card" id="dirt-scale">
+      <div class="clip wide"><video src="videos/decal-dirt-scale.mp4?v=6b18d81f" poster="videos/decal-dirt-scale.jpg?v=170af53b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Scale</h3>
+        <p>Sets the size of the dirt patches. Low values give a few large ones, high values many small spots, like splashes from the road.</p>
+      </div>
+    </article>
+
+    <article class="card" id="dirt-detail">
+      <div class="clip wide"><video src="videos/decal-dirt-detail.mp4?v=c256c4e1" poster="videos/decal-dirt-detail.jpg?v=b51d7684" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Detail</h3>
+        <p>Adds fine grain to the dirt. At 0 the patches are smooth and soft. Higher values make them look like dust and grit.</p>
+      </div>
+    </article>
+
+    <article class="card" id="dirt-roughness">
+      <div class="clip wide"><video src="videos/decal-dirt-roughness.mp4?v=a63799da" poster="videos/decal-dirt-roughness.jpg?v=21959c57" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Roughness</h3>
+        <p>Spreads the dirt more evenly. Low values keep it in soft patches, high values turn it into fine specks all over the picture.</p>
+        <p>It has no effect when <code>Detail</code> is 0.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="blur">
+  <div class="wrap">
+    <h2>Blur</h2>
+    <p class="lead">Soften a picture that looks too sharp for the surface it is on.</p>
+
+    <article class="card" id="blur-amount">
+      <div class="clip wide"><video src="videos/decal-blur.mp4?v=a3f4e974" poster="videos/decal-blur.jpg?v=10802cc5" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Blur Amount</h3>
+        <p>Blurs the picture and its edges. Use it for spray paint, a stain that has soaked in, or an old print.</p>
+        <p>Very small values are enough: 0.05 is already soft, and near 1 the picture is only a haze.</p>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

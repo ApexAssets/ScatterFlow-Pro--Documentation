@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ecosystem | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Ecosystem in ScatterFlow Pro: Make one layer grow near another layer, or keep away from it">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group" open>
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html" class="active" aria-current="page">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,13 +93,12 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Scatter</div>
     <h1>Ecosystem</h1>
-    <p>Control where one scatter layer appears in relation to another</p>
+    <p>Make one layer grow near another layer, or keep away from it</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
     <a href="#attraction">Attraction</a>
     <a href="#repulsion">Repulsion</a>
@@ -106,35 +106,28 @@
   </div>
 </nav>
 
-<section id="intro">
-  <div class="wrap">
-    <p class="lead">Ecosystem lets one layer react to another layer's instances, such as bushes growing around the boulders of a rock layer. Set it up on the layer you want to control, and choose the layer it should follow or avoid.</p>
-    <p class="lead">The other layer is not changed. When its arrangement changes, for example after a new seed, the reacting layer follows.</p>
-  </div>
-</section>
-
 <section id="attraction">
   <div class="wrap">
     <h2>Attraction</h2>
+    <p class="lead">Make a layer grow only near another layer. For example, mushrooms around trees, or ferns around rocks.</p>
 
     <article class="card" id="scatter-system-and-distance">
-      <div class="clip"><video src="videos/ecosystem-attraction.mp4" poster="videos/ecosystem-attraction.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/ecosystem-attraction.mp4?v=0d53b8aa" poster="videos/ecosystem-attraction.jpg?v=94d75662" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Scatter System and Distance</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Distance</b> 0 m</li></ul>
-        <p>Turn on <code>Attraction</code> and choose the layer to follow in the <code>Scatter System</code> field. Instances are kept only within <code>Distance</code> of that layer's instances.</p>
-        <p>A lower Distance gives smaller, tighter patches, such as bushes close to each boulder.</p>
-        <div class="note"><strong>A Distance of 0 leaves the layer empty.</strong>
-        Distance starts at 0, so raise it after turning Attraction on.</div>
+        <p>Keeps only the instances that are close to another layer. Select the layer you want to change, such as mushrooms. In the <code>Scatter System</code> field, choose the layer to follow, such as trees. Then turn on <code>Attraction</code>.</p>
+        <p><code>Distance</code> sets how far from each tree the mushrooms can grow.</p>
+        <div class="note"><strong>Did the layer disappear?</strong>
+        Raise Distance. It must be above 0, and it is measured from the middle of each tree, so large objects need a larger value.</div>
       </div>
     </article>
 
     <article class="card" id="smooth-transition">
-      <div class="clip"><video src="videos/ecosystem-attraction-transition.mp4" poster="videos/ecosystem-attraction-transition.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/ecosystem-attraction-transition.mp4?v=61b7cb57" poster="videos/ecosystem-attraction-transition.jpg?v=059fae97" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Smooth Transition</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Transition</b> 1 m</li></ul>
-        <p>Softens the outer edge of each patch. Instances stay full size up to Distance, then shrink to zero over the next <code>Transition</code> metres.</p>
+        <p>Makes the instances smaller towards the edge, so each patch fades out softly. The patches also get up to 1 m wider on every side. If they are too big now, lower <code>Distance</code>.</p>
+        <p>Lower <code>Transition</code> to keep more instances at full size. Keep it above 0 and no higher than 1 m.</p>
       </div>
     </article>
   </div>
@@ -143,23 +136,27 @@
 <section id="repulsion">
   <div class="wrap">
     <h2>Repulsion</h2>
+    <p class="lead">Keep a layer away from another layer. For example, no grass inside rocks, or no bushes right next to trees.</p>
 
     <article class="card" id="scatter-system-and-distance-2">
-      <div class="clip"><video src="videos/ecosystem-repulsion.mp4" poster="videos/ecosystem-repulsion.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/ecosystem-repulsion.mp4?v=c07f0581" poster="videos/ecosystem-repulsion.jpg?v=8c483108" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Scatter System and Distance</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Distance</b> 0 m</li></ul>
-        <p>Removes instances within <code>Distance</code> of the other layer and keeps them everywhere else.</p>
-        <p>Use it to keep grass out of rocks, or to clear small plants from around large trees.</p>
+        <p>Removes the instances that are too close to another layer. In the <code>Scatter System</code> field, choose the layer to avoid. Turn on <code>Repulsion</code>, then raise <code>Distance</code> until there is enough space.</p>
+        <p>Distance is measured from the middle of each rock or tree, so large ones need a larger value.</p>
+        <div class="note"><strong>Did the layer disappear?</strong>
+        Check that a layer is chosen in the field.</div>
+        <div class="note"><strong>Should two layers avoid each other?</strong>
+        Set this up on only one of them, and leave the field of the other one empty. If both fields are filled, one or both layers can disappear. Click the X in a field to clear it.</div>
       </div>
     </article>
 
     <article class="card" id="smooth-transition-2">
-      <div class="clip"><video src="videos/ecosystem-repulsion-transition.mp4" poster="videos/ecosystem-repulsion-transition.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/ecosystem-repulsion-transition.mp4?v=64433f9c" poster="videos/ecosystem-repulsion-transition.jpg?v=cddf2757" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Smooth Transition</h3>
-        <ul class="facts"><li><b>Default</b> off</li><li><b>Transition</b> 1 m</li></ul>
-        <p>Softens the edge of the cleared area. Instances grow from zero size at Distance to full size <code>Transition</code> metres further out.</p>
+        <p>Makes the instances smaller near the cleared areas, so they have a soft edge.</p>
+        <p><code>Transition</code> sets how wide this edge is, in metres. It must be above 0 to work.</p>
       </div>
     </article>
   </div>
@@ -167,34 +164,38 @@
 
 <section id="both">
   <div class="wrap">
-    <h2>Using both together</h2>
+    <h2>Attraction and Repulsion together</h2>
+    <p class="lead">Use both to grow a layer in a ring around something, or to keep it near one layer and away from another.</p>
 
     <article class="card" id="attraction-with-repulsion">
-      <div class="clip"><video src="videos/ecosystem-ring.mp4" poster="videos/ecosystem-ring.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/ecosystem-ring.mp4?v=9d408d81" poster="videos/ecosystem-ring.jpg?v=8937ec0c" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Attraction with Repulsion</h3>
-        <p>You can turn on Attraction and Repulsion together, pointing at the same layer or at two different ones.</p>
-        <p>On the same layer, set Repulsion's Distance smaller than Attraction's to get a ring around each instance. Bushes then stay near the boulders without sitting right beside them.</p>
-        <p>On different layers, one pulls the layer in and the other keeps it away. Use this for moss that grows near rocks but stays away from trees.</p>
+        <h3>Grow in a ring</h3>
+        <p>Places the instances in a ring. Use it for flowers that grow around trees, but not right against the trunks.</p>
+        <p>Choose the same layer in both <code>Scatter System</code> fields. The <code>Distance</code> of Attraction is the outside of the ring, and the <code>Distance</code> of Repulsion is the inside.</p>
+        <div class="note"><strong>Did the layer disappear?</strong>
+        Make the Distance of Repulsion smaller than the Distance of Attraction.</div>
       </div>
     </article>
 
-    <article class="card text" id="group-ecosystem">
+    <article class="card" id="two-layers">
+      <div class="clip wide"><video src="videos/ecosystem-two-layers.mp4?v=3def5a81" poster="videos/ecosystem-two-layers.jpg?v=d51acd7b" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Group Ecosystem</h3>
-        <p>Select a folder in the layer list to see Group Ecosystem. Its settings apply to every layer in the folder, so a whole planting can follow or avoid another layer together.</p>
+        <h3>Near one layer, away from another</h3>
+        <p>Follows one layer and avoids a second one. Use it for ferns that grow around trees, but leave space around the rocks.</p>
+        <p>Choose the layer to follow under <code>Attraction</code>, and the layer to avoid under <code>Repulsion</code>. Where the two areas overlap, the instances are removed.</p>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

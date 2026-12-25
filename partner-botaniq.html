@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>botaniq | ScatterFlow documentation</title>
+<meta name="description" data-auto content="botaniq in ScatterFlow Pro: Biomes made with the plants and trees of botaniq, full or lite">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,39 +93,83 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Partner Biomes</div>
     <h1>botaniq</h1>
-    <p>Biomes for the botaniq plant and tree library, full and lite</p>
+    <p>Biomes made with the plants and trees of botaniq, full or lite</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#install">Installing</a>
-    <a href="#find">Finding the biomes</a>
-    <a href="#biomes">The biomes</a>
+    <a href="#install">Install</a>
+    <a href="#find">Find a Biome</a>
+    <a href="#biomes">All Biomes</a>
   </div>
 </nav>
 
-<section id="intro">
-  <div class="wrap">
-    <p class="lead">The botaniq biome packs add ready-made biomes built from botaniq's plants and trees: 66 for botaniq full and 65 for botaniq lite, from meadows and flowers to forests, dry land, and winter. Every biome also brings a matching ground material. The biomes use botaniq's models, so you need botaniq too.</p>
-  </div>
-</section>
-
 <section id="install">
   <div class="wrap">
-    <h2>Installing</h2>
+    <h2>Install</h2>
+    <p class="lead">Install the plants of botaniq first, then the biomes that use them.</p>
+
+    <article class="card text" id="what-to-install">
+      <div>
+        <h3>What you need, and in which order</h3>
+        <ol>
+        <li><a href="#add-a-library">An empty folder</a> for the plants. botaniq full needs at least 6 GB of free space.</li>
+        <li><a href="#install-botaniq">The plants</a>. This is the pack of botaniq itself, such as <code>botaniq_full-7.3.0.paq</code>.</li>
+        <li><a href="#install-the-biomes">The biomes</a>. This file comes with ScatterFlow: <code>botaniq_full-7.3.flow</code> for botaniq full, or <code>botaniq_lite-7.3.flow</code> for botaniq lite.</li>
+        </ol>
+        <p>botaniq is a separate product by another maker. You can buy it on <a href="https://superhivemarket.com/products/botaniq-trees" target="_blank" rel="noopener">Superhive Market</a>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="add-a-library">
+      <div class="clip wide"><video src="videos/botaniq-library.mp4?v=605654e3" poster="videos/botaniq-library.jpg?v=ebab60fc" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>1. Add a library for botaniq</h3>
+        <p>Gives the plants a place of their own. Open ScatterFlow in Blender's <a href="getting-started.html#open-preferences">preferences</a> and click <code>Add asset library</code>. Open your empty folder with a double click, then click the blue button.</p>
+        <p>The library gets the same name as the folder.</p>
+      </div>
+    </article>
 
     <article class="card" id="install-botaniq">
-      <div class="clip win"><video src="videos/botaniq-install.mp4" poster="videos/botaniq-install.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/botaniq-install.mp4?v=791483eb" poster="videos/botaniq-install.jpg?v=6e85db45" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Install the asset pack and the biomes</h3>
-        <p>You need botaniq's asset pack (a .paq file, such as <code>botaniq_full-7.3.0.paq</code>) and the biome pack that matches it: <code>botaniq_full-7.3.flow</code> for botaniq full, or <code>botaniq_lite-7.3.flow</code> for botaniq lite. Install the asset pack first.</p>
-        <p>In ScatterFlow's preferences, click the <code>Add asset library</code> button and pick an empty folder for botaniq. Choose that library in the <code>Install into</code> menu, then click the <code>Install asset libraries</code> button and choose the .paq file.</p>
-        <p>Then click the <code>Install biome packs</code> button and choose the biome pack. When the icon next to the biome folder shows a checkmark, the biomes can find their models.</p>
-        <div class="note"><strong>Already have botaniq?</strong>
-        If botaniq is already installed on your computer, click the <code>Add asset library</code> button and pick the folder that holds <code>botaniq_full</code> or <code>botaniq_lite</code> instead of installing it again. With botaniq full installed, the lite biomes work too.</div>
+        <h3>2. Install the plants</h3>
+        <p>Puts botaniq into your new library. Choose the library in <code>Install into</code>, click <code>Install asset libraries</code> and choose the <code>.paq</code> file.</p>
+        <p>botaniq full is large, so this can take a while. The bottom of the window tells you when it is done.</p>
+        <div class="note"><strong>Is an older botaniq in this folder?</strong>
+        Delete its folder first, such as <code>botaniq_full</code>. Files that are already there are not replaced.</div>
+      </div>
+    </article>
+
+    <article class="card" id="install-the-biomes">
+      <div class="clip wide"><video src="videos/botaniq-biomes.mp4?v=194e2f67" poster="videos/botaniq-biomes.jpg?v=0c7463e1" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>3. Install the biomes</h3>
+        <p>Adds the biomes to the Biome Browser. Click <code>Install biome packs</code> and choose the <code>.flow</code> file.</p>
+        <p>Then hold the mouse over the icon beside your Biomes folder. A check mark means that the biomes can find their plants. A red warning tells you what is missing.</p>
+        <div class="note"><strong>Is the button grey?</strong>
+        Choose a <a href="getting-started.html#biomes-folder">Biomes folder</a> first.</div>
+        <div class="note"><strong>Does it say &ldquo;needs botaniq_full&rdquo;, but you have botaniq lite?</strong>
+        These are the biomes for botaniq full. Delete the folder <code>botaniq Biomes</code> in your Biomes folder, then install <code>botaniq_lite-7.3.flow</code>.</div>
+      </div>
+    </article>
+
+    <article class="card" id="already-installed">
+      <div class="clip wide"><video src="videos/botaniq-existing.mp4?v=bd6b3800" poster="videos/botaniq-existing.jpg?v=9419260d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Is botaniq already on your computer?</h3>
+        <p>Lets ScatterFlow use the botaniq you already have, so you do not have to install the plants again. Click <code>Add asset library</code> and choose the folder that has <code>botaniq_full</code> or <code>botaniq_lite</code> in it. If you do not have the biomes yet, <a href="#install-the-biomes">install them</a> next.</p>
+        <div class="note"><strong>Is there still a red warning after that?</strong>
+        You may have chosen a folder inside <code>botaniq_full</code>. Choose <code>botaniq_full</code> itself, or the folder around it.</div>
+      </div>
+    </article>
+
+    <article class="card text" id="update">
+      <div>
+        <h3>Update the biomes</h3>
+        <p>Delete the old folder in your Biomes folder, then install the new <code>.flow</code> file. The folder is called <code>botaniq Biomes</code> for botaniq full and <code>botaniq Lite Biomes</code> for botaniq lite.</p>
       </div>
     </article>
   </div>
@@ -132,14 +177,17 @@
 
 <section id="find">
   <div class="wrap">
-    <h2>Finding the biomes</h2>
+    <h2>Find a Biome</h2>
+    <p class="lead">Choose a biome and put it on your surface.</p>
 
     <article class="card" id="find-botaniq">
-      <div class="clip win"><video src="videos/botaniq-import.mp4" poster="videos/botaniq-import.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/botaniq-import.mp4?v=6c197939" poster="videos/botaniq-import.jpg?v=a3ae3ed2" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>In the Biome Browser</h3>
-        <p>In the Biome Browser, the biomes are listed under <code>botaniq</code> (or <code>botaniq lite</code>) in the categories. Click the arrow next to it to see its groups, such as Flowers, Meadows, and Winter.</p>
-        <p>Import them like any other biome. Each one puts its ground material on your surface; if your surface already has a material, ScatterFlow asks first. See <a href="biomes.html#surface-material">Surface material</a>.</p>
+        <p>Choose your surface as the <a href="layers.html#emitter">Emitter</a>. Open the <a href="biomes.html#opening-the-browser">Biome Browser</a> and click the arrow beside <code>botaniq</code>, or <code>botaniq lite</code>. Click a category, such as <code>Flowers</code>, then the name of a biome to <a href="biomes.html#import">import</a> it.</p>
+        <p>Each biome also brings its own ground, such as grass, dry soil or snow. If your surface already has a material, ScatterFlow <a href="biomes.html#surface-material">asks</a> before it replaces it.</p>
+        <div class="note"><strong>Does a window say &ldquo;Large Biome Import&rdquo;?</strong>
+        The biome has very many plants for a surface of this size. See <a href="biomes.html#large">Large Biomes</a> for what to choose.</div>
       </div>
     </article>
   </div>
@@ -147,8 +195,8 @@
 
 <section id="biomes">
   <div class="wrap">
-    <h2>The biomes</h2>
-    <p class="lead">Every biome in botaniq full. botaniq lite has the same biomes, apart from one Aquatic biome.</p>
+    <h2>All Biomes</h2>
+    <p class="lead">Every biome for botaniq full. botaniq lite has the same ones, except Aqua Biome 02.</p>
     <h3 class="gallery-head">Aquatic</h3>
     <div class="biome-grid">
       <figure><img src="images/partners/botaniq/aqua-biome-01.jpg" alt="Aqua Biome 01" loading="lazy"><figcaption>Aqua Biome 01</figcaption></figure>
@@ -246,12 +294,12 @@
 </section>
 
 <footer>
-  <div class="wrap">Recorded in ScatterFlow 1.0.9 on the ScatterFlow build of Blender 5.2.2.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

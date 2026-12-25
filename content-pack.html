@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Content pack and the Asset Browser | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Content pack and the Asset Browser in ScatterFlow Pro: Find the plants, rocks and props that come with ScatterFlow, and put them in your scene">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,38 +93,38 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Getting started</div>
     <h1>Content pack and the Asset Browser</h1>
-    <p>Browse ScatterFlow plants, rocks, and props, then place them directly or use them in scatter layers</p>
+    <p>Find the plants, rocks and props that come with ScatterFlow, and put them in your scene</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#library">The Asset Browser</a>
-    <a href="#browse">Browsing the pack</a>
-    <a href="#drop">Dropping assets in</a>
-    <a href="#scatter">Scattering an asset</a>
+    <a href="#library">Open</a>
+    <a href="#browse">Find</a>
+    <a href="#drop">Place</a>
+    <a href="#scatter">Scatter</a>
+    <a href="#tools">Paint</a>
   </div>
 </nav>
 
-<section id="intro">
-  <div class="wrap">
-    <p class="lead">The content pack has plants, rocks, props, and effects. The <a href="biomes.html">biomes</a> use them, but you can also add them one at a time from Blender's Asset Browser.</p>
-  </div>
-</section>
-
 <section id="library">
   <div class="wrap">
-    <h2>The library in the Asset Browser</h2>
-    <p class="lead">Every asset library you add in ScatterFlow's preferences also shows up in Blender's Asset Browser, so the content pack is ready to browse once it is installed.</p>
+    <h2>Open the Asset Browser</h2>
+    <p class="lead">See your plants, rocks and props as pictures. The Asset Browser is a part of Blender.</p>
 
-    <article class="card text" id="set-the-asset-library-path">
+    <article class="card" id="set-the-asset-library-path">
+      <div class="clip wide"><video src="videos/content-open.mp4?v=880ff9b0" poster="videos/content-open.jpg?v=6db674d0" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Asset Browser libraries</h3>
-        <p>ScatterFlow adds each of its asset libraries to Blender's own list of asset libraries, under the same name. Pick it from the library menu at the top of any Asset Browser.</p>
-        <p>Removing a library in ScatterFlow's preferences also removes it from the Asset Browser. A folder you added to Blender yourself is left as it is.</p>
-        <p>To change how assets are added to your file, open <code>Edit &gt; Preferences</code>, go to <code>Asset Libraries</code>, and set the library's <code>Import Method</code> menu. <code>Append</code> makes editable copies.</p>
+        <h3>Show your library</h3>
+        <p>Turns the Timeline into an Asset Browser, below your scene.</p>
+        <ol>
+        <li>Click the first button of the Timeline, at the bottom left of the window. Choose <code>Asset Browser</code>.</li>
+        <li>Drag its top edge up, so there is room for the pictures.</li>
+        <li>Open the menu at its top left and choose your library.</li>
+        </ol>
+        <div class="note"><strong>Is your library not in the menu?</strong>
+        It is not set up yet. Follow the steps in <a href="getting-started.html#asset-libraries">Asset Libraries</a>. The menu uses the names you see there.</div>
       </div>
     </article>
   </div>
@@ -131,17 +132,16 @@
 
 <section id="browse">
   <div class="wrap">
-    <h2>Browsing the pack</h2>
+    <h2>Find an Asset</h2>
+    <p class="lead">Search in about 900 <em>assets</em>: trees, plants, mushrooms, rocks, ivy, trash and <a href="weather.html">weather effects</a>.</p>
 
     <article class="card" id="library-catalogs-and-search">
-      <div class="clip win"><video src="videos/content-browse.mp4" poster="videos/content-browse.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/content-browse.mp4?v=b2ff1c53" poster="videos/content-browse.jpg?v=00995d42" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Library, catalogs and search</h3>
-        <p>Open an Asset Browser, for example by switching the Timeline to one, and choose <code>ScatterFlow_Pro_ContentPack</code> from the library menu.</p>
-        <p>The catalogs sort the assets into <code>Foliage</code>, <code>Ivy</code>, <code>Trash &amp; Debris</code>, <code>Water</code>, <code>Weather</code>, and <code>Atmosphere</code>. <code>Ivy</code> holds the leaves, flowers, and presets for the Ivy tools.</p>
-        <p>Click a catalog to filter the assets, or expand it to browse its subcategories. The <code>Search</code> field finds assets by name.</p>
-        <div class="note"><strong>Initial loading may take longer.</strong>
-        The library is large, so previews can take a moment to appear the first time.</div>
+        <h3>Catalogs and search</h3>
+        <p>Shows one kind of asset at a time. Click a catalog on the left, such as <code>Foliage</code>. The small arrow in front of it opens more, such as <code>Mushrooms</code> and <code>Trees</code>.</p>
+        <p>To find one by name, type a part of it in the search field, such as fern. Search looks only in the open catalog. Click <code>All</code> to look everywhere.</p>
+        <p>The person beside a plant shows how big it is.</p>
       </div>
     </article>
   </div>
@@ -149,16 +149,18 @@
 
 <section id="drop">
   <div class="wrap">
-    <h2>Dropping assets in</h2>
+    <h2>Place an Asset</h2>
+    <p class="lead">Put one plant or rock exactly where you want it.</p>
 
     <article class="card" id="drag-and-drop">
-      <div class="clip win"><video src="videos/content-drop.mp4" poster="videos/content-drop.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/content-drop.mp4?v=1449b712" poster="videos/content-drop.jpg?v=36eda0e9" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Drag and drop</h3>
-        <p>Drag an asset into the 3D viewport. It lands on the surface under your cursor.</p>
-        <p>Each asset is a single model. Its preview shows it beside a person for scale, with its size.</p>
-        <p>Materials are included. Use Material Preview or Rendered shading to see the textures.</p>
-        <p>For props you place by hand, <a href="quick-tools.html">Randomize Transform</a> adds variety and <a href="quick-tools.html">Snap to Ground</a> places them on the terrain.</p>
+        <h3>Drag into the scene</h3>
+        <p>Adds the asset where you let go of the mouse button. Drag its picture onto the ground. Use it for a single tree, or a few rocks beside a path.</p>
+        <div class="note"><strong>Can you not find what you dropped?</strong>
+        Many assets in <code>Trash &amp; Debris</code> are loose pieces in a row, such as cans or bricks. They land more than 10 metres from the mouse. Use a pile from <code>Set Pieces</code>, or spread the loose pieces <a href="#from-an-asset-to-a-scatter-layer">with a layer</a>.</div>
+        <div class="note"><strong>Can you not change its shape or material?</strong>
+        Delete it. In the Asset Browser, set <code>Import Settings</code> &gt; <code>Import Method</code> to <code>Append</code>, then drag it in again.</div>
       </div>
     </article>
   </div>
@@ -166,29 +168,64 @@
 
 <section id="scatter">
   <div class="wrap">
-    <h2>Scattering an asset</h2>
+    <h2>Scatter Assets</h2>
+    <p class="lead">Give plants to a layer, and ScatterFlow spreads them over your surface. Both ways below need the ScatterFlow build of Blender.</p>
 
     <article class="card" id="from-an-asset-to-a-scatter-layer">
-      <div class="clip win"><video src="videos/content-scatter.mp4" poster="videos/content-scatter.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/content-scatter.mp4?v=a7d54cb9" poster="videos/content-scatter.jpg?v=5dbe8784" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>From assets to a scatter layer</h3>
-        <p>Select the assets you want in the Asset Browser and drag them onto the <code>Instances</code> field of a layer. They go into a new collection named after the layer, and the layer scatters them all.</p>
-        <p>Hold <code>Ctrl</code> while you drop to add them to the collection the layer already uses.</p>
-        <p>From there, adjust the layer like any other, with <a href="scale-rotation.html">Scale, Rotation</a>, <a href="abiotic.html">masks</a>, and <a href="wind.html">wind</a>. Supported content pack <a href="materials.html">materials</a> also respond to the <a href="seasons.html">seasons</a>, snow, and dryness settings.</p>
-        <p>The dropped models are hidden in the scene. Keep them in the file: the layer uses them as its source.</p>
-        <div class="note"><strong>Dropping on the Instances field needs the ScatterFlow build of Blender.</strong> In another Blender, drag the assets into the scene, put them in a collection and pick it in the Instances field.</div>
+        <h3>Drag onto a layer</h3>
+        <p>Fills the layer with the assets you drop.</p>
+        <ol>
+        <li>Select the layer. In <a href="scatter-setup.html#multiple-instances">Instances</a>, set <code>Type</code> to <code>Multiple Instances</code>.</li>
+        <li>In the Asset Browser, click the first plant. Hold <code>Shift</code> and click the last one. For plants that are not side by side, hold <code>Ctrl</code> and click each one.</li>
+        <li>Drag them onto the field below <code>Type</code>.</li>
+        </ol>
+        <p>They go into a new collection for this layer.</p>
+        <div class="note"><strong>Does the layer use only one of them?</strong>
+        <code>Type</code> is set to <code>Single Instance</code>. Change it and drop them again.</div>
+      </div>
+    </article>
+
+    <article class="card" id="add-assets-to-a-layer">
+      <div class="clip wide"><video src="videos/content-scatter-add.mp4?v=48a6dc78" poster="videos/content-scatter-add.jpg?v=e3a9c4df" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Add more with Ctrl</h3>
+        <p>Adds a plant to the ones the layer already has. Hold <code>Ctrl</code> while you let go over the field. Use it to mix ferns into a field of flowers.</p>
+        <div class="note"><strong>Did the old plants disappear?</strong>
+        You dropped without <code>Ctrl</code>, so the layer got a new collection. The old one is still in your scene. Choose it again in the same field.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <h2>Paint and More</h2>
+    <p class="lead">Other tools of ScatterFlow use the assets that are selected in the Asset Browser.</p>
+
+    <article class="card" id="paint-with-assets">
+      <div class="clip wide"><video src="videos/content-paint.mp4?v=bb1caffc" poster="videos/content-paint.jpg?v=d3bf0315" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Paint with assets</h3>
+        <p>Paints with the assets you selected. Set the <code>Mode</code> of the layer to <code>Manual</code>, select the assets and click <code>Start Placing</code>. Then click a brush on the left and drag over the surface.</p>
+        <p>To see the Asset Browser while you paint, first turn off the button with two arrows. See <a href="manual.html">Manual Mode</a>.</p>
+        <ul class="keys">
+        <li><a href="ivy.html">Ivy</a> can use the leaves and flowers you select.</li>
+        <li><code>Install Megascans</code> adds your own <a href="megascans.html">Megascans</a>.</li>
+        </ul>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">Updated for ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

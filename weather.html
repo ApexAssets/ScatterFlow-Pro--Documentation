@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weather and Atmosphere | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Weather and Atmosphere in ScatterFlow Pro: Add rain, snow, wind, falling leaves, sparks and insects to your scene">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group">
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,15 +93,14 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Content pack</div>
     <h1>Weather and Atmosphere</h1>
-    <p>Add rain, snow, wind, and atmospheric effects from the content library</p>
+    <p>Add rain, snow, wind, falling leaves, sparks and insects to your scene</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#how">How it works</a>
+    <a href="#how">Add an Effect</a>
     <a href="#rain">Rain</a>
     <a href="#ripples">Rain Ripples</a>
     <a href="#streaks">Rain Streaks</a>
@@ -110,35 +110,93 @@
     <a href="#leaves">Falling Leaves</a>
     <a href="#embers">Embers</a>
     <a href="#dust">Dust</a>
-    <a href="#more">Bug Swarm and Moths</a>
+    <a href="#more">Bugs and Moths</a>
+    <a href="#shared">Size and Movement</a>
+    <a href="#path">Follow a Path</a>
   </div>
 </nav>
 
 <section id="how">
   <div class="wrap">
-    <h2>How it works</h2>
-    <p class="lead">The weather and atmosphere effects come with the ScatterFlow content pack. You find them in its <code>Weather</code> and <code>Atmosphere</code> catalogs in the Asset Browser.</p>
-    <p class="lead">Most effects are objects you drag into the scene. Their settings are in the <code>Modifier</code> tab (the blue wrench) of the Properties editor. Rain Ripples and Rain Streaks are material nodes instead.</p>
-    <p class="lead">Most effects are animated, so press <code>Space</code> to play the timeline and see them move.</p>
-    <div class="note"><strong>Register the content library first.</strong>
-        See <a href="content-pack.html#library">The library in the Asset Browser</a> to set it up, and <a href="content-pack.html#browse">Browsing the pack</a> for an introduction to the Asset Browser.</div>
+    <h2>Add an Effect</h2>
+    <p class="lead">Take a ready-made effect from the content pack and give it the right place and size.</p>
+
+    <article class="card" id="adding-an-effect">
+      <div class="clip wide"><video src="videos/weather-add.mp4?v=3e16d4a9" poster="videos/weather-add.jpg?v=e23285cf" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Drag an effect into the scene</h3>
+        <p>Adds an effect from the Asset Browser. Rain, snow and wind are in the <code>Weather</code> catalog, everything else is in <code>Atmosphere</code>.</p>
+        <p>Its settings are in the modifier tab, the blue wrench. Press <code>Space</code> to play the timeline and see the effect move.</p>
+        <div class="note"><strong>Is the modifier tab empty after you add an effect?</strong>
+        Delete the effect. In the Asset Browser, set <code>Import Settings</code> &gt; <code>Import Method</code> to <code>Append</code>, then drag it in again.</div>
+        <div class="note"><strong>Can you not find the effects?</strong>
+        Check that the <a href="content-pack.html">content pack</a> is set up in the Asset Browser.</div>
+      </div>
+    </article>
+
+    <article class="card" id="placing-an-effect">
+      <div class="clip wide"><video src="videos/weather-place.mp4?v=280c702c" poster="videos/weather-place.jpg?v=eadcdb6c" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Place and scale an effect</h3>
+        <p>Makes an effect fit your scene. Move and scale it like any other object, in the Object tab or with <code>G</code> and <code>S</code> in the viewport.</p>
+        <p>Scale embers down for a small campfire, or dust up to fill a room. Rain and snow fall from the height of their object, so move it above your scene.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <section id="rain">
   <div class="wrap">
     <h2>Rain</h2>
+    <p class="lead">Let it rain, from a light drizzle to a storm with splashes.</p>
 
     <article class="card" id="adding-rain">
-      <div class="clip win"><video src="videos/weather-rain.mp4" poster="videos/weather-rain.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/weather-rain.mp4?v=a0a86ba9" poster="videos/weather-rain.jpg?v=cc0e6901" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Adding rain</h3>
-        <p>Drag <code>Drizzle</code>, <code>Steady Rain</code>, or <code>Storm</code> from <code>Weather &gt; Rain</code> into the viewport. Move and scale the effect object to cover the area you need.</p>
-        <p>In the <code>RAIN</code> section, <code>Rain Drop Type</code> switches between round drops (<code>Drop</code>) and streaks (<code>Line</code>). Lines make heavy or fast rain easier to see. <code>Rain Amount</code> sets how heavy the rain is, and <code>RainDrop Size</code> sets the size of each drop.</p>
-        <p><code>WindX</code> and <code>WindY</code>, in the <code>Wind</code> section, push the rain sideways to change its angle.</p>
-        <p><code>Splashes</code> adds impacts where rain hits the ground. <code>Turbulence</code> varies the motion, and <code>Optimization</code> can limit the effect to the camera's view.</p>
-        <div class="note"><strong>Use contrast to make rain visible.</strong>
-        Rain shows up best against a darker background. Lowering the world lighting also helps give an overcast look.</div>
+        <h3>Rain Amount</h3>
+        <p>Sets how heavy the rain is. <code>Drizzle</code>, <code>Steady Rain</code> and <code>Storm</code> are the same effect with other settings, so start with any of them. Rain is easiest to see in front of something dark.</p>
+        <div class="note"><strong>Is there no rain?</strong>
+        Move the rain object above your scene and play the timeline from the first frame. The drops need a moment to fall.</div>
+        <div class="note"><strong>Does the rain cover too small an area?</strong>
+        Scale the rain object in Edit Mode. The rain stays as heavy and the drops keep their size.</div>
+      </div>
+    </article>
+
+    <article class="card" id="rain-drops">
+      <div class="clip wide"><video src="videos/weather-rain-drops.mp4?v=d586fa2b" poster="videos/weather-rain-drops.jpg?v=c47f459b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Rain Drop Type and RainDrop Size</h3>
+        <p>Chooses what falls. <code>Drop</code> gives round drops, for a close view. <code>Line</code> gives long streaks, which show up better from further away. <code>Custom</code> uses your own objects from the collection in <code>Rain Drop Collection</code>.</p>
+        <p><code>RainDrop Size</code> makes the drops or streaks larger.</p>
+      </div>
+    </article>
+
+    <article class="card" id="rain-wind">
+      <div class="clip wide"><video src="videos/weather-rain-wind.mp4?v=4a06bc73" poster="videos/weather-rain-wind.jpg?v=274adcea" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>WindX, WindY and WindStrength</h3>
+        <p>Blows the rain to one side. <code>WindX</code> pushes it along the red X axis and <code>WindY</code> along the green Y axis. Negative values blow the other way.</p>
+        <p><code>WindStrength</code> makes both stronger. At 0 the rain falls straight down.</p>
+        <p>For gusts, raise <code>TurbulenceStrength</code> under Turbulence. A higher <code>TurbulenceNoiseScale</code> makes the gusts smaller, and <code>TurbulenceSEED</code> gives another pattern.</p>
+      </div>
+    </article>
+
+    <article class="card" id="rain-splashes">
+      <div class="clip wide"><video src="videos/weather-rain-splashes.mp4?v=f18ddfeb" poster="videos/weather-rain-splashes.jpg?v=9e6e4000" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Splashes</h3>
+        <p>Makes the rain stop and splash where it lands. Put the ground and the objects in a collection and choose it in <code>CollisionCollection</code>.</p>
+        <p><code>Splash Scale</code> sets the size of the splashes, <code>Splash Amount</code> how many pieces they have and <code>Splash Radius</code> how far the pieces jump.</p>
+        <div class="note"><strong>Does the rain play slowly?</strong>
+        Turn off <code>Enable Splashes?</code> while you work.</div>
+      </div>
+    </article>
+
+    <article class="card text" id="rain-more">
+      <div>
+        <h3>Gravity, Particle Death and Optimization</h3>
+        <p>A <code>Gravity</code> closer to 0 makes the rain fall more slowly. <code>Particle Death</code> removes each drop after this many frames. Lower it to make the rain play faster. <code>Splash Object Collection</code> uses your own objects as splashes.</p>
+        <p><code>Enable Camera Culling</code> leaves out drops the camera does not see. <code>Width</code> and <code>Height</code> widen the area that is kept, <code>Clip Start</code> and <code>Clip End</code> set the nearest and farthest distance.</p>
       </div>
     </article>
   </div>
@@ -147,63 +205,133 @@
 <section id="ripples">
   <div class="wrap">
     <h2>Rain Ripples</h2>
+    <p class="lead">Show where raindrops land on puddles, ponds and wet roads.</p>
 
     <article class="card" id="raindrops-landing-on-water-and-wet-ground">
-      <div class="shot"><img src="images/rain-ripples-nodes.png" alt="Rain Ripples node connected through a Bump node to the Normal of a Principled BSDF"></div>
+      <div class="clip wide"><video src="videos/rain-ripples.mp4?v=dd17eec7" poster="videos/rain-ripples.jpg?v=0ccb231c" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Raindrops landing on water and wet ground</h3>
-        <p>Rain Ripples is a material node, not an object. It adds animated raindrop rings to puddles, roads, ponds, and other surfaces.</p>
-        <p>Drag <code>Rain Ripples</code> from <code>Weather &gt; Rain</code> into the object's material in the Shader Editor. Connect it to the <code>Height</code> of a <code>Bump</code> node (<code>Shift + A &gt; Vector &gt; Bump</code>), then connect the Bump node's <code>Normal</code> to the Principled BSDF's <code>Normal</code> input. Ripples are easiest to see on a material with low Roughness.</p>
-        <p><code>Drop Amount</code>: how many drops land.<br>
-        <code>Ripple Size</code>: the width of each ring.<br>
-        <code>Ripple Strength</code>: how deep the ripples look.<br>
-        <code>Ripple Speed</code>: how fast the rings spread.<br>
-        <code>Turbulence</code>: broader movement, like wind on the water.<br>
-        <code>Group Control</code>: the overall <code>Speed</code>, and <code>Randomize</code> for a new pattern.</p>
-        <div class="note"><strong>Ripples too subtle?</strong>
-        Raise the Bump node's <code>Distance</code>. The right value depends on the size of the surface in your scene.</div>
+        <h3>Rings on water</h3>
+        <p>Draws moving rings on a material. Drag <code>ScatterFlow Rain Ripples</code> from the Asset Browser into the Shader Editor. Connect it to <code>Height</code> of a Bump node, and that node to <code>Normal</code> of the Principled BSDF.</p>
+        <p><code>Drop Amount</code> sets how many drops land. <code>Ripple Size</code> works the other way round: a lower value makes the rings wider.</p>
+        <div class="note"><strong>Are the rings hard to see?</strong>
+        Lower <code>Roughness</code> of the material, so it reflects like water, and raise <code>Distance</code> on the Bump node.</div>
+        <div class="note"><strong>Are there no rings at all?</strong>
+        The object needs a UV map. Add one with <code>UV</code> &gt; <code>Smart UV Project</code> in Edit Mode.</div>
+      </div>
+    </article>
+
+    <article class="card text" id="ripples-more">
+      <div>
+        <h3>Ripple Strength, Ripple Speed and Turbulence</h3>
+        <p><code>Ripple Strength</code> sets how deep the rings look and <code>Ripple Speed</code> how fast they spread.</p>
+        <p>The settings under Turbulence bend the rings, as on moving water. <code>Strength</code> sets how much, <code>Size</code> how fine and <code>Speed</code> how fast.</p>
+        <p><code>Randomize</code>, under Group Control, turns the pattern. Change it for a second puddle, so both do not show the same rings.</p>
       </div>
     </article>
   </div>
 </section>
+
 <section id="streaks">
   <div class="wrap">
     <h2>Rain Streaks</h2>
+    <p class="lead">Let water run down windows and walls.</p>
 
     <article class="card" id="water-running-down-glass-and-walls">
-      <div class="shot"><img src="images/rain-streaks-nodes.png" alt="SF_RainStreaks node mixed with a Principled BSDF through a Mix Shader"></div>
+      <div class="clip wide"><video src="videos/rain-streaks.mp4?v=b4268704" poster="videos/rain-streaks.jpg?v=5b58b890" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Water running down glass and walls</h3>
-        <p>Rain Streaks adds animated water trails and drops to a material. Use it for windows, glass, metal panels, or wet walls.</p>
-        <p>Drag <code>SF_RainStreaks</code> from <code>Weather &gt; Rain</code> into the object's material in the Shader Editor. Then mix it with the existing material using a <code>Mix Shader</code> (<code>Shift + A &gt; Shader &gt; Mix Shader</code>):</p>
-        <p>SF_RainStreaks <code>Mask Output</code> goes to the Mix Shader's <code>Factor</code>.<br>
-        Your existing material, such as a Principled BSDF, goes to the first <code>Shader</code> input.<br>
-        SF_RainStreaks <code>BSDF</code> goes to the second <code>Shader</code> input.<br>
-        The Mix Shader goes to <code>Surface</code> on the Material Output.</p>
-        <p><code>Normal Strength</code>, under <code>General</code>: how raised the water looks.<br>
-        <code>Bump Strength</code>: extra depth for the drops.<br>
-        <code>Visibility</code>: how strongly the streaks show over the material.<br>
-        <code>Scale</code>, under <code>Mapping</code>: the size of the pattern. Lower values give larger streaks. <code>Location</code> and <code>Rotation</code> position and orient it.</p>
-        <div class="note"><strong>A UV map is required.</strong>
-        Streaks use the object's UVs. If it has none, add them with <code>UV &gt; Smart UV Project</code> in Edit Mode. Add a sky or lights so the water has something to reflect.</div>
+        <h3>Water on glass</h3>
+        <p>Adds running water to a material. Drag <code>SF_RainStreaks</code> into the Shader Editor and add a Mix Shader. Connect <code>Mask Output</code> to its <code>Factor</code>, your own material to the first <code>Shader</code> and <code>BSDF</code> to the second.</p>
+        <p>Raise <code>Visibility</code> until the water shows clearly. Keep it above 1.</p>
+        <div class="note"><strong>Do the streaks look stretched, or is there nothing at all?</strong>
+        The object needs a UV map, as for <a href="#ripples">Rain Ripples</a>.</div>
+      </div>
+    </article>
+
+    <article class="card text" id="streaks-more">
+      <div>
+        <h3>Normal Strength, Bump Strength and Mapping</h3>
+        <p><code>Normal Strength</code> and <code>Bump Strength</code> make the water look thicker.</p>
+        <p>A lower <code>Scale</code>, under Mapping, gives larger streaks. <code>Location</code> moves them and <code>Rotation</code> turns them, for example if the water runs sideways.</p>
       </div>
     </article>
   </div>
 </section>
+
 <section id="snow">
   <div class="wrap">
     <h2>Snow</h2>
+    <p class="lead">Let snow fall, drift in the wind and land on your objects.</p>
 
     <article class="card" id="falling-snow">
-      <div class="clip win"><video src="videos/weather-snow.mp4" poster="videos/weather-snow.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/weather-snow.mp4?v=4bdfb9fc" poster="videos/weather-snow.jpg?v=ef527b42" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Falling snow</h3>
-        <p>Drag <code>Snowfall</code>, <code>Flurries</code>, or <code>Blizzard</code> from <code>Weather &gt; Snow</code> into the scene. Place it above the area to cover, since the flakes fall from the effect object.</p>
-        <p><code>Density</code>, in the <code>Snow</code> section, sets how many flakes fall. <code>Min Radius</code> and <code>Max Radius</code> set the range of flake sizes.</p>
-        <p>In the <code>Wind</code> section, <code>Strength</code> sets how hard the wind pushes the snow, and <code>Direction</code> sets which way. <code>Simulation Speed</code> sets how fast the snowfall runs.</p>
-        <p><code>Accumulation</code> builds up snow, <code>Turbulence</code> adds swirling, <code>Collision</code> lets flakes land on chosen objects, and <code>Instance</code> replaces the flakes with your own objects.</p>
-        <div class="note"><strong>Play from the start for accumulation.</strong>
-        Build-up is calculated from the first frame, so jumping ahead makes the simulation catch up.</div>
+        <h3>Density</h3>
+        <p>Sets how many flakes fall. <code>Flurries</code> and <code>Snowfall</code> are the same effect with other settings, so start with either and place it above your scene.</p>
+        <div class="note"><strong>Does the snow cover too small an area?</strong>
+        Let it fall from <a href="#snow-source">a larger object</a>. If you scale the snow object instead, the flakes grow with it.</div>
+        <div class="note"><strong>Does Blizzard show no snow?</strong>
+        This asset is empty in the current content pack. Use <code>Snowfall</code> with a higher <code>Density</code> and more wind.</div>
+      </div>
+    </article>
+
+    <article class="card" id="snow-size">
+      <div class="clip wide"><video src="videos/weather-snow-size.mp4?v=17588a06" poster="videos/weather-snow-size.jpg?v=09684fc0" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Min Radius and Max Radius</h3>
+        <p>Sets the size of the smallest and the largest flakes, in metres. Every flake gets a size between the two.</p>
+        <p>Real flakes are only a few millimetres wide. Make them larger if the camera is far away.</p>
+      </div>
+    </article>
+
+    <article class="card" id="snow-type">
+      <div class="clip wide"><video src="videos/weather-snow-type.mp4?v=e591a2ad" poster="videos/weather-snow-type.jpg?v=eadebe21" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Snow Type</h3>
+        <p>Chooses the look of the flakes, under Instance. <code>Snow Drops</code> are firm lumps and <code>Light Snow</code> is soft and see-through. <code>Custom</code> uses your own objects from a collection.</p>
+      </div>
+    </article>
+
+    <article class="card" id="snow-wind">
+      <div class="clip wide"><video src="videos/weather-snow-wind.mp4?v=00256ed2" poster="videos/weather-snow-wind.jpg?v=622c299a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Wind Direction and Strength</h3>
+        <p>Lets the snow drift to one side. Under Wind, <code>Direction</code> says where to, along X, Y and Z, and <code>Strength</code> how hard the wind blows.</p>
+        <p>In a strong wind the flakes travel far before they reach the ground. Move the snow object towards the side the wind comes from, so they still fall on your scene.</p>
+      </div>
+    </article>
+
+    <article class="card" id="snow-flurry">
+      <div class="clip wide"><video src="videos/weather-snow-flurry.mp4?v=62a44803" poster="videos/weather-snow-flurry.jpg?v=955ac743" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Flurry Strength</h3>
+        <p>Makes the flakes swirl through the air, under Wind &gt; Turbulence. At 0 they fall in calm, straight lines.</p>
+        <p><code>Strength</code> makes the swirls stronger as well. A higher <code>Scale</code> makes them small and wild. <code>Speed</code> sets how quickly they change.</p>
+      </div>
+    </article>
+
+    <article class="card" id="snow-lands">
+      <div class="clip wide"><video src="videos/weather-snow-lands.mp4?v=050d71dc" poster="videos/weather-snow-lands.jpg?v=8a551b3b" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Let snow land and stay</h3>
+        <p>Stops the flakes on your objects. Put the objects in a collection and choose it under <code>Collision</code>.</p>
+        <p>A flake disappears when it is older than <code>Max Age</code>. Turn off <code>Killed by Age</code>, under Snow &gt; Accumulation, and it stays, so more and more snow lies on the ground. For a closed layer of snow, use <a href="#cover">Snow Cover</a>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="snow-source">
+      <div class="clip wide"><video src="videos/weather-snow-source.mp4?v=06c662cb" poster="videos/weather-snow-source.jpg?v=0d00067c" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Let snow fall from your own object</h3>
+        <p>Covers a large scene with snow. Add a plane as wide as your scene, move it up and choose it in <code>Object</code> under Advanced. The flakes keep their size and the snow stays as dense.</p>
+        <p>Set <code>Source</code> to <code>Collection</code> to let it snow from several objects. Hide the plane in the render with its camera icon in the Outliner.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="snow-more">
+      <div>
+        <h3>Simulation Speed, Gravity Strength and Camera Culling</h3>
+        <p><code>Simulation Speed</code> makes everything slower or faster, for example for slow motion. <code>Gravity Strength</code>, under Advanced, sets how fast the flakes fall. At 0 they float.</p>
+        <p><code>Camera Culling</code> leaves out flakes the camera does not see. <code>X Range</code> and <code>Y Range</code> widen the area that is kept, <code>Clip Start</code> and <code>Clip End</code> set the nearest and farthest distance.</p>
       </div>
     </article>
   </div>
@@ -212,17 +340,60 @@
 <section id="cover">
   <div class="wrap">
     <h2>Snow Cover</h2>
+    <p class="lead">Lay a layer of snow on roofs, trees and rocks. It is there at once, without playing the timeline.</p>
 
     <article class="card" id="snow-lying-on-objects">
-      <div class="clip win"><video src="videos/weather-snow-cover.mp4" poster="videos/weather-snow-cover.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/weather-snow-cover.mp4?v=0903e27f" poster="videos/weather-snow-cover.jpg?v=9c39bce2" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Snow lying on objects</h3>
-        <p>Snow Cover adds settled snow to rocks, roofs, branches, fences, and other objects. You do not need to play the timeline to see it.</p>
-        <p>Put the objects in a collection, drag <code>Snow Cover</code> from <code>Weather &gt; Snow</code> into the scene, and choose the collection in the <code>Collission Collection</code> field in the <code>Snow Main</code> section. Snow settles on the objects' upper surfaces. Where you drop Snow Cover does not matter.</p>
-        <p><code>Snow Type</code> switches between <code>Volume</code> and <code>Island</code>, two ways of building the cover. Try both on your objects.</p>
-        <p><code>Snow Thickness</code> sets how deep the snow is, and <code>Smoothness</code> rounds it off. <code>Subdivision Level</code> adds detail but is slower. <code>Snow Pattern</code> adds noise to the surface, and <code>Scatter</code> places small objects on the snow.</p>
-        <div class="note"><strong>Start with a low Subdivision Level.</strong>
-        Detailed objects can make Snow Cover slow. Raise the level only when the final result needs the extra detail.</div>
+        <h3>Snow on your objects</h3>
+        <p>Covers the top of your objects with snow. Put them in a collection and choose it in <code>Collission Collection</code>. <code>Snow Thickness</code> sets how deep the snow is. The Snow Cover object itself can stand anywhere.</p>
+        <p><code>Snow Type</code> has two ways to build the snow, <code>Volume</code> and <code>Island</code>. Keep the one that looks better on your objects.</p>
+        <div class="note"><strong>Are there gaps or stripes in the snow?</strong>
+        With <code>Volume</code>, raise <code>Accuracy</code>.</div>
+        <div class="note"><strong>Is there no snow on small objects?</strong>
+        Turn off <code>Small Area Culling</code> under Advanced &gt; Mesh Quality. It leaves out patches smaller than <code>Area Threshold</code>. For very small objects, lower <code>Resolution</code> too.</div>
+      </div>
+    </article>
+
+    <article class="card" id="snow-melt">
+      <div class="clip wide"><video src="videos/weather-snow-melt.mp4?v=7c7f1ffa" poster="videos/weather-snow-melt.jpg?v=7d48d135" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Cutout</h3>
+        <p>Opens bare patches in the snow, as on a day when it starts to melt.</p>
+        <p>Small values are enough. The first patches appear at about 0.1, and at 0.4 almost all of the snow is gone.</p>
+      </div>
+    </article>
+
+    <article class="card" id="snow-pattern">
+      <div class="clip wide"><video src="videos/weather-snow-pattern.mp4?v=c32ca879" poster="videos/weather-snow-pattern.jpg?v=b2730f30" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Displacement Strength</h3>
+        <p>Makes the snow uneven, as if the wind had shaped it. At 0 it is flat.</p>
+        <p>A higher <code>Scale</code> makes the bumps smaller, <code>Roughness</code> adds fine detail and <code>Noise Smoothness</code> softens them. <code>Height Offset</code> raises or lowers the snow. <code>Position Offset</code> moves the pattern.</p>
+      </div>
+    </article>
+
+    <article class="card" id="snow-scatter">
+      <div class="clip wide"><video src="videos/weather-snow-scatter.mp4?v=a382f114" poster="videos/weather-snow-scatter.jpg?v=87f09137" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Scatter on the snow</h3>
+        <p>Places small things on the snow, such as twigs, needles or ice crystals. Tick <code>Enable Snow Scatter?</code> and choose a collection with your objects. <code>Density</code> sets how many there are, <code>Seed</code> mixes them again.</p>
+        <p>The pieces are always only a few millimetres thick, however large your object is. With <code>Camera Culling</code>, under Optimization, only the ones the camera sees are kept.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="snow-cover-detail">
+      <div>
+        <h3>Smoothness, Subdivision Level and Resolution</h3>
+        <p><code>Smoothness</code> rounds the snow off. A higher <code>Subdivision Level</code> and a lower <code>Resolution</code> give finer detail, but take longer. With <code>Volume</code>, <code>Minimum VoxelSize</code> limits how fine <code>Accuracy</code> can get.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="snow-cover-more">
+      <div>
+        <h3>Vertex Group, Merge Group and Material</h3>
+        <p><code>Vertex Group</code> keeps the snow to the part you painted. If objects touch, give them a vertex group with the same name and type it in <code>Merge Group</code>. Their snow then grows together.</p>
+        <p><code>Material</code> takes your own snow material. <code>UVMap</code> is the name of its UV map, and <code>HQ UVMap</code> makes that map cleaner.</p>
       </div>
     </article>
   </div>
@@ -231,15 +402,42 @@
 <section id="wind">
   <div class="wrap">
     <h2>Wind</h2>
+    <p class="lead">Make one object sway, such as a tree or a flag. For scattered plants, use the <a href="wind.html">Wind tab</a>.</p>
 
     <article class="card" id="making-an-object-sway">
-      <div class="clip win"><video src="videos/weather-wind.mp4" poster="videos/weather-wind.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/weather-wind.mp4?v=e47589fb" poster="videos/weather-wind.jpg?v=7dd9bd36" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Making an object sway</h3>
-        <p>These presets make single objects, such as trees or flags, bend and sway. For scatter layers, use the <a href="wind.html">Wind tab</a> or Wind in <a href="dynamics.html#wind">Dynamics</a> instead.</p>
-        <p>Drag <code>Gentle Breeze</code>, <code>Windy</code>, or <code>Storm</code> from <code>Weather &gt; Wind</code> and drop it onto the object.</p>
-        <p>In the <code>Main</code> section, <code>Wind Strength</code> sets how far the object bends. <code>Direction</code> sets the wind direction, and <code>Wind Speed</code> sets how quickly the gusts change.</p>
-        <p><code>Bending</code> sets how much the top bends compared with the base. <code>Wind Noise Size</code> sets the size of the gust pattern. <code>Minor Wind</code> adds small, fast movement for details such as leaves.</p>
+        <h3>Give an object wind</h3>
+        <p>Makes an object bend and sway. Drag <code>Gentle Breeze</code>, <code>Windy</code> or <code>Storm</code> from the Asset Browser and drop it on the object itself. The foot stays in place and the top moves the most.</p>
+        <p>Select the object to see the wind settings in the modifier tab.</p>
+        <div class="note"><strong>Does the object not bend?</strong>
+        It needs enough points along its height. In Edit Mode, use <code>Subdivide</code> on long, straight parts.</div>
+      </div>
+    </article>
+
+    <article class="card" id="wind-strength">
+      <div class="clip wide"><video src="videos/weather-wind-strength.mp4?v=8efcb5ca" poster="videos/weather-wind-strength.jpg?v=7eaf8a17" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Wind Strength</h3>
+        <p>Sets how hard the wind pushes. At 0 the object stands still.</p>
+        <p><code>Bending</code> sets how far it leans over, and <code>Wind Speed</code> how fast it moves. A large tree looks heavier with a low speed. <code>Wind Noise Size</code> makes the swaying slow and even, or restless with a high value.</p>
+      </div>
+    </article>
+
+    <article class="card" id="wind-direction">
+      <div class="clip wide"><video src="videos/weather-wind-direction.mp4?v=03e00ecb" poster="videos/weather-wind-direction.jpg?v=2ccbe702" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Direction</h3>
+        <p>Turns the wind. The number is an angle, but not in degrees: 0 blows along the red X axis, 1.57 along the green Y axis and 3.14 against the X axis.</p>
+      </div>
+    </article>
+
+    <article class="card" id="wind-falloff">
+      <div class="clip wide"><video src="videos/weather-wind-falloff.mp4?v=7496b339" poster="videos/weather-wind-falloff.jpg?v=5ca92216" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Height Falloff</h3>
+        <p>Sets how much of the object bends, under Advanced. With a high value only the top moves. At 0 the whole object moves, its foot too.</p>
+        <p>Choose a <code>Vertex Group</code> to move only the part you painted. <code>Enable Minor Wind</code> adds a small trembling, and <code>Strength</code> below it sets how much.</p>
       </div>
     </article>
   </div>
@@ -248,14 +446,33 @@
 <section id="leaves">
   <div class="wrap">
     <h2>Falling Leaves</h2>
+    <p class="lead">Let leaves, blossom or confetti drift through the air.</p>
 
     <article class="card" id="leaves-drifting-down">
-      <div class="clip win"><video src="videos/atmos-leaves.mp4" poster="videos/atmos-leaves.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/atmos-leaves.mp4?v=1fd42b84" poster="videos/atmos-leaves.jpg?v=67caad50" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Leaves drifting down</h3>
-        <p>Drag <code>Falling Leafs</code> from <code>Atmosphere</code> into the scene. Pick the leaf type from the <code>Menu</code> list. The types range from oak and maple leaves to blossom, grass, and confetti.</p>
-        <p><code>Count</code>, in the <code>Spawning</code> section, sets how many leaves fall at once. <code>Scale</code>, in the <code>Size</code> section, sets their size, and <code>Tumble Speed</code>, in the <code>Rotation</code> section, sets how fast they spin.</p>
-        <p>In the <code>Movement</code> section, <code>Fall Speed</code> sets how fast they drop, and <code>Sway Amount</code> and <code>Sway Speed</code> set the side-to-side motion. <code>Wind Direction</code> blows the leaves across the scene. <code>Curve</code> guides them along a path you draw, such as a gust down a street.</p>
+        <h3>Menu</h3>
+        <p>Chooses what falls: leaves of oak, maple, beech or willow, cherry blossom, lavender, rose, grass or confetti. <code>Custom</code> uses your own objects from the collection in <code>Custom Source</code>.</p>
+        <div class="note"><strong>Are the leaves missing in your render?</strong>
+        Turn on the camera icon of <code>ScatterFlowAtmos_FallingLeafs</code> in the Outliner. If you do not see these icons, turn them on in the filter menu at the top of the Outliner.</div>
+      </div>
+    </article>
+
+    <article class="card" id="leaves-count">
+      <div class="clip wide"><video src="videos/atmos-leaves-count.mp4?v=5bc56512" poster="videos/atmos-leaves-count.jpg?v=7214d75c" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Count and Scale</h3>
+        <p><code>Count</code> sets how many leaves are in the air at the same time. <code>Scale</code> sets how large they are.</p>
+        <p>A few leaves are enough for a quiet autumn day. Use many for a gust that shakes the tree.</p>
+      </div>
+    </article>
+
+    <article class="card" id="leaves-fall">
+      <div class="clip wide"><video src="videos/atmos-leaves-fall.mp4?v=0502dba1" poster="videos/atmos-leaves-fall.jpg?v=e7cf0d8a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Sway Amount and Wind Direction</h3>
+        <p><code>Sway Amount</code> sets how far each leaf swings from side to side while it falls. Lower it for heavy leaves, raise it for light ones.</p>
+        <p>The <code>Wind Direction</code> fields carry all leaves along X, Y and Z. <code>Fall Speed</code> sets how fast they come down, and <code>Fall Randomness</code> how different that is from leaf to leaf.</p>
       </div>
     </article>
   </div>
@@ -264,16 +481,23 @@
 <section id="embers">
   <div class="wrap">
     <h2>Embers</h2>
+    <p class="lead">Let glowing sparks rise from a fire.</p>
 
     <article class="card" id="sparks-rising-from-a-fire">
-      <div class="clip win"><video src="videos/atmos-embers.mp4" poster="videos/atmos-embers.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/atmos-embers.mp4?v=1ece5e99" poster="videos/atmos-embers.jpg?v=80efbba9" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Sparks rising from a fire</h3>
-        <p>Drag <code>Embers</code> from <code>Atmosphere</code> to where the sparks should come from.</p>
-        <p><code>Count</code>, in the <code>Spawning</code> section, sets how many embers there are. <code>Lifetime</code> sets how long each one lasts, which also sets how high it rises before fading.</p>
-        <p>The <code>Movement</code> section controls the rise and sway, and <code>Wind Direction</code> controls the drift.</p>
-        <div class="note"><strong>Embers are easier to see against a dark environment.</strong>
-        Lower the world lighting for dusk, night, or other low-light scenes.</div>
+        <h3>Count and Scale</h3>
+        <p><code>Count</code> sets how many sparks are in the air. <code>Scale</code> sets how large they are.</p>
+        <p>A campfire needs few sparks, a burning house many. They show up best at night, in front of a dark background.</p>
+      </div>
+    </article>
+
+    <article class="card" id="embers-rise">
+      <div class="clip wide"><video src="videos/atmos-embers-rise.mp4?v=f494d06c" poster="videos/atmos-embers-rise.jpg?v=847dfdb9" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Lifetime and Rise Speed</h3>
+        <p><code>Lifetime</code> sets how long a spark glows, in seconds. <code>Rise Speed</code> sets how fast it goes up. Together they decide how high the sparks get.</p>
+        <p>Keep both low for a small fire. <code>Rise Randomness</code> lets some sparks rise faster than others. To blow them to one side, use the fields under <code>Wind Direction</code>.</p>
       </div>
     </article>
   </div>
@@ -282,16 +506,15 @@
 <section id="dust">
   <div class="wrap">
     <h2>Dust</h2>
+    <p class="lead">Let fine specks float in the air of a room or a beam of light.</p>
 
     <article class="card" id="specks-floating-in-the-air">
-      <div class="clip win"><video src="videos/atmos-dust.mp4" poster="videos/atmos-dust.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/atmos-dust.mp4?v=95b0ef54" poster="videos/atmos-dust.jpg?v=dbcfda51" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Specks floating in the air</h3>
-        <p>Dust adds tiny particles that drift slowly through the air. Use it as a subtle touch in sunlight or interiors. Drag <code>Dust</code> from <code>Atmosphere</code> into the scene.</p>
-        <p><code>Count</code>, in the <code>Spawning</code> section, sets how many particles there are. Keep it low for a subtle effect. <code>Scale</code>, in the <code>Size</code> section, sets their size.</p>
-        <p>In the <code>Movement</code> section, <code>Settle Speed</code> sets how slowly the particles sink, and <code>Sway Amount</code> sets the side-to-side motion.</p>
-        <div class="note"><strong>Lighting determines visibility.</strong>
-        Dust shows up best in strong light against a dark background, such as sunlight in a dim room.</div>
+        <h3>Count and Scale</h3>
+        <p><code>Count</code> sets how many specks float in the air. <code>Scale</code> sets how large they are.</p>
+        <p>The dust fills a box. Turn on <code>Show Boundary</code>, under Advanced, and scale the effect until the box fits your room.</p>
+        <p><code>Settle Speed</code> lets the dust sink slowly, and <code>Settle Randomness</code> lets some specks sink faster than others. Dust is easiest to see in front of something dark.</p>
       </div>
     </article>
   </div>
@@ -300,38 +523,96 @@
 <section id="more">
   <div class="wrap">
     <h2>Bug Swarm and Moths</h2>
+    <p class="lead">Let insects circle over a pond, a bin or around a lamp.</p>
 
     <article class="card" id="bug-swarm">
-      <div class="clip win"><video src="videos/atmos-bugs2.mp4" poster="videos/atmos-bugs2.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/atmos-bugs2.mp4?v=ede0b315" poster="videos/atmos-bugs2.jpg?v=25a0e0ba" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Bug Swarm</h3>
-        <p>A small cloud of circling gnats, good near water or lights. Drag <code>BugSwarm</code> from <code>Atmosphere</code> into the scene. The swarm forms above where you drop it.</p>
-        <p>The gnats are life-size, about 2 mm, so they are hard to see from a distance. Use a close camera, or raise <code>Scale</code>: 0.005 is life-size, and 0.25 makes them easy to see.</p>
-        <p><code>Count</code>, in the <code>Spawning</code> section, sets how many gnats there are. In the <code>Flight</code> section, <code>Circle Radius</code> and <code>Circling Speed</code> set the orbit, <code>Attraction</code> keeps the swarm together, and <code>Dart Amount</code> controls sudden darts away from the group.</p>
-        <div class="note"><strong>Match the scale to the shot.</strong>
-        Keep the gnats small for close-ups, and enlarge them when the swarm must stay visible in a wider view.</div>
+        <p>Adds a small cloud of flying insects. <code>Count</code> sets how many there are, <code>Scale</code> how large they are.</p>
+        <p>Scale the effect itself to give the swarm more room. <code>Attraction</code>, under Flight, pulls the insects closer to the middle. <code>Circle Radius</code> sets how wide a round each one flies, and <code>Circling Speed</code> how fast.</p>
       </div>
     </article>
 
     <article class="card" id="moths">
-      <div class="clip win"><video src="videos/atmos-moths.mp4" poster="videos/atmos-moths.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/atmos-moths.mp4?v=e70b0cb0" poster="videos/atmos-moths.jpg?v=1c45c7dd" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Moths</h3>
-        <p>Larger insects that flutter around one spot, such as a lamp, porch, or campfire. Drag <code>Moths</code> from <code>Atmosphere</code> to where you want them. Search for “Moth” in the Asset Browser to find it.</p>
-        <p><code>Count</code>, in the <code>Spawning</code> section, sets how many moths there are, and <code>Scale</code> sets their size. <code>Wing Flutter</code>, in the <code>Rotation</code> section, sets how fast the wings beat. The <code>Flight</code> section has the same circling, attraction, and darting controls as Bug Swarm.</p>
-        <p>Both Bug Swarm and Moths can follow a path. Turn on <code>Use Curve Path</code> in the <code>Curve</code> section and choose the curve.</p>
+        <p>Adds moths that fly around a lamp. <code>Count</code> sets how many there are, <code>Scale</code> how large they are. At a <code>Scale</code> of about 0.1 they are as large as real moths.</p>
+        <p><code>Dart Amount</code>, under Flight, sets how wildly they dash about. At 0 they circle calmly. <code>Dart Speed</code> sets how quickly they change direction. <code>Wing Flutter</code>, under Rotation, makes them tremble.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="shared">
+  <div class="wrap">
+    <h2>Size and Movement</h2>
+    <p class="lead">Fine-tune leaves, embers, dust, bugs and moths. These settings are the same in all of them.</p>
+
+    <article class="card" id="scale-randomness">
+      <div class="clip wide"><video src="videos/atmos-random.mp4?v=65378fd3" poster="videos/atmos-random.jpg?v=ff14d22a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Scale Randomness and Random Rotation</h3>
+        <p><code>Scale Randomness</code> mixes small and large ones. At 0 all have the same size.</p>
+        <p><code>Random Rotation</code> turns each one another way, and <code>Tumble Speed</code> or <code>Spin Speed</code> keeps them turning as they fly.</p>
+      </div>
+    </article>
+
+    <article class="card" id="turbulence">
+      <div class="clip wide"><video src="videos/atmos-turbulence.mp4?v=d50ad965" poster="videos/atmos-turbulence.jpg?v=bfd0839a" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Turbulence</h3>
+        <p>Pushes everything around in swirls, as in gusty air. A lower <code>Scale</code> makes the swirls broader. <code>Speed</code> sets how quickly they change. For insects, these two are called <code>Turbulence Scale</code> and <code>Turbulence Speed</code>.</p>
+        <p>Leaves, embers and dust also have a gentle swing, with <code>Sway Amount</code> and <code>Sway Speed</code> under Movement.</p>
+      </div>
+    </article>
+
+    <article class="card" id="emitter-object">
+      <div class="clip wide"><video src="videos/atmos-emitter.mp4?v=b8a54636" poster="videos/atmos-emitter.jpg?v=f999aa81" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Emitter Object</h3>
+        <p>Lets leaves or embers start from an object of your own, such as a tree. Choose it under Advanced. Leaves start all over the object. Embers start at its centre, and its scale sets how far they spread.</p>
+        <p>With <code>Spawning Stagger</code> at 1, new ones appear all the time. At 0 they all start together, as in one burst.</p>
+      </div>
+    </article>
+
+    <article class="card text" id="speed-seed">
+      <div>
+        <h3>Speed, Seed and your own objects</h3>
+        <p><code>Speed</code>, under Movement, makes the whole effect slower or faster. At 0 it stands still, for example for a single picture.</p>
+        <p><code>Seed</code> gives another arrangement. Change it when you use the same effect twice.</p>
+        <p><code>Particle Collection</code>, <code>Bug Collection</code> and <code>Moth Souce</code> take your own objects as sparks, specks or insects. <code>Show Domain</code> shows the box the insects fly in.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <h2>Follow a Path</h2>
+    <p class="lead">Lead leaves, embers, dust, bugs or moths along a line that you draw.</p>
+
+    <article class="card" id="follow-a-path">
+      <div class="clip wide"><video src="videos/atmos-path.mp4?v=238cc6f7" poster="videos/atmos-path.jpg?v=0bc11f70" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Use Curve Path</h3>
+        <p>Sends the effect along a curve, such as a gust of leaves around a tree. Draw a curve and choose it in <code>Object</code>, under Curve. Then tick <code>Use Curve Path</code>.</p>
+        <p><code>Speed</code> sets how fast they move. A negative value sends them the other way. <code>Path Motion</code> sets how far they stray from the line. <code>Align to Curve</code> points them along it.</p>
+        <div class="note"><strong>Does everything gather in one spot?</strong>
+        The curve must not have a thickness. Set its <code>Bevel</code> &gt; <code>Depth</code> to 0.</div>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biomes | ScatterFlow documentation</title>
+<meta name="description" data-auto content="Biomes in ScatterFlow Pro: Add ready-made plantings to a surface, and save your own">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="style.css?v=84fafc08">
+<link rel="stylesheet" href="style.css?v=66e37467">
 </head>
 <body>
 <!-- sf:layout -->
@@ -29,13 +30,13 @@
   </details>
   <details class="side-group" open>
     <summary><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 11C12 7 9.5 4 4 4c0 5 3 7 8 7z"/></svg><span>Scattering</span><svg class="icon chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>
-    <a href="layers.html">Emitter, layers and groups</a>
+    <a href="layers.html">Emitter, Layers and Folders</a>
     <a href="scatter-setup.html">Surface, Instances and Scattering</a>
     <a href="manual.html">Manual Mode</a>
     <a href="scale-rotation.html">Scale and Rotation</a>
     <a href="culling-proximity.html">Culling and Proximity</a>
     <a href="ecosystem.html">Ecosystem</a>
-    <a href="abiotic.html">Abiotic masks</a>
+    <a href="abiotic.html">Abiotic Masks</a>
     <a href="texture-masks.html">Texture Masks</a>
     <a href="dynamics.html">Dynamics</a>
     <a href="materials.html">Materials</a>
@@ -92,49 +93,37 @@
 <main class="content" id="content"><!-- sf:main -->
 <header class="top">
   <div class="wrap">
-    <div class="crumbs"><a href="docs.html">ScatterFlow documentation</a> / Scatter</div>
     <h1>Biomes</h1>
-    <p>Populate a surface with a ready-made set of editable scatter layers</p>
+    <p>Add ready-made plantings to a surface, and save your own</p>
   </div>
 </header>
 
-<nav class="jump">
+<nav class="jump" aria-label="On this page">
   <div class="wrap">
-    <a href="#install">Installing biome packs</a>
+    <a href="#install">Installing</a>
     <a href="#browser">Biome Browser</a>
-    <a href="#find">Finding a biome</a>
+    <a href="#find">Finding a Biome</a>
     <a href="#import">Importing</a>
-    <a href="#large">Large biomes</a>
-    <a href="#own">Your own biomes</a>
+    <a href="#large">Large Biomes</a>
+    <a href="#own">Your Own Biomes</a>
   </div>
 </nav>
 
-<section id="intro">
-  <div class="wrap">
-    <p class="lead">A biome is a ready-made set of scatter layers, with the assets, density, and masks already set up. Importing one adds its layers to your emitter in a folder, which you can then adjust like any other layers.</p>
-  </div>
-</section>
-
 <section id="install">
   <div class="wrap">
-    <h2>Installing biome packs</h2>
-    <p class="lead">Biome packs are installed once, from ScatterFlow's preferences. Install the content pack first, since the biomes use its models.</p>
+    <h2>Installing Biome Packs</h2>
+    <p class="lead">Install a pack of biomes once, and use it in all your files.</p>
 
     <article class="card" id="install-a-biome-pack">
-      <div class="clip win"><video src="videos/install-biomes.mp4" poster="videos/install-biomes.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/biome-install.mp4?v=042a5b7e" poster="videos/biome-install.jpg?v=4780cbdf" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Install a biome pack</h3>
-        <p>In ScatterFlow's preferences, choose a folder in the <code>Biomes</code> section, then click the <code>Install biome packs</code> button and choose the pack. For the full setup, see <a href="getting-started.html#biomes">Install the biomes</a>.</p>
-        <p>Once installed, the biomes are listed in the <a href="#browser">Biome Browser</a>, sorted into categories.</p>
-        <p>To update a pack, delete its folder first, then install the new version.</p>
-        <p>Biome packs made for partners' asset packs install the same way. Each partner has its own page under Partner Biomes: <a href="partner-botaniq.html">botaniq</a>, <a href="partner-dynamic-pine.html">Dynamic Pine Biomes</a>, and <a href="partner-gscatter.html">GScatter environments</a>.</p>
-      </div>
-    </article>
-
-    <article class="card text" id="older-biomes">
-      <div>
-        <h3>Biomes from older versions</h3>
-        <p>Biomes saved with earlier versions of ScatterFlow still show up in the Biome Browser and import as before. New exports use the .flow format.</p>
+        <h3>Install a Biome Pack</h3>
+        <p>Adds a pack to the Biome Browser. Open ScatterFlow in Blender's preferences and choose a folder in the <code>Biomes</code> box. Then click <code>Install biome packs</code> and choose the pack.</p>
+        <p>A biome has no plants of its own. It uses the objects of an <a href="getting-started.html#asset-libraries">asset library</a>, so install that too. Packs for <a href="partner-botaniq.html">botaniq</a>, <a href="partner-dynamic-pine.html">Dynamic Pine</a> and <a href="partner-gscatter.html">GScatter</a> have their own pages.</p>
+        <div class="note"><strong>Do you see a red warning icon?</strong>
+        Hold the mouse over it to read what is missing. It turns into a check mark when everything is there.</div>
+        <div class="note"><strong>Do you have a newer version of a pack?</strong>
+        Delete the folder of the old pack first. Files that are already there are not replaced.</div>
       </div>
     </article>
   </div>
@@ -143,22 +132,32 @@
 <section id="browser">
   <div class="wrap">
     <h2>Biome Browser</h2>
+    <p class="lead">See all your biomes as pictures, beside your scene.</p>
 
     <article class="card" id="opening-the-browser">
-      <div class="clip win"><video src="videos/biome-browser.mp4" poster="videos/biome-browser.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/biome-browser.mp4?v=c76928bb" poster="videos/biome-browser.jpg?v=2fc6b1de" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Opening the browser</h3>
-        <p>Choose an emitter, click the <code>Biome Browser</code> button under it, then click the editor you want to replace with the browser. The editor under your cursor is highlighted in blue. Press <code>Esc</code> or right-click to cancel.</p>
-        <p>A tall area next to the viewport works best, so you can see the browser and the ScatterFlow controls side by side.</p>
-        <p>The <code>Size</code> slider changes how large the previews are.</p>
+        <h3>Open the Browser</h3>
+        <p>Shows your biomes in a part of the Blender window. Click <code>Biome Browser</code>, then click the editor that you want to use for it. The editor under the mouse turns blue. Press <code>Esc</code> to cancel.</p>
+        <p>Choose an editor beside the viewport, so you can see the biomes and your scene together.</p>
+      </div>
+    </article>
+
+    <article class="card" id="size">
+      <div class="clip wide"><video src="videos/biome-size.mp4?v=4d80ea7a" poster="videos/biome-size.jpg?v=64550dd6" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Size</h3>
+        <p>Makes the pictures larger or smaller. Use small pictures to see more biomes at once.</p>
       </div>
     </article>
 
     <article class="card" id="closing-it">
-      <div class="clip win"><video src="videos/biome-exit.mp4" poster="videos/biome-exit.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/biome-exit.mp4?v=afb8f424" poster="videos/biome-exit.jpg?v=4d2c3576" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Closing it</h3>
-        <p>Click the <code>Exit Biome Panel</code> button, or the red cross next to Size, to return the editor to its previous view.</p>
+        <h3>Close the Browser</h3>
+        <p>The red <code>X</code> at the top brings back the editor that was there before. The <code>Exit Biome Panel</code> button on the left does the same.</p>
+        <div class="note"><strong>Do Blender's preferences show biomes?</strong>
+        The browser takes their place while it is open. Close it to get them back.</div>
       </div>
     </article>
   </div>
@@ -166,16 +165,48 @@
 
 <section id="find">
   <div class="wrap">
-    <h2>Finding a biome</h2>
+    <h2>Finding a Biome</h2>
+    <p class="lead">Find the right biome when you have a lot of them.</p>
 
-    <article class="card" id="search-categories-and-favorites">
-      <div class="clip win"><video src="videos/biome-find.mp4" poster="videos/biome-find.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="search">
+      <div class="clip wide"><video src="videos/biome-search.mp4?v=8a88fe8a" poster="videos/biome-search.jpg?v=6a8a85aa" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Search, Categories and Favorites</h3>
-        <p>Type in the <code>Search</code> box to filter biomes by name.</p>
-        <p>The <code>Categories</code> list sorts them by type, such as Forest or Meadow. Each installed pack has its own folder.</p>
-        <p>Click a biome's star to mark it, then pick <code>Favorites</code> to see only your starred biomes. Favorites are kept between sessions.</p>
-        <p>Use the refresh arrows after installing or exporting a biome.</p>
+        <h3>Search</h3>
+        <p>Finds biomes by name. Type a part of the name, such as "meadow". Clear the field to see every biome again.</p>
+        <div class="note"><strong>Is a biome missing?</strong>
+        The search looks only in the category that is chosen. Click <code>ALL</code> to search everywhere.</div>
+      </div>
+    </article>
+
+    <article class="card" id="categories">
+      <div class="clip wide"><video src="videos/biome-categories.mp4?v=f61b544d" poster="videos/biome-categories.jpg?v=f210db15" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Categories</h3>
+        <p>Shows only one kind of biome, such as Forest or Meadow. Click the arrow beside a pack to see its categories, then click one. Click the pack itself to see all its biomes, or <code>ALL</code> to see every biome you have.</p>
+      </div>
+    </article>
+
+    <article class="card" id="favorites">
+      <div class="clip wide"><video src="videos/biome-favorites.mp4?v=f746f9d1" poster="videos/biome-favorites.jpg?v=a51aad98" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Favorites</h3>
+        <p>Keeps the biomes you use most in one place. Click the star beside a biome's name, then click <code>Favorites</code> to see only the ones with a star. Click the star again to take a biome out.</p>
+      </div>
+    </article>
+
+    <article class="card" id="page">
+      <div class="clip wide"><video src="videos/biome-pages.mp4?v=a9bd9591" poster="videos/biome-pages.jpg?v=fdfed868" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Page</h3>
+        <p>Goes to the next biomes when there are too many for one page. The field is below the pictures, so scroll down to find it.</p>
+      </div>
+    </article>
+
+    <article class="card" id="refresh">
+      <div class="clip wide"><video src="videos/biome-refresh.mp4?v=21b976f7" poster="videos/biome-refresh.jpg?v=cf7874fa" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Refresh</h3>
+        <p>The button with two arrows looks for new biomes in your biome folder. Use it when you have saved a biome of your own or added files to the folder, and they are not in the browser yet.</p>
       </div>
     </article>
   </div>
@@ -184,33 +215,34 @@
 <section id="import">
   <div class="wrap">
     <h2>Importing</h2>
+    <p class="lead">Add a biome to your surface, all of it or only the layers you like.</p>
 
     <article class="card" id="a-whole-biome">
-      <div class="clip win"><video src="videos/biome-import.mp4" poster="videos/biome-import.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/biome-import.mp4?v=db1fad30" poster="videos/biome-import.jpg?v=f8705dfb" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>A whole biome</h3>
-        <p>Click a biome's name to add all of its layers to your emitter. They go into a folder named after the biome, so you can hide, duplicate, or adjust the whole biome at once, or change single layers. See <a href="layers.html#groups">Folders</a> and <a href="layers.html#group-scattering">Group Scattering</a>.</p>
-        <p>Importing the same biome again reuses the plants already in your file.</p>
-        <p>Helper objects that some assets carry for animation, such as wind controls, are kept out of the scatter automatically, so they never show up as empty spots.</p>
-      </div>
-    </article>
-
-    <article class="card" id="surface-material">
-      <div class="clip win"><video src="videos/biome-surface-material.mp4" poster="videos/biome-surface-material.jpg" muted loop playsinline preload="none"></video></div>
-      <div>
-        <h3>Surface material</h3>
-        <p>Some biomes also bring a material for the ground, such as soil, leaves, or snow. It is put on your surface when you import the biome, so the ground matches the plants.</p>
-        <p>If your surface already has a material, ScatterFlow asks first. Click the <code>Import Biome</code> button to use the biome's material, or turn off the <code>Apply surface material</code> checkbox to keep yours.</p>
-        <p>The material is loaded from your asset libraries, like the biome's models.</p>
+        <h3>A Whole Biome</h3>
+        <p>Adds all the layers of a biome to the surface. Choose the surface as the <a href="layers.html#emitter">Emitter</a>, then click the name of the biome. Press <code>Esc</code> to stop a slow import.</p>
+        <p>The layers come in a folder, and you can change them like any other layer. To make the whole biome denser or thinner, select the folder and use <a href="layers.html#group-scattering">Group Scattering</a>.</p>
+        <div class="note"><strong>Are the layers there, but no plants?</strong>
+        The asset library of the biome is missing. Add it in the <a href="getting-started.html#asset-libraries">preferences</a>, then import the biome again.</div>
       </div>
     </article>
 
     <article class="card" id="single-layers">
-      <div class="clip win"><video src="videos/biome-layers.mp4" poster="videos/biome-layers.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/biome-layers.mp4?v=4e1e78b8" poster="videos/biome-layers.jpg?v=d9957d33" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>Single layers</h3>
-        <p>To take just one layer, click the arrow next to a biome's name to show its <code>Individual Layers</code>, then click the <code>+</code> button next to the one you want.</p>
-        <p>Single layers are not put in a folder, which makes it easy to mix layers from different biomes.</p>
+        <h3>Single Layers</h3>
+        <p>Adds only the layers you choose. Click the arrow beside the name of a biome to see its layers, then click <code>+</code> beside the one you want.</p>
+        <p>Use it to mix plants from different biomes, for example the grass of one with the flowers of another.</p>
+      </div>
+    </article>
+
+    <article class="card" id="surface-material">
+      <div class="clip wide"><video src="videos/biome-surface-material.mp4?v=e2993c35" poster="videos/biome-surface-material.jpg?v=c28b703d" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Apply Surface Material</h3>
+        <p>Puts the ground of the biome on your surface, such as dry soil or snow. Some biomes have one, and a surface without a material gets it right away.</p>
+        <p>If your surface already has a material, a window opens first. Turn off <code>Apply surface material</code> to keep your own, then click <code>Import Biome</code>. If your surface has several materials, only the first one is replaced.</p>
       </div>
     </article>
   </div>
@@ -218,17 +250,26 @@
 
 <section id="large">
   <div class="wrap">
-    <h2>Large biomes</h2>
+    <h2>Large Biomes</h2>
+    <p class="lead">Keep Blender fast when a biome is very dense or your surface is big. Before very many instances are added, a window asks how to show them.</p>
 
-    <article class="card" id="the-large-biome-import-prompt">
-      <div class="clip win"><video src="videos/biome-large.mp4" poster="videos/biome-large.jpg" muted loop playsinline preload="none"></video></div>
+    <article class="card" id="adaptive-safety">
+      <div class="clip wide"><video src="videos/biome-large.mp4?v=71a851e9" poster="videos/biome-large.jpg?v=4bb31368" muted loop playsinline preload="none"></video></div>
       <div>
-        <h3>The Large Biome Import prompt</h3>
-        <p>When a biome would create more than 100,000 instances, ScatterFlow asks how to handle it in the viewport.</p>
-        <p>The <code>Yes — use adaptive safety</code> option imports the layers hidden and lowers their <a href="optimization.html#viewport">viewport density</a>. Renders are not affected. Turn the layers on when you are ready to see them.</p>
-        <p>The <code>No — keep full viewport density</code> option imports the biome as it is. Choose this if your computer can handle it.</p>
-        <div class="note"><strong>Nothing visible after importing?</strong>
-        Adaptive safety starts the layers hidden. Turn them on with the eye icon on a layer's row or on the biome's folder. If they look too sparse, raise Viewport Density in Optimization.</div>
+        <h3>Use Adaptive Safety</h3>
+        <p>Hides the new layers in the viewport and lowers their density there. Renders still have all the instances. Choose <code>Yes</code>, then click <code>Import Biome</code>.</p>
+        <p>To see the layers, click the eye in the first row of the list. Most of the plants are still missing in the viewport.</p>
+        <div class="note"><strong>Do you want to see more plants?</strong>
+        Select the folder of the biome, open <code>Group Optimization</code> and raise <a href="optimization.html#decrease-viewport-density">Viewport Density</a>. This changes all its layers at once.</div>
+      </div>
+    </article>
+
+    <article class="card" id="full-viewport-density">
+      <div class="clip wide"><video src="videos/biome-large-keep.mp4?v=c861ff46" poster="videos/biome-large-keep.jpg?v=0b8b92c5" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Keep Full Viewport Density</h3>
+        <p>Shows all the instances in the viewport right away. Choose <code>No</code> if your computer is fast enough for it.</p>
+        <p>Blender can become very slow with that many instances, so save your file first.</p>
       </div>
     </article>
   </div>
@@ -236,31 +277,55 @@
 
 <section id="own">
   <div class="wrap">
-    <h2>Your own biomes</h2>
-    <p class="lead">Save your scatter setups as biomes to reuse them in other files.</p>
+    <h2>Your Own Biomes</h2>
+    <p class="lead">Save the layers of a surface to use them again in another file.</p>
 
     <article class="card" id="export-biome">
-      <div class="clip win"><video src="videos/biome-export.mp4" poster="videos/biome-export.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="clip wide"><video src="videos/biome-export.mp4?v=3e272203" poster="videos/biome-export.jpg?v=92ee09ea" muted loop playsinline preload="none"></video></div>
       <div>
         <h3>Export Biome</h3>
-        <p>Choose <code>Export Biome</code> from the down-arrow menu beside the layer list. It saves every layer on the emitter, with its settings and folders, as a .flow file.</p>
-        <p>In the export window, the <code>Name</code> and <code>Category</code> fields set how the biome is listed in the Biome Browser. The <code>Partner</code> field can be left empty. <code>Preview Image</code> is an optional picture for the thumbnail.</p>
-        <p>The surface's material is saved with the biome when it comes from one of your asset libraries, so importing the biome puts it back on the ground.</p>
-        <p>Save the file inside your biome folder so the Biome Browser can find it, then refresh the browser.</p>
-        <div class="note"><strong>Use assets from your asset libraries.</strong>
-        A biome file does not contain models; it points to them in your asset libraries. If a layer uses an object from somewhere else, the export stops and lists those objects. Replace them with library assets, or add them to a library, then export again.</div>
+        <p>Saves all the layers of the surface, with their settings and folders. Click the arrow button beside the list and choose <code>Export Biome</code>. Save the file in your biome folder, then click the refresh button to see it in the browser.</p>
+        <p>The material of the surface is saved too if it comes from an asset library.</p>
+        <div class="note"><strong>Did the export stop?</strong>
+        The file holds no objects, only where to find them. Put your objects in an <a href="getting-started.html#asset-libraries">asset library</a> first. The message tells you which ones are not in a library.</div>
+      </div>
+    </article>
+
+    <article class="card" id="name-category-and-partner">
+      <div class="clip wide"><video src="videos/biome-own.mp4?v=90521d3c" poster="videos/biome-own.jpg?v=2562f2eb" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Name, Category and Partner</h3>
+        <p>Choose where the biome appears in the browser. <code>Name</code> is the text below its picture, and <code>Category</code> puts it with others of its kind.</p>
+        <p><code>Partner</code> gives your biomes a folder of their own in the browser, for example with the name of your studio. If you leave it empty, the category appears under <code>ScatterFlow</code>.</p>
+      </div>
+    </article>
+
+    <article class="card" id="export-path-and-preview-image">
+      <div class="clip wide"><video src="videos/biome-picture.mp4?v=c00c811b" poster="videos/biome-picture.jpg?v=e0da5674" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Export Path and Preview Image</h3>
+        <p><code>Export Path</code> is the place and name of the file. Click the folder button beside it and go to your biome folder, because that is where the browser looks for biomes.</p>
+        <p><code>Preview Image</code> is the picture that the browser shows. Choose a render or a screenshot of the planting. Use a square picture, because a wide one looks smaller there.</p>
+      </div>
+    </article>
+
+    <article class="card" id="import-biome">
+      <div class="clip wide"><video src="videos/biome-import-file.mp4?v=05233fd4" poster="videos/biome-import-file.jpg?v=4f5667a2" muted loop playsinline preload="none"></video></div>
+      <div>
+        <h3>Import Biome</h3>
+        <p>Adds a biome from a file, without the browser. Use it for a biome that someone sent you. Click the arrow button beside the list, choose <code>Import Biome</code>, then choose the file.</p>
       </div>
     </article>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">ScatterFlow Pro 1.29 on the ScatterFlow build of Blender 5.3.0.</div>
+  <div class="wrap">ScatterFlow Pro 3.0.2 on the ScatterFlow build of Blender 5.3.0.</div>
 </footer>
 
 <!-- /sf:main --></main>
 
-<script src="app.js?v=6f286b24"></script>
+<script src="app.js?v=8011a24e"></script>
 <script type="module" src="search.js?v=86d615e8"></script>
 </body>
 </html>

@@ -44,6 +44,48 @@
     if (event.key === 'Escape') { close(); }
   });
 
+  // The tab bar marks the section that is being read.
+  var bar = document.querySelector('.jump');
+  var tabs = [];
+  document.querySelectorAll('.jump a[href^="#"]').forEach(function (link) {
+    var part = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (part) { tabs.push({ link: link, part: part }); }
+  });
+  if (tabs.length) {
+    // Links to a setting stop below the tab bar, also when a page has so many tabs that the bar has two rows.
+    var measure = function () {
+      document.documentElement.style.setProperty('--jump-h', bar.offsetHeight + 'px');
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        measure();
+        var goal = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (goal) { goal.scrollIntoView({ behavior: 'instant' }); }
+      });
+    }
+    var current = null;
+    var mark = function () {
+      var line = bar.getBoundingClientRect().bottom + 80;
+      var now = tabs[0];
+      tabs.forEach(function (tab) {
+        if (tab.part.getBoundingClientRect().top <= line) { now = tab; }
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) { now = tabs[tabs.length - 1]; }
+      if (now === current) { return; }
+      if (current) { current.link.removeAttribute('aria-current'); }
+      current = now;
+      now.link.setAttribute('aria-current', 'true');
+      var row = now.link.parentElement;                 // narrow screens: the row of tabs scrolls sideways
+      row.scrollLeft = now.link.offsetLeft - row.offsetLeft - 16;
+    };
+    window.addEventListener('scroll', mark, { passive: true });
+    window.addEventListener('resize', mark);
+    window.addEventListener('hashchange', mark);
+    mark();
+  }
+
   // Narrow screens: the menu button slides the page list in and out.
   var menu = document.querySelector('.menu-btn');
   if (menu) {
